@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Журнал действий | Учись+</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dashboard-page editor-page admin-page logs-page">
+
+    <div class="dashboard">
+
+        <!-- Боковое меню -->
+        <aside class="dashboard-sidebar">
+
+            <a href="../index.html" class="logo">
+                Учись<span>+</span>
+            </a>
+
+            <div class="sidebar-label">
+                Администрирование
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <a href="admin.html#admin-overview"
+                   class="sidebar-link">
+                    <span class="sidebar-icon">▦</span>
+                    Обзор
+                </a>
+
+                <a href="admin.html#admin-users"
+                   class="sidebar-link">
+                    <span class="sidebar-icon">👥</span>
+                    Пользователи
+                </a>
+
+                <a href="admin-courses.html" class="sidebar-link">
+                    <span class="sidebar-icon">📚</span>
+                    Управление курсами
+                </a>
+
+                <a href="roles.html" class="sidebar-link">
+                    <span class="sidebar-icon">🛡</span>
+                    Роли и права
+                </a>
+
+                <a href="logs.html"
+                   class="sidebar-link active"
+                   aria-current="page">
+                    <span class="sidebar-icon">☷</span>
+                    Журнал действий
+                </a>
+
+                <a href="../index.html" class="sidebar-link">
+                    <span class="sidebar-icon">⌂</span>
+                    На главную
+                </a>
+
+            </nav>
+
+            <!-- Профиль администратора -->
+            <div class="sidebar-bottom">
+
+                <div class="student-profile">
+
+                    <div class="student-avatar">АД</div>
+
+                    <div>
+                        <h4>Администратор</h4>
+                        <p>Управление системой</p>
+                    </div>
+
+                </div>
+
+                <a href="login.html" class="logout-link">
+                    ↪️ Выйти
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- Основная область -->
+        <main class="dashboard-main">
+
+            <div class="dashboard-topbar">
+
+                <span>
+                    Панель администратора / Журнал действий
+                </span>
+
+                <div class="topbar-profile">
+                    Администратор
+                    <div class="student-avatar">АД</div>
+                </div>
+
+            </div>
+
+            <div class="dashboard-content">
+
+                <!-- Заголовок страницы -->
+                <div class="editor-heading">
+
+                    <div>
+
+                        <a href="admin.html" class="editor-back">
+                            ← Вернуться в панель администратора
+                        </a>
+
+                        <h1>Журнал действий</h1>
+
+                        <p>
+                            Просматривай историю событий
+                            и контролируй безопасность платформы.
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            class="btn btn-outline"
+                            disabled>
+                        ↓ Экспорт журнала
+                    </button>
+
+                </div>
+
+                <!-- Общая статистика -->
+                <section class="admin-stats"
+                         aria-label="Статистика событий">
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon purple">☷</div>
+
+                        <strong>8</strong>
+
+                        <p>Всего событий</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon green">✓</div>
+
+                        <strong>6</strong>
+
+                        <p>Успешные операции</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon orange">!</div>
+
+                        <strong>1</strong>
+
+                        <p>Предупреждения</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon log-error-icon">✕</div>
+
+                        <strong>1</strong>
+
+                        <p>Ошибки</p>
+
+                    </article>
+
+                </section>
+
+                <!-- Фильтры журнала -->
+                <section class="content-panel editor-panel">
+
+                    <h2>Фильтрация событий</h2>
+
+                    <p class="editor-description">
+                        Укажи параметры для поиска необходимых записей.
+                    </p>
+
+                    <form class="editor-form">
+
+                        <div class="log-filter-grid">
+
+                            <div class="form-group">
+
+                                <label for="log-search">
+                                    Поиск
+                                </label>
+
+                                <input
+                                    type="search"
+                                    id="log-search"
+                                    placeholder="Пользователь или действие..."
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="log-role">
+                                    Роль пользователя
+                                </label>
+
+                                <select id="log-role">
+
+                                    <option value="all">Все роли</option>
+
+                                    <option value="student">
+                                        Студент
+                                    </option>
+
+                                    <option value="teacher">
+                                        Преподаватель
+                                    </option>
+
+                                    <option value="admin">
+                                        Администратор
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="log-action">
+                                    Тип действия
+                                </label>
+
+                                <select id="log-action">
+
+                                    <option value="all">
+                                        Все действия
+                                    </option>
+
+                                    <option value="login">
+                                        Авторизация
+                                    </option>
+
+                                    <option value="register">
+                                        Регистрация
+                                    </option>
+
+                                    <option value="user">
+                                        Управление пользователями
+                                    </option>
+
+                                    <option value="course">
+                                        Управление курсами
+                                    </option>
+
+                                    <option value="test">
+                                        Тестирование
+                                    </option>
+
+                                    <option value="role">
+                                        Изменение роли
+                                    </option>
+
+                                    <option value="enrollment">
+                                        Запись на курс
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group"><label for="log-status">
+                                    Статус операции
+                                </label>
+
+                                <select id="log-status">
+
+                                    <option value="all">
+                                        Все статусы
+                                    </option>
+
+                                    <option value="success">
+                                        Успешно
+                                    </option>
+
+                                    <option value="warning">
+                                        Предупреждение
+                                    </option>
+
+                                    <option value="error">
+                                        Ошибка
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="date-from">
+                                    Дата начала
+                                </label>
+
+                                <input type="date" id="date-from">
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="date-to">
+                                    Дата окончания
+                                </label>
+
+                                <input type="date" id="date-to">
+
+                            </div>
+
+                        </div>
+
+                        <div class="editor-form-actions">
+
+                            <button type="reset"
+                                    class="btn btn-outline">
+                                Сбросить фильтры
+                            </button>
+
+                            <button type="button"
+                                    class="btn btn-primary">
+                                Применить фильтры
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- Таблица событий -->
+                <section class="content-panel logs-panel">
+
+                    <div class="editor-section-heading">
+
+                        <div>
+
+                            <h2>История событий</h2>
+
+                            <p>
+                                Последние действия пользователей системы.
+                            </p>
+
+                        </div>
+
+                        <span class="logs-count">
+                            8 записей
+                        </span>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="student-table logs-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Дата и время</th>
+                                    <th>Пользователь</th>
+                                    <th>Роль</th>
+                                    <th>Действие</th>
+                                    <th>Объект</th>
+                                    <th>Статус</th>
+                                    <th>Подробнее</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <!-- Событие 1 -->
+                                <tr>
+
+                                    <td>108</td>
+
+                                    <td>
+                                        <div class="log-date">
+                                            28.11.2026
+                                            <small>15:40:12</small>
+                                        </div>
+                                    </td>
+
+                                    <td>Администратор</td>
+
+                                    <td>
+                                        <span class="role-badge admin-role">
+                                            Админ.
+                                        </span>
+                                    </td>
+
+                                    <td>Блокировка аккаунта</td>
+
+                                    <td>Ольга Смирнова</td>
+
+                                    <td>
+                                        <span class="log-status log-success">
+                                            ✓ Успешно
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <a href="#log-details"
+                                           class="btn btn-outline">
+                                            Открыть
+                                        </a>
+                                    </td>
+
+                                </tr>
+
+                                <!-- Событие 2 -->
+                                <tr>
+
+                                    <td>107</td>
+
+                                    <td>
+                                        <div class="log-date">
+                                            28.11.2026
+                                            <small>15:20:45</small>
+                                        </div>
+                                    </td>
+
+                                    <td>Ольга Смирнова</td>
+
+                                    <td>
+                                        <span class="role-badge student-role">
+                                            Студ.
+                                        </span>
+                                    </td>
+
+                                    <td>Неудачная попытка входа</td>
+
+                                    <td>Авторизация</td>
+
+                                    <td>
+                                        <span class="log-status log-error">
+                                            ✕ Ошибка
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <button type="button"
+                                                class="btn btn-outline"
+                                                disabled>
+                                            Открыть
+                                        </button>
+                                    </td>
+
+                                </tr>
+
+                                <!-- Событие 3 -->
+                                <tr>
+
+                                    <td>106</td>
+
+                                    <td>
+                                        <div class="log-date">
+                                            28.11.2026
+                                            <small>14:25:10</small>
+                                        </div>
+                                    </td>
+
+                                    <td>Иван Иванов</td>
+
+                                    <td>
+                                        <span class="role-badge student-role">
+                                            Студ.
+                                        </span>
+                                    </td>
+
+                                    <td>Завершение теста</td>
+
+                                    <td>Основы HTML — 80%</td>
+
+                                    <td>
+                                        <span class="log-status log-success">
+                                            ✓ Успешно
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <a href="results.html"
+                                           class="btn btn-outline">
+                                            Результат
+                                        </a>
+                                    </td>
+
+                                </tr>
+
+                                <!-- Событие 4 -->
+                                <tr>
+
+                                    <td>105</td><td>
+                                        <div class="log-date">
+                                            28.11.2026
+                                            <small>13:10:32</small>
+                                        </div>
+                                    </td>
+
+                                    <td>Александр Морозов</td>
+
+                                    <td>
+                                        <span class="role-badge teacher-role">
+                                            Препод.
+                                        </span>
+                                    </td>
+
+                                    <td>Редактирование курса</td>
+
+                                    <td>Основы веб-разработки</td>
+
+                                    <td>
+                                        <span class="log-status log-success">
+                                            ✓ Успешно
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <a href="course.html"
+                                           class="btn btn-outline">
+                                            Курс
+                                        </a>
+                                    </td>
+
+                                </tr>
+
+                                <!-- Событие 5 -->
+                                <tr>
+
+                                    <td>104</td>
+
+                                    <td>
+                                        <div class="log-date">
+                                            28.11.2026
+                                            <small>12:40:18</small>
+                                        </div>
+                                    </td>
+
+                                    <td>Администратор</td>
+
+                                    <td>
+                                        <span class="role-badge admin-role">
+                                            Админ.
+                                        </span>
+                                    </td>
+
+                                    <td>Попытка удаления курса</td>
+
+                                    <td>Основы информатики</td>
+
+                                    <td>
+                                        <span class="log-status log-warning">
+                                            ! Отклонено
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <button type="button"
+                                                class="btn btn-outline"
+                                                disabled>
+                                            Открыть
+                                        </button>
+                                    </td>
+
+                                </tr>
+
+                                <!-- Событие 6 -->
+                                <tr>
+
+                                    <td>103</td>
+
+                                    <td>
+                                        <div class="log-date">
+                                            28.11.2026
+                                            <small>12:10:05</small>
+                                        </div>
+                                    </td>
+
+                                    <td>Анна Петрова</td>
+
+                                    <td>
+                                        <span class="role-badge student-role">
+                                            Студ.
+                                        </span>
+                                    </td>
+
+                                    <td>Запись на курс</td>
+
+                                    <td>Основы веб-разработки</td>
+
+                                    <td>
+                                        <span class="log-status log-success">
+                                            ✓ Успешно
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <button type="button"
+                                                class="btn btn-outline"
+                                                disabled>
+                                            Открыть
+                                        </button>
+                                    </td>
+
+                                </tr>
+
+                                <!-- Событие 7 -->
+                                <tr>
+
+                                    <td>102</td>
+
+                                    <td>
+                                        <div class="log-date">
+                                            28.11.2026
+                                            <small>11:35:22</small>
+                                        </div>
+                                    </td>
+
+                                    <td>Администратор</td>
+
+                                    <td>
+                                        <span class="role-badge admin-role">
+                                            Админ.
+                                        </span>
+                                    </td>
+
+                                    <td>Назначение роли</td>
+
+                                    <td>Дмитрий Волков</td>
+
+                                    <td>
+                                        <span class="log-status log-success">
+                                            ✓ Успешно
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <button type="button"
+                                                class="btn btn-outline"
+                                                disabled>
+                                            Открыть
+                                        </button>
+                                    </td>
+
+                                </tr>
+
+                                <!-- Событие 8 -->
+                                <tr>
+
+                                    <td>101</td>
+
+                                    <td>
+                                        <div class="log-date">
+                                            28.11.2026
+                                            <small>10:15:40</small>
+                                        </div>
+                                    </td>
+
+                                    <td>Администратор</td>
+
+                                    <td>
+                                        <span class="role-badge admin-role">
+                                            Админ.
+                                        </span>
+                                    </td>
+
+                                    <td>Вход в систему</td>
+
+                                    <td>Авторизация</td>
+
+                                    <td>
+                                        <span class="log-status log-success">
+                                            ✓ Успешно
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <button type="button"
+                                                class="btn btn-outline"
+                                                disabled>
+                                            Открыть
+                                        </button>
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="report-table-footer">
+
+                        <span>Показано 8 из 8 событий</span>
+
+                        <div class="report-pagination">
+
+                            <button type="button" disabled>←</button>
+
+                            <button type="button" class="active">1</button>
+
+                            <button type="button" disabled>→</button></div>
+
+                    </div>
+
+                </section>
+
+                <!-- Подробности события -->
+                <section class="content-panel editor-panel"
+                         id="log-details">
+
+                    <div class="editor-section-heading">
+
+                        <div>
+
+                            <h2>Подробности события</h2>
+
+                            <p>Информация о выполненной операции.</p>
+
+                        </div>
+
+                        <span class="log-status log-success">
+                            ✓ Успешно
+                        </span>
+
+                    </div>
+
+                    <div class="log-detail-grid">
+
+                        <div class="log-detail-item">
+
+                            <span>ID события</span>
+
+                            <strong>108</strong>
+
+                        </div>
+
+                        <div class="log-detail-item">
+
+                            <span>Дата и время</span>
+
+                            <strong>28.11.2026, 15:40:12</strong>
+
+                        </div>
+
+                        <div class="log-detail-item">
+
+                            <span>Выполнил</span>
+
+                            <strong>Администратор</strong>
+
+                        </div>
+
+                        <div class="log-detail-item">
+
+                            <span>Тип события</span>
+
+                            <strong>Блокировка пользователя</strong>
+
+                        </div>
+
+                        <div class="log-detail-item">
+
+                            <span>Объект изменения</span>
+
+                            <strong>Ольга Смирнова</strong>
+
+                        </div>
+
+                        <div class="log-detail-item">
+
+                            <span>IP-адрес</span>
+
+                            <strong>192.0.2.15</strong>
+
+                        </div>
+
+                    </div>
+
+                    <h3>Описание операции</h3>
+
+                    <div class="log-description">
+
+                        <p>
+                            Администратор изменил статус
+                            учётной записи пользователя
+                            Ольги Смирновой.
+                        </p>
+
+                    </div>
+
+                    <h3>Изменение данных</h3>
+
+                    <div class="log-changes">
+
+                        <div class="log-change-before">
+
+                            <span>Предыдущее значение</span>
+
+                            <strong>Активен</strong>
+
+                        </div>
+
+                        <div class="log-change-arrow">→</div>
+
+                        <div class="log-change-after">
+
+                            <span>Новое значение</span>
+
+                            <strong>Заблокирован</strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="editor-form-actions">
+
+                        <a href="admin.html#admin-users"
+                           class="btn btn-outline">
+                            К списку пользователей
+                        </a>
+
+                    </div>
+
+                </section>
+
+                <!-- Информация о безопасности -->
+                <section class="content-panel editor-panel">
+
+                    <h2>Безопасность журнала</h2>
+
+                    <div class="security-rules-grid">
+
+                        <article class="security-rule-card">
+
+                            <div class="stat-icon purple">🔒</div>
+
+                            <h3>Защита записей</h3>
+
+                            <p>
+                                Записи журнала нельзя редактировать
+                                или удалять через пользовательский интерфейс.
+                            </p>
+
+                        </article>
+
+                        <article class="security-rule-card">
+
+                            <div class="stat-icon green">✓</div>
+
+                            <h3>Контроль доступа</h3>
+
+                            <p>
+                                Просмотр журнала доступен
+                                только администраторам платформы.
+                            </p>
+
+                        </article>
+
+                        <article class="security-rule-card">
+
+                            <div class="stat-icon orange">☷</div>
+
+                            <h3>Регистрация событий</h3>
+
+                            <p>
+                                Важные операции автоматически
+                                записываются сервером.
+                            </p>
+
+                        </article>
+
+                        <article class="security-rule-card">
+
+                            <div class="stat-icon purple">🛡</div>
+
+                            <h3>Защита данных</h3>
+
+                            <p>
+                                Пароли, токены авторизации
+                                и другие секретные данные
+                                не записываются в журнал.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+                <div class="dashboard-footer">
+                    © 2026 Учись+ — образовательная платформа.
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

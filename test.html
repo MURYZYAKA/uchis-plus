@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Тест по основам HTML | Учись+</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="test-page">
+
+    <!-- Шапка сайта -->
+    <header class="header">
+
+        <div class="container header-content">
+
+            <a href="../index.html" class="logo">
+                Учись<span>+</span>
+            </a>
+
+            <div class="lesson-header-title">
+                Основы веб-разработки
+            </div>
+
+            <a href="student.html" class="btn btn-outline">
+                Личный кабинет
+            </a>
+
+        </div>
+
+    </header>
+
+    <main class="container">
+
+        <!-- Навигация -->
+        <div class="breadcrumbs">
+
+            <a href="../index.html">Главная</a>
+            <span>/</span>
+
+            <a href="course.html">Курс</a>
+            <span>/</span>
+
+            <span>Тестирование</span>
+
+        </div>
+
+        <!-- Информация о тесте -->
+        <section class="test-banner">
+
+            <span class="hero-label">
+                Проверка знаний
+            </span>
+
+            <h1>Тест по основам HTML</h1>
+
+            <p>
+                Проверь свои знания после изучения
+                первого раздела курса.
+            </p>
+
+            <div class="course-meta">
+
+                <span>5 вопросов</span>
+                <span>15 минут</span>
+                <span>Проходной балл: 80%</span>
+
+            </div>
+
+        </section>
+
+        <div class="test-layout">
+
+            <!-- Основная область тестирования -->
+            <div class="test-main">
+
+                <!-- Инструкция -->
+                <div class="test-instructions">
+
+                    <h3>Правила прохождения теста</h3>
+
+                    <p>
+                        Внимательно прочитай каждый вопрос.
+                        В некоторых вопросах необходимо выбрать
+                        несколько вариантов ответа.
+                        После завершения теста будет показан результат.
+                    </p>
+
+                </div>
+
+                <form class="test-form" method="post" action="#">
+
+                    <!-- Вопрос 1 -->
+                    <fieldset class="question-card" id="question-1">
+
+                        <legend class="question-number">
+                            Вопрос 1 из 5
+                        </legend>
+
+                        <div class="question-heading">
+                            <h2>Что такое HTML?</h2>
+                            <span class="question-points">1 балл</span>
+                        </div>
+
+                        <p class="question-hint">
+                            Выберите один вариант ответа
+                        </p>
+
+                        <div class="answer-list">
+
+                            <label class="answer-option">
+
+                                <input
+                                    type="radio"
+                                    name="question1"
+                                    value="1"
+                                >
+
+                                <span>Язык программирования</span>
+
+                            </label>
+
+                            <label class="answer-option">
+
+                                <input
+                                    type="radio"
+                                    name="question1"
+                                    value="2"
+                                >
+
+                                <span>Язык разметки гипертекста</span>
+
+                            </label>
+
+                            <label class="answer-option">
+
+                                <input
+                                    type="radio"
+                                    name="question1"
+                                    value="3"
+                                >
+
+                                <span>База данных</span>
+
+                            </label>
+
+                            <label class="answer-option">
+
+                                <input
+                                    type="radio"
+                                    name="question1"
+                                    value="4"
+                                >
+
+                                <span>Графический редактор</span>
+
+                            </label>
+
+                        </div>
+
+                    </fieldset>
+
+                    <!-- Вопрос 2 -->
+                    <fieldset class="question-card" id="question-2">
+
+                        <legend class="question-number">
+                            Вопрос 2 из 5
+                        </legend>
+
+                        <div class="question-heading">
+
+                            <h2>
+                                Какие элементы относятся к HTML?
+                            </h2>
+
+                            <span class="question-points">1 балл</span>
+
+                        </div>
+
+                        <p class="question-hint">
+                            Выберите несколько вариантов ответа
+                        </p>
+
+                        <div class="answer-list">
+
+                            <label class="answer-option">
+
+                                <input
+                                    type="checkbox"
+                                    name="question2[]"
+                                    value="1"
+                                >
+
+                                <span>&lt;h1&gt;</span>
+
+                            </label>
+
+                            <label class="answer-option">
+
+                                <input
+                                    type="checkbox"
+                                    name="question2[]"
+                                    value="2"
+                                >
+
+                                <span>&lt;p&gt;</span>
+
+                            </label>
+
+                            <label class="answer-option">
+
+                                <input
+                                    type="checkbox"
+                                    name="question2[]"
+                                    value="3"
+                                >
+
+                                <span>background-color</span>
+
+                            </label>
+
+                            <label class="answer-option">
+
+                                <input
+                                    type="checkbox"
+                                    name="question2[]"
+                                    value="4"
+                                >
+
+                                <span>&lt;div&gt;</span>
+
+                            </label>
+
+                        </div>
+
+                    </fieldset>
+
+                    <!-- Вопрос 3 -->
+                    <fieldset class="question-card" id="question-3">
+
+                        <legend class="question-number">
+                            Вопрос 3 из 5
+                        </legend>
+
+                        <div class="question-heading">
+
+                            <h2>
+                                Какой тег используется для создания ссылки?
+                            </h2>
+
+                            <span class="question-points">1 балл</span>
+
+                        </div>
+
+                        <p class="question-hint">
+                            Выберите один вариант ответа
+                        </p>
+
+                        <div class="answer-list">
+
+                            <label class="answer-option">
+                                <input type="radio" name="question3" value="1">
+                                <span>&lt;p&gt;</span>
+                            </label>
+
+                            <label class="answer-option">
+                                <input type="radio" name="question3" value="2">
+                                <span>&lt;img&gt;</span>
+                            </label><label class="answer-option">
+                                <input type="radio" name="question3" value="3">
+                                <span>&lt;a&gt;</span>
+                            </label>
+
+                            <label class="answer-option">
+                                <input type="radio" name="question3" value="4">
+                                <span>&lt;div&gt;</span>
+                            </label>
+
+                        </div>
+
+                    </fieldset>
+
+                    <!-- Вопрос 4 -->
+                    <fieldset class="question-card" id="question-4">
+
+                        <legend class="question-number">
+                            Вопрос 4 из 5
+                        </legend>
+
+                        <div class="question-heading">
+
+                            <h2>
+                                Какие теги используются для создания списков?
+                            </h2>
+
+                            <span class="question-points">1 балл</span>
+
+                        </div>
+
+                        <p class="question-hint">
+                            Выберите несколько вариантов ответа
+                        </p>
+
+                        <div class="answer-list">
+
+                            <label class="answer-option">
+                                <input type="checkbox" name="question4[]" value="1">
+                                <span>&lt;ul&gt;</span>
+                            </label>
+
+                            <label class="answer-option">
+                                <input type="checkbox" name="question4[]" value="2">
+                                <span>&lt;ol&gt;</span>
+                            </label>
+
+                            <label class="answer-option">
+                                <input type="checkbox" name="question4[]" value="3">
+                                <span>&lt;li&gt;</span>
+                            </label>
+
+                            <label class="answer-option">
+                                <input type="checkbox" name="question4[]" value="4">
+                                <span>&lt;table&gt;</span>
+                            </label>
+
+                        </div>
+
+                    </fieldset>
+
+                    <!-- Вопрос 5 -->
+                    <fieldset class="question-card" id="question-5">
+
+                        <legend class="question-number">
+                            Вопрос 5 из 5
+                        </legend>
+
+                        <div class="question-heading">
+
+                            <h2>
+                                Где находится видимое содержимое HTML-страницы?
+                            </h2>
+
+                            <span class="question-points">1 балл</span>
+
+                        </div>
+
+                        <p class="question-hint">
+                            Выберите один вариант ответа
+                        </p>
+
+                        <div class="answer-list">
+
+                            <label class="answer-option">
+                                <input type="radio" name="question5" value="1">
+                                <span>&lt;head&gt;</span>
+                            </label>
+
+                            <label class="answer-option">
+                                <input type="radio" name="question5" value="2">
+                                <span>&lt;body&gt;</span>
+                            </label>
+
+                            <label class="answer-option">
+                                <input type="radio" name="question5" value="3">
+                                <span>&lt;title&gt;</span>
+                            </label>
+
+                            <label class="answer-option">
+                                <input type="radio" name="question5" value="4">
+                                <span>&lt;meta&gt;</span>
+                            </label>
+
+                        </div>
+
+                    </fieldset>
+
+                    <!-- Завершение тестирования -->
+                    <div class="test-finish" id="finish-test">
+
+                        <h2>Завершение тестирования</h2>
+
+                        <p>
+                            Перед завершением проверь,
+                            что ты ответил на все вопросы.
+                        </p>
+
+                        <div class="test-finish-actions">
+
+                            <a href="lesson.html" class="btn btn-outline">
+                                Вернуться к уроку
+                            </a>
+
+                            <button type="button" class="btn btn-primary">
+                                Отправить ответы
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- Правая панель -->
+            <aside class="test-sidebar">
+
+                <div class="test-control-panel">
+
+                    <!-- Таймер -->
+                    <div class="timer-block">
+
+                        <span>Оставшееся время</span>
+
+                        <div class="test-timer">
+                            15:00
+                        </div>
+
+                        <p>Лимит времени: 15 минут</p>
+
+                    </div>
+
+                    <!-- Навигация по вопросам -->
+                    <div class="question-navigation">
+
+                        <h3>Вопросы теста</h3>
+
+                        <div class="question-numbers">
+
+                            <a href="#question-1">1</a>
+                            <a href="#question-2">2</a>
+                            <a href="#question-3">3</a>
+                            <a href="#question-4">4</a>
+                            <a href="#question-5">5</a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Обозначения состояний -->
+                    <div class="question-legend">
+
+                        <div>
+                            <span class="legend-square answered"></span>
+                            Отвечено
+                        </div>
+
+                        <div>
+                            <span class="legend-square unanswered"></span>
+                            Без ответа
+                        </div>
+
+                        <div>
+                            <span class="legend-square current"></span>
+                            Текущий вопрос
+                        </div>
+
+                    </div>
+
+                    <!-- Прогресс -->
+                    <div class="test-progress-block">
+
+                        <div class="progress-info">
+
+                            <span>Отвечено вопросов</span>
+                            <strong>0 из 5</strong>
+
+                        </div>
+
+                        <progress
+                            class="student-progress"
+                            value="0"
+                            max="5"
+                            aria-label="Прогресс тестирования"
+                        ></progress>
+
+                    </div>
+
+                    <a href="#finish-test" class="btn btn-primary">
+                        Завершить тест
+                    </a>
+
+                    <p class="test-warning">
+                        После отправки ответов изменить их будет нельзя.
+                    </p>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <a href="../index.html" class="logo">
+                Учись<span>+</span>
+            </a>
+
+            <p>© 2026 Учись+ — образовательная платформа.</p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

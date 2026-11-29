@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Конструктор тестов | Учись+</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dashboard-page editor-page test-editor-page">
+
+    <div class="dashboard">
+
+        <!-- Боковое меню -->
+        <aside class="dashboard-sidebar">
+
+            <a href="../index.html" class="logo">
+                Учись<span>+</span>
+            </a>
+
+            <div class="sidebar-label">
+                Преподавание
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <a href="teacher.html" class="sidebar-link">
+                    <span class="sidebar-icon">▦</span>
+                    Обзор
+                </a>
+
+                <a href="teacher.html#teacher-courses"
+                   class="sidebar-link">
+                    <span class="sidebar-icon">📚</span>
+                    Мои курсы
+                </a>
+
+                <a href="course-editor.html" class="sidebar-link">
+                    <span class="sidebar-icon">✎</span>
+                    Редактор курса
+                </a>
+
+                <a href="test-editor.html"
+                   class="sidebar-link active"
+                   aria-current="page">
+                    <span class="sidebar-icon">📝</span>
+                    Конструктор тестов
+                </a>
+
+                <a href="reports.html" class="sidebar-link">
+                    <span class="sidebar-icon">📊</span>
+                    Успеваемость
+                </a>
+
+                <a href="../index.html#courses"
+                   class="sidebar-link">
+                    <span class="sidebar-icon">▤</span>
+                    Каталог курсов
+                </a>
+
+            </nav>
+
+            <!-- Профиль преподавателя -->
+            <div class="sidebar-bottom">
+
+                <div class="student-profile">
+
+                    <div class="student-avatar">АМ</div>
+
+                    <div>
+                        <h4>Александр Морозов</h4>
+                        <p>Преподаватель</p>
+                    </div>
+
+                </div>
+
+                <a href="login.html" class="logout-link">
+                    ↪️ Выйти
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- Основная область -->
+        <main class="dashboard-main">
+
+            <div class="dashboard-topbar">
+
+                <span>
+                    Кабинет преподавателя / Конструктор тестов
+                </span>
+
+                <div class="topbar-profile">
+                    Александр Морозов
+                    <div class="student-avatar">АМ</div>
+                </div>
+
+            </div>
+
+            <div class="dashboard-content">
+
+                <!-- Заголовок страницы -->
+                <div class="editor-heading">
+
+                    <div>
+
+                        <a href="teacher.html" class="editor-back">
+                            ← Вернуться к моим курсам
+                        </a>
+
+                        <h1>Конструктор тестов</h1>
+
+                        <p>
+                            Создавай тесты и проверяй
+                            знания своих студентов.
+                        </p>
+
+                    </div>
+
+                    <span class="publication-status draft">
+                        ● Черновик
+                    </span>
+
+                </div>
+
+                <!-- Навигация конструктора -->
+                <nav class="editor-navigation">
+
+                    <a href="#test-settings">
+                        Настройки теста
+                    </a>
+
+                    <a href="#test-questions">
+                        Вопросы
+                    </a>
+
+                    <a href="#new-question">
+                        Добавить вопрос
+                    </a>
+
+                    <a href="#test-publication">
+                        Публикация
+                    </a>
+
+                </nav>
+
+                <!-- Настройки теста -->
+                <section class="content-panel editor-panel"
+                         id="test-settings">
+
+                    <h2>Настройки теста</h2>
+
+                    <p class="editor-description">
+                        Укажи основную информацию
+                        и условия прохождения теста.
+                    </p>
+
+                    <form class="editor-form"
+                          method="post" action="#">
+
+                        <div class="form-group">
+
+                            <label for="test-title">
+                                Название теста *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="test-title"
+                                name="title"
+                                value="Тест по основам HTML"
+                                maxlength="150"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="test-description">
+                                Описание теста
+                            </label>
+
+                            <textarea
+                                id="test-description"
+                                name="description"
+                                rows="3"
+                            >Проверка знаний после изучения первого раздела курса веб-разработки.</textarea>
+
+                        </div>
+
+                        <div class="editor-form-grid">
+
+                            <div class="form-group">
+
+                                <label for="test-course">
+                                    Курс *
+                                </label>
+
+                                <select id="test-course"
+                                        name="course_id">
+
+                                    <option value="1">
+                                        Основы веб-разработки
+                                    </option>
+
+                                    <option value="2">
+                                        JavaScript для начинающих
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="test-module">
+                                    Раздел курса *
+                                </label>
+
+                                <select id="test-module"
+                                        name="module_id">
+
+                                    <option value="1">
+                                        Основы HTML
+                                    </option>
+
+                                    <option value="2">
+                                        Основы CSS
+                                    </option>
+
+                                    <option value="3">
+                                        Адаптивная вёрстка
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <div class="editor-form-grid">
+
+                            <div class="form-group">
+
+                                <label for="time-limit">
+                                    Лимит времени, мин
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="time-limit"
+                                    name="time_limit"
+                                    min="1"
+                                    max="180"
+                                    value="15"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="form-group"><label for="passing-score">
+                                    Проходной балл, %
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="passing-score"
+                                    name="passing_score"
+                                    min="1"
+                                    max="100"
+                                    value="80"
+                                    required
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <!-- Дополнительные настройки -->
+                        <div class="test-settings-options">
+
+                            <h3>Дополнительные настройки</h3>
+
+                            <label class="checkbox-label">
+
+                                <input
+                                    type="checkbox"
+                                    name="shuffle_questions"
+                                    checked
+                                >
+
+                                Перемешивать порядок вопросов
+
+                            </label>
+
+                            <label class="checkbox-label">
+
+                                <input
+                                    type="checkbox"
+                                    name="shuffle_answers"
+                                >
+
+                                Перемешивать варианты ответов
+
+                            </label>
+
+                            <label class="checkbox-label">
+
+                                <input
+                                    type="checkbox"
+                                    name="show_correct_answers"
+                                    checked
+                                >
+
+                                Показывать правильные ответы
+                                после завершения теста
+
+                            </label>
+
+                        </div>
+
+                        <div class="editor-form-actions">
+
+                            <button type="button"
+                                    class="btn btn-primary">
+                                Сохранить настройки
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- Статистика теста -->
+                <section class="stats-grid"
+                         aria-label="Статистика теста">
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon purple">📝</div>
+
+                        <strong>5</strong>
+
+                        <p>Всего вопросов</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon green">✓</div>
+
+                        <strong>5</strong>
+
+                        <p>Максимальный балл</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon orange">⏱️</div>
+
+                        <strong>15</strong>
+
+                        <p>Минут на прохождение</p>
+
+                    </article>
+
+                </section>
+
+                <!-- Вопросы теста -->
+                <section class="test-editor-questions"
+                         id="test-questions">
+
+                    <div class="editor-section-heading">
+
+                        <div>
+
+                            <h2>Вопросы теста</h2>
+
+                            <p>
+                                Добавляй вопросы и отмечай
+                                правильные варианты ответов.
+                            </p>
+
+                        </div>
+
+                        <a href="#new-question"
+                           class="btn btn-primary">
+                            + Добавить вопрос
+                        </a>
+
+                    </div>
+
+                    <!-- Вопрос 1 -->
+                    <article class="content-panel question-editor-card">
+
+                        <div class="question-editor-heading">
+
+                            <h3>Вопрос № 1</h3>
+
+                            <button type="button"
+                                    class="btn btn-danger-outline"
+                                    disabled>
+                                Удалить вопрос
+                            </button>
+
+                        </div>
+
+                        <div class="editor-form">
+
+                            <div class="form-group">
+
+                                <label for="q1-title">
+                                    Текст вопроса
+                                </label>
+
+                                <textarea id="q1-title"
+                                          rows="2">Что такое HTML?</textarea>
+
+                            </div>
+
+                            <div class="editor-form-grid">
+
+                                <div class="form-group">
+
+                                    <label for="q1-type">
+                                        Тип вопроса
+                                    </label>
+
+                                    <select id="q1-type">
+
+                                        <option value="single" selected>
+                                            Один правильный ответ
+                                        </option>
+
+                                        <option value="multiple">
+                                            Несколько правильных ответов
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="q1-points">
+                                        Количество баллов
+                                    </label>
+
+                                    <input type="number"
+                                           id="q1-points"
+                                           min="1"
+                                           value="1">
+
+                                </div>
+
+                            </div>
+
+                            <fieldset class="answer-editor-fieldset">
+
+                                <legend>Варианты ответов</legend>
+
+                                <p class="answer-editor-hint">
+                                    Отметь один правильный ответ.
+                                </p>
+
+                                <div class="answer-edit-row">
+
+                                    <input type="radio"
+                                           name="q1-correct"
+                                           value="1"
+                                           aria-label="Первый вариант правильный">
+
+                                    <input type="text"
+                                           value="Язык программирования"
+                                           aria-label="Первый вариант ответа">
+
+                                    <button type="button"
+                                            class="remove-answer"
+                                            aria-label="Удалить первый вариант"
+                                            disabled>✕</button>
+
+                                </div>
+
+                                <div class="answer-edit-row">
+
+                                    <input type="radio"
+                                           name="q1-correct"
+                                           value="2"
+                                           aria-label="Второй вариант правильный"
+                                           checked>
+
+                                    <input type="text"
+                                           value="Язык разметки гипертекста"
+                                           aria-label="Второй вариант ответа">
+
+                                    <button type="button"
+                                            class="remove-answer"
+                                            aria-label="Удалить второй вариант"
+                                            disabled>✕</button></div>
+
+                                <div class="answer-edit-row">
+
+                                    <input type="radio"
+                                           name="q1-correct"
+                                           value="3"
+                                           aria-label="Третий вариант правильный">
+
+                                    <input type="text"
+                                           value="База данных"
+                                           aria-label="Третий вариант ответа">
+
+                                    <button type="button"
+                                            class="remove-answer"
+                                            aria-label="Удалить третий вариант"
+                                            disabled>✕</button>
+
+                                </div>
+
+                                <div class="answer-edit-row">
+
+                                    <input type="radio"
+                                           name="q1-correct"
+                                           value="4"
+                                           aria-label="Четвёртый вариант правильный">
+
+                                    <input type="text"
+                                           value="Графический редактор"
+                                           aria-label="Четвёртый вариант ответа">
+
+                                    <button type="button"
+                                            class="remove-answer"
+                                            aria-label="Удалить четвёртый вариант"
+                                            disabled>✕</button>
+
+                                </div>
+
+                            </fieldset>
+
+                            <button type="button"
+                                    class="btn btn-outline add-answer-btn"
+                                    disabled>
+                                + Добавить вариант ответа
+                            </button>
+
+                            <div class="form-group">
+
+                                <label for="q1-explanation">
+                                    Объяснение правильного ответа
+                                </label>
+
+                                <textarea id="q1-explanation"
+                                          rows="2">HTML используется для создания структуры веб-страниц.</textarea>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Вопрос 2 -->
+                    <article class="content-panel question-editor-card">
+
+                        <div class="question-editor-heading">
+
+                            <h3>Вопрос № 2</h3>
+
+                            <button type="button"
+                                    class="btn btn-danger-outline"
+                                    disabled>
+                                Удалить вопрос
+                            </button>
+
+                        </div>
+
+                        <div class="editor-form">
+
+                            <div class="form-group">
+
+                                <label for="q2-title">
+                                    Текст вопроса
+                                </label>
+
+                                <textarea id="q2-title"
+                                          rows="2">Какие элементы относятся к HTML?</textarea>
+
+                            </div>
+
+                            <div class="editor-form-grid">
+
+                                <div class="form-group">
+
+                                    <label for="q2-type">
+                                        Тип вопроса
+                                    </label>
+
+                                    <select id="q2-type">
+
+                                        <option value="single">
+                                            Один правильный ответ
+                                        </option>
+
+                                        <option value="multiple" selected>
+                                            Несколько правильных ответов
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="q2-points">
+                                        Количество баллов
+                                    </label>
+
+                                    <input type="number"
+                                           id="q2-points"
+                                           min="1"
+                                           value="1">
+
+                                </div>
+
+                            </div>
+
+                            <fieldset class="answer-editor-fieldset">
+
+                                <legend>Варианты ответов</legend>
+
+                                <p class="answer-editor-hint">
+                                    Отметь все правильные ответы.
+                                </p>
+
+                                <div class="answer-edit-row">
+
+                                    <input type="checkbox"
+                                           name="q2-correct[]"
+                                           value="1"
+                                           aria-label="Первый вариант правильный"
+                                           checked>
+
+                                    <input type="text"
+                                           value="&lt;h1&gt;"
+                                           aria-label="Первый вариант ответа">
+
+                                    <button type="button"
+                                            class="remove-answer"
+                                            aria-label="Удалить первый вариант"
+                                            disabled>✕</button>
+
+                                </div>
+
+                                <div class="answer-edit-row">
+
+                                    <input type="checkbox"
+                                           name="q2-correct[]"
+                                           value="2"
+                                           aria-label="Второй вариант правильный"
+                                           checked>
+
+                                    <input type="text"
+                                           value="&lt;p&gt;"
+                                           aria-label="Второй вариант ответа">
+
+                                    <button type="button"
+                                            class="remove-answer"
+                                            aria-label="Удалить второй вариант"
+                                            disabled>✕</button>
+
+                                </div>
+
+                                <div class="answer-edit-row">
+
+                                    <input type="checkbox"
+                                           name="q2-correct[]"
+                                           value="3"
+                                           aria-label="Третий вариант правильный">
+
+                                    <input type="text"
+                                           value="background-color"
+                                           aria-label="Третий вариант ответа">
+
+                                    <button type="button"
+                                            class="remove-answer"
+                                            aria-label="Удалить третий вариант"
+                                            disabled>✕</button>
+
+                                </div>
+
+                                <div class="answer-edit-row">
+
+                                    <input type="checkbox"
+                                           name="q2-correct[]"
+                                           value="4"
+                                           aria-label="Четвёртый вариант правильный"
+                                           checked><input type="text"
+                                           value="&lt;div&gt;"
+                                           aria-label="Четвёртый вариант ответа">
+
+                                    <button type="button"
+                                            class="remove-answer"
+                                            aria-label="Удалить четвёртый вариант"
+                                            disabled>✕</button>
+
+                                </div>
+
+                            </fieldset>
+
+                            <button type="button"
+                                    class="btn btn-outline add-answer-btn"
+                                    disabled>
+                                + Добавить вариант ответа
+                            </button>
+
+                            <div class="form-group">
+
+                                <label for="q2-explanation">
+                                    Объяснение правильного ответа
+                                </label>
+
+                                <textarea id="q2-explanation"
+                                          rows="2">h1, p и div являются HTML-тегами. background-color является свойством CSS.</textarea>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Вопрос 3 -->
+                    <details class="editor-module question-preview">
+
+                        <summary>
+
+                            <div>
+                                <strong>
+                                    Вопрос № 3. Создание ссылки
+                                </strong>
+
+                                <small>
+                                    Один правильный ответ · 1 балл
+                                </small>
+                            </div>
+
+                        </summary>
+
+                        <div class="question-preview-content">
+
+                            <div class="form-group">
+
+                                <label for="q3-title">
+                                    Текст вопроса
+                                </label>
+
+                                <textarea id="q3-title"
+                                          rows="2">Какой тег используется для создания ссылки?</textarea>
+
+                            </div>
+
+                            <fieldset class="answer-editor-fieldset">
+
+                                <legend>Варианты ответов</legend>
+
+                                <div class="answer-edit-row">
+
+                                    <input type="radio"
+                                           name="q3-correct"
+                                           value="1"
+                                           aria-label="Первый вариант правильный">
+
+                                    <input type="text"
+                                           value="&lt;p&gt;"
+                                           aria-label="Первый вариант ответа">
+
+                                </div>
+
+                                <div class="answer-edit-row">
+
+                                    <input type="radio"
+                                           name="q3-correct"
+                                           value="2"
+                                           aria-label="Второй вариант правильный">
+
+                                    <input type="text"
+                                           value="&lt;img&gt;"
+                                           aria-label="Второй вариант ответа">
+
+                                </div>
+
+                                <div class="answer-edit-row">
+
+                                    <input type="radio"
+                                           name="q3-correct"
+                                           value="3"
+                                           aria-label="Третий вариант правильный"
+                                           checked>
+
+                                    <input type="text"
+                                           value="&lt;a&gt;"
+                                           aria-label="Третий вариант ответа">
+
+                                </div>
+
+                                <div class="answer-edit-row">
+
+                                    <input type="radio"
+                                           name="q3-correct"
+                                           value="4"
+                                           aria-label="Четвёртый вариант правильный">
+
+                                    <input type="text"
+                                           value="&lt;div&gt;"
+                                           aria-label="Четвёртый вариант ответа">
+
+                                </div>
+
+                            </fieldset>
+
+                        </div>
+
+                    </details>
+
+                    <!-- Вопрос 4 -->
+                    <details class="editor-module question-preview">
+
+                        <summary>
+
+                            <div>
+                                <strong>
+                                    Вопрос № 4. HTML-списки
+                                </strong>
+
+                                <small>
+                                    Несколько правильных ответов · 1 балл
+                                </small>
+                            </div>
+
+                        </summary>
+
+                        <div class="question-preview-content">
+
+                            <div class="form-group">
+
+                                <label for="q4-title">
+                                    Текст вопроса
+                                </label>
+
+                                <textarea id="q4-title"
+                                          rows="2">Какие теги используются для создания списков?</textarea>
+
+                            </div>
+
+                            <fieldset class="answer-editor-fieldset">
+
+                                <legend>Варианты ответов</legend>
+
+                                <div class="answer-edit-row">
+
+                                    <input type="checkbox"
+                                           name="q4-correct[]"
+                                           value="1"
+                                           aria-label="Первый вариант правильный"
+                                           checked>
+
+                                    <input type="text"
+                                           value="&lt;ul&gt;"
+                                           aria-label="Первый вариант ответа">
+
+                                </div>
+
+                                <div class="answer-edit-row">
+
+                                    <input type="checkbox"
+                                           name="q4-correct[]"
+                                           value="2"
+                                           aria-label="Второй вариант правильный"
+                                           checked>
+
+                                    <input type="text"
+                                           value="&lt;ol&gt;"
+                                           aria-label="Второй вариант ответа">
+
+                                </div>
+
+                                <div class="answer-edit-row">
+
+                                    <input type="checkbox"
+                                           name="q4-correct[]"
+                                           value="3"
+                                           aria-label="Третий вариант правильный"
+                                           checked>
+
+                                    <input type="text"
+                                           value="&lt;li&gt;"
+                                           aria-label="Третий вариант ответа">
+
+                                </div>
+
+                                <div class="answer-edit-row">
+
+                                    <input type="checkbox"
+                                           name="q4-correct[]"
+                                           value="4"
+                                           aria-label="Четвёртый вариант правильный"><input type="text"
+                                           value="&lt;table&gt;"
+                                           aria-label="Четвёртый вариант ответа">
+
+                                </div>
+
+                            </fieldset>
+
+                        </div>
+
+                    </details>
+
+                    <!-- Вопрос 5 -->
+                    <details class="editor-module question-preview">
+
+                        <summary>
+
+                            <div>
+                                <strong>
+                                    Вопрос № 5. Структура страницы
+                                </strong>
+
+                                <small>
+                                    Один правильный ответ · 1 балл
+                                </small>
+                            </div>
+
+                        </summary>
+
+                        <div class="question-preview-content">
+
+                            <div class="form-group">
+
+                                <label for="q5-title">
+                                    Текст вопроса
+                                </label>
+
+                                <textarea id="q5-title"
+                                          rows="2">Где находится видимое содержимое HTML-страницы?</textarea>
+
+                            </div>
+
+                            <fieldset class="answer-editor-fieldset">
+
+                                <legend>Варианты ответов</legend>
+
+                                <div class="answer-edit-row">
+
+                                    <input type="radio"
+                                           name="q5-correct"
+                                           value="1"
+                                           aria-label="Первый вариант правильный">
+
+                                    <input type="text"
+                                           value="&lt;head&gt;"
+                                           aria-label="Первый вариант ответа">
+
+                                </div>
+
+                                <div class="answer-edit-row">
+
+                                    <input type="radio"
+                                           name="q5-correct"
+                                           value="2"
+                                           aria-label="Второй вариант правильный"
+                                           checked>
+
+                                    <input type="text"
+                                           value="&lt;body&gt;"
+                                           aria-label="Второй вариант ответа">
+
+                                </div>
+
+                                <div class="answer-edit-row">
+
+                                    <input type="radio"
+                                           name="q5-correct"
+                                           value="3"
+                                           aria-label="Третий вариант правильный">
+
+                                    <input type="text"
+                                           value="&lt;title&gt;"
+                                           aria-label="Третий вариант ответа">
+
+                                </div>
+
+                                <div class="answer-edit-row">
+
+                                    <input type="radio"
+                                           name="q5-correct"
+                                           value="4"
+                                           aria-label="Четвёртый вариант правильный">
+
+                                    <input type="text"
+                                           value="&lt;meta&gt;"
+                                           aria-label="Четвёртый вариант ответа">
+
+                                </div>
+
+                            </fieldset>
+
+                        </div>
+
+                    </details>
+
+                </section>
+
+                <!-- Добавление нового вопроса -->
+                <section class="content-panel editor-panel"
+                         id="new-question">
+
+                    <h2>Добавление нового вопроса</h2>
+
+                    <p class="editor-description">
+                        Заполни информацию о новом вопросе.
+                    </p>
+
+                    <div class="editor-form">
+
+                        <div class="form-group">
+
+                            <label for="new-question-title">
+                                Текст вопроса
+                            </label>
+
+                            <textarea
+                                id="new-question-title"
+                                rows="3"
+                                placeholder="Введите текст вопроса..."
+                            ></textarea>
+
+                        </div>
+
+                        <div class="editor-form-grid">
+
+                            <div class="form-group">
+
+                                <label for="new-question-type">
+                                    Тип вопроса
+                                </label>
+
+                                <select id="new-question-type">
+
+                                    <option value="single">
+                                        Один правильный ответ
+                                    </option>
+
+                                    <option value="multiple">
+                                        Несколько правильных ответов
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="new-question-points">
+                                    Количество баллов
+                                </label>
+
+                                <input type="number"
+                                       id="new-question-points"
+                                       min="1"
+                                       value="1">
+
+                            </div>
+
+                        </div>
+
+                        <fieldset class="answer-editor-fieldset">
+
+                            <legend>Варианты ответов</legend>
+
+                            <div class="answer-edit-row">
+
+                                <input type="radio"
+                                       name="new-correct"
+                                       value="1"
+                                       aria-label="Первый вариант правильный">
+
+                                <input type="text"
+                                       placeholder="Вариант ответа № 1"
+                                       aria-label="Первый вариант ответа">
+
+                            </div>
+
+                            <div class="answer-edit-row">
+
+                                <input type="radio"
+                                       name="new-correct"
+                                       value="2"
+                                       aria-label="Второй вариант правильный">
+
+                                <input type="text"
+                                       placeholder="Вариант ответа № 2"
+                                       aria-label="Второй вариант ответа">
+
+                            </div>
+
+                        </fieldset>
+
+                        <button type="button"
+                                class="btn btn-outline add-answer-btn"
+                                disabled>
+                            + Добавить вариант ответа
+                        </button>
+
+                        <div class="form-group">
+
+                            <label for="new-explanation">
+                                Объяснение правильного ответа
+                            </label>
+
+                            <textarea id="new-explanation"
+                                      rows="3"
+                                      placeholder="Введите объяснение..."></textarea>
+
+                        </div>
+
+                        <div class="editor-form-actions"><button type="button"
+                                    class="btn btn-primary"
+                                    disabled>
+                                + Создать вопрос
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Публикация теста -->
+                <section class="content-panel editor-panel"
+                         id="test-publication">
+
+                    <h2>Публикация теста</h2>
+
+                    <p class="editor-description">
+
+                        Проверь настройки и правильность
+                        ответов перед публикацией.
+
+                    </p>
+
+                    <div class="publication-checklist">
+
+                        <div>
+                            <span class="check-success">✓</span>
+                            Название теста заполнено
+                        </div>
+
+                        <div>
+                            <span class="check-success">✓</span>
+                            Выбран курс и раздел
+                        </div>
+
+                        <div>
+                            <span class="check-success">✓</span>
+                            Добавлено 5 вопросов
+                        </div>
+
+                        <div>
+                            <span class="check-success">✓</span>
+                            Указаны правильные ответы
+                        </div>
+
+                        <div>
+                            <span class="check-success">✓</span>
+                            Установлен лимит времени
+                        </div>
+
+                        <div>
+                            <span class="check-pending">○</span>
+                            Тест готов к итоговой проверке
+                        </div>
+
+                    </div>
+
+                    <div class="publication-notice">
+
+                        <strong>Обрати внимание</strong>
+
+                        <p>
+                            После публикации тест станет доступен
+                            студентам, выполнившим необходимые
+                            условия обучения.
+                        </p>
+
+                    </div>
+
+                    <div class="editor-form-actions">
+
+                        <a href="test.html" class="btn btn-outline">
+                            Предпросмотр теста
+                        </a>
+
+                        <button type="button"
+                                class="btn btn-outline">
+                            Сохранить черновик
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-publish">
+                            Опубликовать тест
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <div class="dashboard-footer">
+                    © 2026 Учись+ — образовательная платформа.
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Управление курсами | Учись+</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dashboard-page editor-page admin-page admin-courses-page">
+
+    <div class="dashboard">
+
+        <!-- Боковое меню -->
+        <aside class="dashboard-sidebar">
+
+            <a href="../index.html" class="logo">
+                Учись<span>+</span>
+            </a>
+
+            <div class="sidebar-label">
+                Администрирование
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <a href="admin.html#admin-overview"
+                   class="sidebar-link">
+                    <span class="sidebar-icon">▦</span>
+                    Обзор
+                </a>
+
+                <a href="admin.html#admin-users"
+                   class="sidebar-link">
+                    <span class="sidebar-icon">👥</span>
+                    Пользователи
+                </a>
+
+                <a href="admin-courses.html"
+                   class="sidebar-link active"
+                   aria-current="page">
+                    <span class="sidebar-icon">📚</span>
+                    Управление курсами
+                </a>
+
+                <a href="roles.html" class="sidebar-link">
+                    <span class="sidebar-icon">🛡</span>
+                    Роли и права
+                </a>
+
+                <a href="logs.html" class="sidebar-link">
+                    <span class="sidebar-icon">☷</span>
+                    Журнал действий
+                </a>
+
+                <a href="../index.html" class="sidebar-link">
+                    <span class="sidebar-icon">⌂</span>
+                    На главную
+                </a>
+
+            </nav>
+
+            <!-- Профиль администратора -->
+            <div class="sidebar-bottom">
+
+                <div class="student-profile">
+
+                    <div class="student-avatar">АД</div>
+
+                    <div>
+                        <h4>Администратор</h4>
+                        <p>Управление системой</p>
+                    </div>
+
+                </div>
+
+                <a href="login.html" class="logout-link">
+                    ↪️ Выйти
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- Основная область -->
+        <main class="dashboard-main">
+
+            <div class="dashboard-topbar">
+
+                <span>
+                    Панель администратора / Управление курсами
+                </span>
+
+                <div class="topbar-profile">
+                    Администратор
+                    <div class="student-avatar">АД</div>
+                </div>
+
+            </div>
+
+            <div class="dashboard-content">
+
+                <!-- Заголовок -->
+                <div class="editor-heading">
+
+                    <div>
+
+                        <a href="admin.html" class="editor-back">
+                            ← Вернуться в панель администратора
+                        </a>
+
+                        <h1>Управление курсами</h1>
+
+                        <p>
+                            Просматривай учебные курсы,
+                            контролируй публикации и управляй
+                            содержимым платформы.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Общая статистика -->
+                <section class="admin-stats"
+                         aria-label="Статистика курсов">
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon purple">📚</div>
+
+                        <strong>5</strong>
+
+                        <p>Всего курсов</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon green">✓</div>
+
+                        <strong>3</strong>
+
+                        <p>Опубликовано</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon orange">✎</div>
+
+                        <strong>1</strong>
+
+                        <p>Черновики</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon archive-icon">▣</div>
+
+                        <strong>1</strong>
+
+                        <p>В архиве</p>
+
+                    </article>
+
+                </section>
+
+                <!-- Все курсы платформы -->
+                <section class="content-panel admin-courses-panel">
+
+                    <div class="editor-section-heading">
+
+                        <div>
+
+                            <h2>Все курсы платформы</h2>
+
+                            <p>
+                                Список учебных курсов
+                                всех преподавателей.
+                            </p>
+
+                        </div>
+
+                        <a href="../index.html#courses"
+                           class="btn btn-outline">
+                            Открыть каталог
+                        </a>
+
+                    </div>
+
+                    <!-- Фильтры -->
+                    <div class="admin-course-filters">
+
+                        <input
+                            type="search"
+                            class="search-input"
+                            placeholder="Поиск по названию..."
+                            aria-label="Поиск курса"
+                        >
+
+                        <select aria-label="Категория курса">
+
+                            <option value="all">
+                                Все категории
+                            </option>
+
+                            <option value="programming">
+                                Программирование
+                            </option>
+
+                            <option value="design">
+                                Дизайн
+                            </option>
+
+                            <option value="database">
+                                Базы данных
+                            </option>
+
+                            <option value="other">
+                                Другие
+                            </option>
+
+                        </select>
+
+                        <select aria-label="Преподаватель">
+
+                            <option value="all">
+                                Все преподаватели
+                            </option>
+
+                            <option value="1">
+                                Александр Морозов
+                            </option>
+
+                            <option value="2">
+                                Елена Орлова
+                            </option>
+
+                            <option value="3">
+                                Дмитрий Волков
+                            </option>
+
+                            <option value="4">
+                                Мария Кузнецова
+                            </option>
+
+                        </select>
+
+                        <select aria-label="Статус курса">
+
+                            <option value="all">
+                                Все статусы
+                            </option>
+
+                            <option value="published">
+                                Опубликованные
+                            </option>
+
+                            <option value="draft">
+                                Черновики
+                            </option>
+
+                            <option value="hidden">
+                                Скрытые
+                            </option>
+
+                            <option value="archived">
+                                Архивные
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Таблица курсов -->
+                    <div class="table-wrapper">
+
+                        <table class="student-table admin-course-table">
+
+                            <thead><tr>
+                                    <th>ID</th>
+                                    <th>Название курса</th>
+                                    <th>Преподаватель</th>
+                                    <th>Уроки</th>
+                                    <th>Студенты</th>
+                                    <th>Статус</th>
+                                    <th>Действия</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <!-- Курс 1 -->
+                                <tr>
+
+                                    <td>1</td>
+
+                                    <td>
+
+                                        <div class="admin-course-name">
+
+                                            <div class="mini-course-cover programming">
+                                                HTML
+                                            </div>
+
+                                            <div>
+
+                                                <strong>
+                                                    Основы веб-разработки
+                                                </strong>
+
+                                                <small>
+                                                    Программирование
+                                                </small>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>Александр Морозов</td>
+
+                                    <td>12</td>
+
+                                    <td>24</td>
+
+                                    <td>
+
+                                        <span class="publication-status published">
+                                            Опубликован
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="admin-table-actions">
+
+                                            <a href="course.html"
+                                               class="btn btn-outline">
+                                                Просмотр
+                                            </a>
+
+                                            <a href="#course-management"
+                                               class="btn btn-primary">
+                                                Управление
+                                            </a>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                                <!-- Курс 2 -->
+                                <tr>
+
+                                    <td>2</td>
+
+                                    <td>
+
+                                        <div class="admin-course-name">
+
+                                            <div class="mini-course-cover design">
+                                                UI/UX
+                                            </div>
+
+                                            <div>
+
+                                                <strong>
+                                                    Основы UI/UX-дизайна
+                                                </strong>
+
+                                                <small>Дизайн</small>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>Елена Орлова</td>
+
+                                    <td>8</td>
+
+                                    <td>15</td>
+
+                                    <td>
+
+                                        <span class="publication-status published">
+                                            Опубликован
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="admin-table-actions">
+
+                                            <button type="button"
+                                                    class="btn btn-outline"
+                                                    disabled>
+                                                Просмотр
+                                            </button>
+
+                                            <button type="button"
+                                                    class="btn btn-primary"
+                                                    disabled>
+                                                Управление
+                                            </button>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                                <!-- Курс 3 -->
+                                <tr>
+
+                                    <td>3</td>
+
+                                    <td>
+
+                                        <div class="admin-course-name">
+
+                                            <div class="mini-course-cover database">
+                                                SQL
+                                            </div>
+
+                                            <div>
+
+                                                <strong>
+                                                    Базы данных и SQL
+                                                </strong>
+
+                                                <small>Базы данных</small>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>Дмитрий Волков</td>
+
+                                    <td>10</td>
+
+                                    <td>18</td>
+
+                                    <td>
+
+                                        <span class="publication-status published">
+                                            Опубликован
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="admin-table-actions">
+
+                                            <button type="button"
+                                                    class="btn btn-outline"
+                                                    disabled>
+                                                Просмотр
+                                            </button>
+
+                                            <button type="button"
+                                                    class="btn btn-primary"
+                                                    disabled>
+                                                Управление
+                                            </button>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                                <!-- Курс 4 -->
+                                <tr>
+
+                                    <td>4</td>
+
+                                    <td>
+
+                                        <div class="admin-course-name">
+
+                                            <div class="mini-course-cover javascript-cover">
+                                                JS
+                                            </div>
+
+                                            <div>
+
+                                                <strong>
+                                                    JavaScript для начинающих
+                                                </strong>
+
+                                                <small>
+                                                    Программирование
+                                                </small>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>Александр Морозов</td><td>4</td>
+
+                                    <td>0</td>
+
+                                    <td>
+
+                                        <span class="publication-status draft">
+                                            Черновик
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="admin-table-actions">
+
+                                            <button type="button"
+                                                    class="btn btn-primary"
+                                                    disabled>
+                                                Управление
+                                            </button>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                                <!-- Курс 5 -->
+                                <tr>
+
+                                    <td>5</td>
+
+                                    <td>
+
+                                        <div class="admin-course-name">
+
+                                            <div class="mini-course-cover archived-cover">
+                                                IT
+                                            </div>
+
+                                            <div>
+
+                                                <strong>
+                                                    Основы информатики
+                                                </strong>
+
+                                                <small>Другие</small>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>Мария Кузнецова</td>
+
+                                    <td>6</td>
+
+                                    <td>10</td>
+
+                                    <td>
+
+                                        <span class="publication-status archived">
+                                            В архиве
+                                        </span>
+
+                                    </td>
+
+                                    <td>
+
+                                        <div class="admin-table-actions">
+
+                                            <button type="button"
+                                                    class="btn btn-outline"
+                                                    disabled>
+                                                Восстановить
+                                            </button>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="report-table-footer">
+
+                        <span>Показано 5 из 5 курсов</span>
+
+                        <div class="report-pagination">
+
+                            <button type="button" disabled>
+                                ←
+                            </button>
+
+                            <button type="button" class="active">
+                                1
+                            </button>
+
+                            <button type="button" disabled>
+                                →
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Управление конкретным курсом -->
+                <section class="content-panel editor-panel"
+                         id="course-management">
+
+                    <h2>Управление курсом</h2>
+
+                    <p class="editor-description">
+                        Просмотр информации и изменение
+                        состояния выбранного курса.
+                    </p>
+
+                    <div class="managed-course-preview">
+
+                        <div class="enrolled-image programming">
+                            HTML / CSS
+                        </div>
+
+                        <div class="managed-course-info">
+
+                            <span class="publication-status published">
+                                Опубликован
+                            </span>
+
+                            <h3>Основы веб-разработки</h3>
+
+                            <p>
+                                Преподаватель: Александр Морозов
+                            </p>
+
+                            <p>
+                                Категория: Программирование
+                            </p>
+
+                            <p>
+                                Начальный уровень
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Статистика выбранного курса -->
+                    <div class="student-detail-stats">
+
+                        <div>
+                            <strong>12</strong>
+                            <span>Уроков</span>
+                        </div>
+
+                        <div>
+                            <strong>3</strong>
+                            <span>Теста</span>
+                        </div>
+
+                        <div>
+                            <strong>24</strong>
+                            <span>Студента</span>
+                        </div>
+
+                    </div>
+
+                    <!-- Изменение статуса -->
+                    <form class="editor-form">
+
+                        <div class="editor-form-grid">
+
+                            <div class="form-group">
+
+                                <label for="course-status">
+                                    Статус курса
+                                </label>
+
+                                <select id="course-status"
+                                        name="status">
+
+                                    <option value="published" selected>
+                                        Опубликован
+                                    </option>
+
+                                    <option value="draft">
+                                        Черновик
+                                    </option>
+
+                                    <option value="hidden">
+                                        Скрыт
+                                    </option>
+
+                                    <option value="archived">
+                                        В архиве
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="course-author">
+                                    Преподаватель
+                                </label>
+
+                                <select id="course-author"
+                                        name="teacher_id">
+
+                                    <option value="1" selected>
+                                        Александр Морозов
+                                    </option>
+
+                                    <option value="2">
+                                        Елена Орлова
+                                    </option>
+
+                                    <option value="3">
+                                        Дмитрий Волков
+                                    </option>
+
+                                    <option value="4">
+                                        Мария Кузнецова
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="management-reason">
+                                Причина изменения
+                            </label><textarea
+                                id="management-reason"
+                                name="reason"
+                                rows="4"
+                                placeholder="Укажите причину изменения статуса курса..."
+                            ></textarea>
+
+                            <small class="form-hint">
+                                Информация будет сохранена
+                                в журнале действий администратора.
+                            </small>
+
+                        </div>
+
+                        <div class="editor-form-actions">
+
+                            <a href="course.html"
+                               class="btn btn-outline">
+                                Просмотреть курс
+                            </a>
+
+                            <button type="button"
+                                    class="btn btn-primary"
+                                    disabled>
+                                Сохранить изменения
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- Информация о статусах -->
+                <section class="content-panel editor-panel">
+
+                    <h2>Статусы учебных курсов</h2>
+
+                    <div class="course-status-guide">
+
+                        <div class="course-status-item">
+
+                            <span class="publication-status published">
+                                Опубликован
+                            </span>
+
+                            <p>
+                                Курс доступен студентам
+                                в общем каталоге платформы.
+                            </p>
+
+                        </div>
+
+                        <div class="course-status-item">
+
+                            <span class="publication-status draft">
+                                Черновик
+                            </span>
+
+                            <p>
+                                Курс находится на этапе разработки
+                                и не доступен студентам.
+                            </p>
+
+                        </div>
+
+                        <div class="course-status-item">
+
+                            <span class="publication-status hidden-course">
+                                Скрыт
+                            </span>
+
+                            <p>
+                                Курс временно исключён из каталога.
+                                Новая запись на курс недоступна.
+                            </p>
+
+                        </div>
+
+                        <div class="course-status-item">
+
+                            <span class="publication-status archived">
+                                В архиве
+                            </span>
+
+                            <p>
+                                Курс выведен из активного обучения.
+                                История студентов сохраняется.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Опасные действия -->
+                <section class="content-panel danger-zone">
+
+                    <h2>Дополнительные действия</h2>
+
+                    <div class="danger-action">
+
+                        <div>
+
+                            <h3>Скрыть курс</h3>
+
+                            <p>
+                                Временно убрать курс из каталога.
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-outline"
+                                disabled>
+                            Скрыть курс
+                        </button>
+
+                    </div>
+
+                    <div class="danger-action">
+
+                        <div>
+
+                            <h3>Архивировать курс</h3>
+
+                            <p>
+                                Прекратить активное обучение,
+                                сохранив материалы и результаты.
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-outline"
+                                disabled>
+                            В архив
+                        </button>
+
+                    </div>
+
+                    <div class="danger-action">
+
+                        <div>
+
+                            <h3>Удалить курс</h3>
+
+                            <p>
+                                Окончательное удаление допускается
+                                только при отсутствии связанных
+                                записей об обучении и результатах.
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-danger-outline"
+                                disabled>
+                            Удалить курс
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <div class="dashboard-footer">
+                    © 2026 Учись+ — образовательная платформа.
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

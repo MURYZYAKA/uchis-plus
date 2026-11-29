@@ -1,0 +1,6007 @@
+/* =========================
+   1. Основные настройки
+========================= */
+
+:root {
+    --primary: #7355DB;
+    --primary-hover: #6042C5;
+    --primary-light: #EDE9FE;
+    --background: #F7F8FC;
+    --white: #FFFFFF;
+    --text: #26223D;
+    --text-secondary: #777B8E;
+    --border: #E1E3EC;
+    --success: #16A34A;
+    --error: #DC2626;
+    --radius: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: Inter, Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+}
+
+.container {
+    max-width: 1240px;
+    width: 92%;
+    margin: 0 auto;
+}
+
+
+/* =========================
+   2. Шапка сайта
+========================= */
+
+.header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-content {
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navigation a {
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.navigation a:first-child {
+    color: var(--primary);
+}
+
+.navigation a:hover {
+    color: var(--primary);
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+
+/* =========================
+   3. Кнопки
+========================= */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 11px 22px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background: var(--primary-light);
+}
+
+
+/* =========================
+   4. Приветственный блок
+========================= */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    margin-top: 32px;
+    padding: 65px 50px;
+    min-height: 370px;
+    display: flex;
+    align-items: center;
+    border-radius: 24px;
+    background: linear-gradient(
+        120deg,
+        #F0ECFF,
+        #E4DCFC
+    );
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 620px;
+}
+
+.hero-label {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 52px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero p {
+    color: #66617B;
+    font-size: 17px;
+    max-width: 490px;
+    margin-bottom: 28px;
+}
+
+.hero .btn {
+    padding: 14px 28px;
+}
+
+/* Декоративные круги */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: rgba(115, 85, 219, 0.08);
+    right: -40px;
+    top: -80px;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 2px dashed rgba(115, 85, 219, 0.2);
+    border-radius: 50%;
+    right: 100px;
+    bottom: -70px;
+}
+
+
+/* =========================
+   5. Каталог курсов
+========================= */
+
+.courses {
+    margin-top: 48px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.section-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.search-input {
+    width: 320px;
+    padding: 12px 18px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.search-input:focus {
+    border-color: var(--primary);
+}
+
+.search-input::placeholder {
+    color: var(--text-secondary);
+}
+
+
+/* =========================
+   6. Категории
+========================= */
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 26px;
+}
+
+.category {
+    background: var(--white);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.category:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.category.active {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+}
+
+
+/* =========================
+   7. Карточки курсов
+========================= */
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.course-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(38, 34, 61, 0.09);
+}
+
+.course-image {
+    height: 180px;
+    border-radius: 11px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.programming {
+    background: #E9E3FD;
+    color: #7355DB;
+}
+
+.design {
+    background: #FCE8D8;
+    color: #CB702A;
+}
+
+.database {
+    background: #DCF3E9;
+    color: #248765;
+}
+
+.course-content {
+    padding: 18px 8px 8px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.course-category {
+    align-self: flex-start;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.course-content h3 {
+    font-size: 20px;
+    line-height: 1.4;
+    margin-top: 12px;
+    margin-bottom: 10px;
+}
+
+.course-content p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.course-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 15px 0;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.course-content .btn {
+    width: 100%;
+    margin-top: 8px;
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.course-content .btn:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+
+/* =========================
+   8. О платформе
+========================= */
+
+.about {
+    margin: 48px 0;
+    padding: 35px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.about h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.about p {
+    color: var(--text-secondary);
+    max-width: 750px;
+}
+
+
+/* =========================
+   9. Подвал сайта
+========================= */
+
+.footer {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+}
+
+.footer-content {
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer p {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+
+/* =========================
+   10. Адаптация под планшеты
+========================= */
+
+@media (max-width: 1000px) {
+
+    .header-content {
+        flex-wrap: wrap;
+        padding: 16px 0;
+    }
+
+    .navigation {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .course-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero {
+        padding: 40px;
+    }
+    html {
+        scroll-padding-top: 150px;
+    }
+
+}
+
+
+/* =========================
+   11. Адаптация под телефоны
+========================= */
+
+@media (max-width: 600px) {
+
+    .header {
+        position: static;
+    }
+
+    .header-content {
+        justify-content: center;
+        gap: 16px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .navigation {
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    .navigation a {
+        font-size: 13px;
+    }
+
+    .auth-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .hero {
+        padding: 32px 24px;
+        margin-top: 20px;
+        min-height: 320px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .hero-label {
+        font-size: 10px;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .section-header h2 {
+        font-size: 24px;
+    }
+
+    .search-input {
+        width: 100%;
+    }
+
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .course-image {
+        height: 160px;
+    }
+
+    .categories {
+        gap: 8px;
+    }
+
+    .category {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    .about {
+        padding: 24px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding: 24px 0;
+    }
+
+    html {
+        scroll-padding-top: 20px;
+    }
+
+}
+
+
+/* =========================
+   12. Уменьшение анимации
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+
+}/* =========================
+   13. Страница курса
+========================= */
+
+.course-page .navigation a:first-child {
+    color: var(--text);
+}
+
+.course-page .navigation a:nth-child(2) {
+    color: var(--primary);
+}
+
+/* Навигационная цепочка */
+
+.breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 28px 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.breadcrumbs a:hover {
+    color: var(--primary);
+}
+
+
+/* Главный баннер курса */
+
+.course-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    padding: 45px;
+    background: linear-gradient(120deg, #F0ECFF, #E4DCFC);
+    border-radius: 24px;
+    margin-bottom: 32px;
+}
+
+.course-banner-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.course-banner h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.course-banner p {
+    color: #66617B;
+    font-size: 16px;
+    max-width: 550px;
+    margin-bottom: 25px;
+}
+
+.course-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.course-meta span {
+    background: rgba(255, 255, 255, 0.65);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+}
+
+.course-banner-image {
+    width: 280px;
+    min-height: 180px;
+    background: rgba(115, 85, 219, 0.09);
+    color: var(--primary);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+
+/* Расположение основных блоков */
+
+.course-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    gap: 28px;
+    align-items: start;
+    margin-bottom: 50px;
+}
+
+.course-main {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.content-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+}
+
+.content-panel h2 {
+    font-size: 25px;
+    margin-bottom: 16px;
+}
+
+.content-panel p {
+    font-size: 15px;
+    color: var(--text-secondary);
+}
+
+.content-panel h3 {
+    font-size: 19px;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+
+/* Список навыков */
+
+.learning-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.learning-list li {
+    position: relative;
+    padding-left: 28px;
+    font-size: 15px;
+}
+
+.learning-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--success);
+    font-weight: bold;
+}
+
+
+/* Программа обучения */
+
+.program-description {
+    margin-bottom: 22px;
+}
+
+.course-module {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 14px;
+    overflow: hidden;
+}
+
+.course-module:last-child {
+    margin-bottom: 0;
+}
+
+.course-module summary {
+    background: var(--background);
+    padding: 18px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.course-module summary:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.course-module[open] summary {
+    color: var(--primary);
+    background: var(--primary-light);
+}
+
+.module-lessons {
+    padding: 5px 16px;
+}
+
+.lesson-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.lesson-row:last-child {
+    border-bottom: none;
+}
+
+a.lesson-row:hover {
+    color: var(--primary);
+}
+
+.lesson-icon {
+    width: 25px;
+    flex-shrink: 0;
+    text-align: center;
+    color: var(--primary);
+}
+
+.lesson-status {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--success);
+}
+
+.locked {
+    color: var(--text-secondary);
+}
+
+.test-row {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.test-row .lesson-status {
+    color: var(--text-secondary);
+}
+
+
+/* Правая панель записи */
+
+.course-sidebar {
+    position: sticky;
+    top: 110px;
+}
+
+.enrollment-label {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.enrollment-panel .course-price {
+    font-size: 32px;
+    color: var(--text);
+    margin: 5px 0 20px;
+}
+
+.enrollment-panel .btn {
+    width: 100%;
+    padding: 14px;
+}
+
+.enrollment-panel .enrollment-note {
+    font-size: 12px;
+    text-align: center;
+    margin-top: 12px;
+}
+
+.course-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 25px 0;
+    font-size: 14px;
+}
+
+
+/* Информация о преподавателе */
+
+.teacher-block {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+.teacher-block h3 {
+    font-size: 16px;
+    margin-top: 0;
+}
+
+.teacher-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.teacher-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.teacher-profile h4 {
+    font-size: 14px;
+}
+
+.teacher-profile p {
+    font-size: 12px;
+}
+
+
+/* Адаптация страницы курса */
+
+@media (max-width: 1000px) {
+
+    .course-sidebar {
+        top: 170px;
+    }
+
+    .course-banner {
+        padding: 35px;
+    }
+
+    .course-banner-image {
+        width: 200px;
+        font-size: 26px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .course-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .course-sidebar {
+        position: static;
+        grid-row: 1;
+    }
+
+    .course-banner {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 25px;
+    }
+
+    .course-banner-image {
+        width: 100%;
+        min-height: 130px;
+    }
+
+    .content-panel {
+        padding: 20px;
+    }
+
+    .lesson-row {
+        flex-wrap: wrap;
+        font-size: 13px;
+    }
+
+    .breadcrumbs {
+        font-size: 11px;
+    }
+
+}/* =========================
+   14. Авторизация и регистрация
+========================= */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(
+            circle at 10% 20%,
+            #EDE9FE,
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 90% 80%,
+            #E4DCFC,
+            transparent 40%
+        ),
+        var(--background);
+}
+
+
+/* Основной контейнер */
+
+.auth-container {
+    width: 92%;
+    max-width: 460px;
+    margin: 40px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.auth-logo {
+    font-size: 34px;
+    margin-bottom: 25px;
+}
+
+
+/* Карточка формы */
+
+.auth-card {
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: 0 12px 40px rgba(38, 34, 61, 0.06);
+}
+
+
+/* Заголовок формы */
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.auth-icon {
+    width: 64px;
+    height: 64px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+}
+
+.auth-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.auth-heading h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+.auth-heading p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+
+/* Поля формы */
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px 15px;
+    background: var(--white);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder {
+    color: #A0A2B0;
+}
+
+.form-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(115, 85, 219, 0.10);
+}
+
+.form-hint {
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+
+/* Дополнительные параметры */
+
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.checkbox-label input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+
+/* Кнопка отправки формы */
+
+.auth-submit {
+    width: 100%;
+    min-height: 48px;
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+
+/* Информация о регистрации */
+
+.registration-info {
+    background: var(--primary-light);
+    border-radius: 9px;
+    padding: 13px;
+    color: var(--primary);
+    font-size: 12px;
+}
+
+
+/* Нижняя часть карточки */
+
+.auth-bottom {
+    margin-top: 25px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.auth-bottom p {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.auth-bottom a {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.auth-bottom a:hover {
+    text-decoration: underline;
+}
+
+
+/* Возвращение на главную */
+
+.back-link {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-top: 25px;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: var(--primary);
+}
+
+.auth-copyright {
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: 11px;
+    margin-top: 22px;
+}
+
+
+/* Состояния ошибок и успешных действий */
+
+.form-message {
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+.form-message.error {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+.form-message.success {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.form-group input.input-error {
+    border-color: var(--error);
+}
+
+
+/* Адаптация под телефоны */
+
+@media (max-width: 600px) {
+
+    .auth-container {
+        margin: 25px auto;
+    }
+
+    .auth-card {
+        padding: 25px 20px;
+        border-radius: 16px;
+    }
+
+    .auth-heading h1 {
+        font-size: 24px;
+    }
+
+    .auth-logo {
+        font-size: 30px;
+    }
+
+    .auth-form {
+        gap: 16px;
+    }
+
+    .form-group input {
+        font-size: 16px;
+    }
+
+}/* =========================
+   15. Личный кабинет студента
+========================= */
+
+.dashboard-page {
+    background: var(--background);
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+
+/* Боковая панель */
+
+.dashboard-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-sidebar .logo {
+    margin: 0 12px 40px;
+}
+
+.sidebar-label {
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 12px 15px;
+}
+
+.sidebar-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    border-radius: 9px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+}
+
+.sidebar-icon {
+    width: 23px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.sidebar-link:hover {
+    background: var(--background);
+    color: var(--primary);
+}
+
+.sidebar-link.active {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+
+/* Профиль студента */
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.student-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.student-avatar {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.student-profile h4 {
+    font-size: 14px;
+}
+
+.student-profile p {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.logout-link {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.logout-link:hover {
+    color: var(--error);
+    background: #FEE2E2;
+}
+
+
+/* Основная область */
+
+.dashboard-main {
+    min-width: 0;
+}
+
+.dashboard-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 30px;
+    min-height: 80px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.topbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+    font-weight: 500;
+}
+
+.dashboard-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+
+/* Приветственный блок */
+
+.dashboard-welcome {
+    background: linear-gradient(
+        120deg,
+        #F0ECFF,
+        #E4DCFC
+    );
+    border-radius: 20px;
+    padding: 35px;
+    margin-bottom: 28px;
+}
+
+.dashboard-welcome .hero-label {
+    margin-bottom: 10px;
+}
+
+.dashboard-welcome h1 {
+    font-size: 32px;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+}
+
+.dashboard-welcome p {
+    color: #66617B;
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+
+/* Карточки статистики */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.stat-icon.purple {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.stat-icon.green {
+    background: #DCFCE7;
+    color: #16A34A;
+}
+
+.stat-icon.orange {
+    background: #FFF1DB;
+    color: #D97706;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 32px;
+    line-height: 1.3;
+    margin-bottom: 5px;
+}
+
+.stat-card p {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+
+/* Курсы студента */
+
+.student-courses {
+    margin-bottom: 35px;
+}
+
+.student-courses .section-header h2,
+.student-results .section-header h2 {
+    font-size: 25px;
+}
+
+.enrolled-course {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--white);
+    transition: box-shadow 0.2s;
+}
+
+.enrolled-course:hover {
+    box-shadow: 0 8px 25px rgba(38, 34, 61, 0.06);
+}
+
+.enrolled-image {
+    width: 160px;
+    height: 130px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.enrolled-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.enrolled-content h3 {
+    font-size: 19px;
+    margin: 8px 0 5px;
+}
+
+.enrolled-content p {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+
+/* Полоса прогресса */
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    margin-bottom: 7px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.progress-info strong {
+    color: var(--primary);
+}
+
+.student-progress {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 9px;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--primary-light);
+    accent-color: var(--primary);
+}
+
+.student-progress::-webkit-progress-bar {
+    background: var(--primary-light);
+    border-radius: 10px;
+}
+
+.student-progress::-webkit-progress-value {
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+.student-progress::-moz-progress-bar {
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+
+/* Кнопки курсов */
+
+.enrolled-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.course-state {
+    background: #FFF4DC;
+    color: #A16207;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.enrolled-actions .btn {
+    white-space: nowrap;
+}
+
+.dashboard-page .btn:disabled {
+    background: #E1E3EC;
+    color: #777B8E;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* Результаты тестирования */
+
+.student-results {
+    margin-bottom: 35px;
+}
+
+.results-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.student-table {
+    width: 100%;
+    min-width: 550px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.student-table th {
+    padding: 17px 20px;
+    background: #F0ECFF;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.student-table td {
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.student-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.student-table tbody tr:hover {
+    background: var(--background);
+}
+
+.result-score {
+    color: var(--success);
+    font-weight: 700;
+}
+
+.result-passed {
+    display: inline-block;
+    background: #DCFCE7;
+    color: #166534;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+
+/* Рекомендация новых курсов */
+
+.dashboard-recommendation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+}
+
+.dashboard-recommendation h2 {
+    font-size: 21px;
+    margin-bottom: 6px;
+}
+
+.dashboard-recommendation p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.dashboard-recommendation .btn {
+    flex-shrink: 0;
+}
+
+
+/* Нижняя часть кабинета */
+
+.dashboard-footer {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 12px;
+    padding: 30px 0 0;
+}
+
+
+/* Адаптация для планшетов */
+
+@media (max-width: 1100px) {.dashboard {
+        grid-template-columns: 210px minmax(0, 1fr);
+    }
+
+    .dashboard-sidebar {
+        padding: 25px 12px;
+    }
+
+    .dashboard-content {
+        padding: 22px;
+    }
+
+    .enrolled-image {
+        width: 110px;
+        height: 110px;
+        font-size: 17px;
+    }
+
+    .enrolled-course {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .enrolled-actions {
+        width: 100%;
+        flex-direction: row;
+        justify-content: flex-end;
+    }
+
+}
+
+
+/* Адаптация для телефонов */
+
+@media (max-width: 768px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-sidebar {
+        position: static;
+        height: auto;
+        padding: 20px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .dashboard-sidebar .logo {
+        margin: 0 0 20px;
+    }
+
+    .sidebar-label {
+        display: none;
+    }
+
+    .sidebar-navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .sidebar-link {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .sidebar-bottom {
+        margin-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .student-profile {
+        margin-bottom: 0;
+    }
+
+    .dashboard-topbar {
+        display: none;
+    }
+
+    .dashboard-content {
+        padding: 16px;
+    }
+
+    .dashboard-welcome {
+        padding: 25px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 25px;
+    }
+
+    .stats-grid {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .stat-card strong {
+        font-size: 25px;
+    }
+
+    .stat-card p {
+        font-size: 11px;
+    }
+
+    .enrolled-course {
+        padding: 15px;
+    }
+
+    .enrolled-image {
+        width: 100%;
+        height: 110px;
+    }
+
+    .enrolled-content {
+        flex-basis: 100%;
+    }
+
+    .enrolled-actions {
+        justify-content: space-between;
+    }
+
+    .dashboard-recommendation {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+}/* =========================
+   16. Страница учебного урока
+========================= */
+
+.lesson-page {
+    background: var(--background);
+}
+
+.lesson-header-title {
+    color: var(--text-secondary);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+
+/* Основная структура */
+
+.lesson-layout {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    min-height: calc(100vh - 80px);
+}
+
+
+/* Боковая панель урока */
+
+.lesson-sidebar {
+    position: sticky;
+    top: 80px;
+    height: calc(100vh - 80px);
+    overflow-y: auto;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    padding: 25px 20px;
+}
+
+.lesson-sidebar h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.lesson-course-progress {
+    padding-bottom: 25px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.lesson-course-progress p {
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+
+/* Разделы курса */
+
+.lesson-module {
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.lesson-module summary {
+    background: var(--background);
+    padding: 14px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.lesson-module summary:hover {
+    color: var(--primary);
+}
+
+.lesson-module[open] summary {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.lesson-module-items {
+    padding: 8px;
+}
+
+.lesson-menu-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 10px;
+    font-size: 13px;
+    border-radius: 7px;
+    margin-bottom: 4px;
+}
+
+.lesson-menu-link.active {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.lesson-menu-link.locked {
+    color: var(--text-secondary);
+}
+
+.lesson-back {
+    width: 100%;
+    margin-top: 15px;
+}
+
+
+/* Основная область урока */
+
+.lesson-main {
+    width: 100%;
+    max-width: 1150px;
+    min-width: 0;
+    margin: 0 auto;
+    padding: 25px 35px 40px;
+}
+
+.lesson-main .breadcrumbs {
+    margin-top: 0;
+}
+
+.lesson-content-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px;
+}
+
+.lesson-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.lesson-top .hero-label {
+    margin-bottom: 0;
+}
+
+.lesson-duration {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.lesson-content-card h1 {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.lesson-intro {
+    color: var(--text-secondary);
+    font-size: 16px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* Учебный материал */
+
+.lesson-section {
+    margin-top: 30px;
+}
+
+.lesson-section h2 {
+    font-size: 23px;
+    margin-bottom: 16px;
+}
+
+.lesson-section p {
+    color: #55596D;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.lesson-list {
+    padding-left: 25px;
+    margin: 18px 0;
+}
+
+.lesson-list li {
+    padding-left: 5px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.lesson-list li::marker {
+    color: var(--primary);
+}
+
+
+/* Карточки технологий */
+
+.technology-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.technology-card {
+    padding: 25px 12px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.technology-card strong {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.technology-card p {
+    color: inherit;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+.html-tech {
+    background: #FCE8D8;
+    color: #CB702A;
+}
+
+.css-tech {
+    background: #EDE9FE;
+    color: #7355DB;
+}
+
+.js-tech {
+    background: #FFF4DC;
+    color: #A16207;
+}
+
+
+/* Блок программного кода */
+
+.code-example {
+    background: #26223D;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 22px 0;
+}
+
+.code-example-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 20px;
+    background: #36314F;
+    color: #C4B5FD;
+    font-size: 12px;
+}
+
+.code-example pre {
+    padding: 25px;
+    overflow-x: auto;
+}
+
+.code-example code {
+    color: #EDE9FE;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* Результат выполнения кода */
+
+.lesson-code-result {
+    border: 1px solid var(--border);
+    background: var(--background);
+    border-radius: 10px;
+    padding: 22px;
+    margin: 20px 0;
+}
+
+.lesson-code-result span {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.lesson-code-result h3 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.lesson-code-result p {
+    margin-bottom: 0;
+}
+
+
+/* Важная информация */
+
+.lesson-note {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 22px;
+    margin-top: 30px;
+}
+
+.lesson-note h3 {
+    color: var(--primary);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.lesson-note p {
+    color: #66617B;
+    font-size: 14px;
+}
+
+
+/* Отметка о прохождении урока */
+
+.lesson-completion {
+    background: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 30px 0;
+}
+
+.completion-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #166534;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.completion-checkbox input {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: var(--success);
+    cursor: pointer;
+}
+
+
+/* Навигация между уроками */
+
+.lesson-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.lesson-navigation .btn:disabled {
+    background: var(--border);
+    color: var(--text-secondary);
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* Адаптация для планшетов */
+
+@media (max-width: 1000px) {
+
+    .lesson-layout {
+        grid-template-columns: 250px minmax(0, 1fr);
+    }
+
+    .lesson-sidebar {
+        padding: 20px 12px;
+    }
+
+    .lesson-main {
+        padding: 22px;
+    }
+
+    .lesson-content-card {
+        padding: 25px;
+    }
+
+    .lesson-header-title {
+        display: none;
+    }
+
+}
+
+
+/* Адаптация для телефонов */
+
+@media (max-width: 768px) {
+
+    .lesson-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .lesson-sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 20px;
+    }
+
+    .lesson-main {
+        padding: 15px;
+    }
+
+    .lesson-content-card {
+        padding: 20px;
+    }
+
+    .lesson-section h2 {
+        font-size: 20px;
+    }
+
+    .technology-grid {
+        gap: 8px;
+    }
+
+    .technology-card {
+        padding: 18px 8px;
+    }
+
+    .technology-card strong {
+        font-size: 23px;
+    }
+
+    .technology-card p {
+        font-size: 11px;
+    }
+
+    .code-example pre {
+        padding: 15px;
+    }
+
+    .code-example code {
+        font-size: 12px;
+    }
+
+    .lesson-navigation {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .technology-grid {
+        grid-template-columns: 1fr;
+    }
+
+}/* =========================
+   17. Страница тестирования
+========================= */
+
+.test-page {
+    background: var(--background);
+}
+
+
+/* Информация о тесте */
+
+.test-banner {
+    background: linear-gradient(
+        120deg,
+        #F0ECFF,
+        #E4DCFC
+    );
+    border-radius: 24px;
+    padding: 35px 40px;
+    margin-bottom: 30px;
+}
+
+.test-banner h1 {
+    font-size: clamp(26px, 4vw, 38px);
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.test-banner p {
+    color: #66617B;
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+
+/* Основное расположение блоков */
+
+.test-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    align-items: start;
+    gap: 25px;
+    margin-bottom: 50px;
+}
+
+.test-main {
+    min-width: 0;
+}
+
+
+/* Инструкция */
+
+.test-instructions {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 25px;
+}
+
+.test-instructions h3 {
+    color: var(--primary);
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.test-instructions p {
+    color: #66617B;
+    font-size: 14px;
+}
+
+
+/* Карточки вопросов */
+
+.test-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.question-card {
+    min-width: 0;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+}
+
+.question-number {
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.question-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.question-heading h2 {
+    font-size: 22px;
+    line-height: 1.4;
+}
+
+.question-points {
+    flex-shrink: 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+    background: var(--background);
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+.question-hint {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+
+/* Варианты ответов */
+
+.answer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.answer-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.answer-option:hover {
+    background: var(--background);
+    border-color: var(--primary);
+}
+
+.answer-option input {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.answer-option:has(input:checked) {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.answer-option:focus-within {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+
+/* Правая панель тестирования */
+
+.test-sidebar {
+    position: sticky;
+    top: 110px;
+}
+
+.test-control-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+}
+
+
+/* Таймер */
+
+.timer-block {
+    text-align: center;
+    background: var(--primary-light);
+    border-radius: 12px;
+    padding: 20px 10px;
+    margin-bottom: 25px;
+}
+
+.timer-block span {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.test-timer {
+    color: var(--primary);
+    font-size: 44px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+    margin: 8px 0;
+}
+
+.timer-block p {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+
+/* Навигация по вопросам */
+
+.question-navigation h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.question-numbers {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.question-numbers a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+}
+
+.question-numbers a:hover,
+.question-numbers a:focus-visible {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.question-card:target {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(115, 85, 219, 0.10);
+}
+
+
+/* Обозначения состояния вопросов */
+
+.question-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.question-legend div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.legend-square {
+    width: 15px;
+    height: 15px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+}
+
+.legend-square.answered {
+    background: #DCFCE7;
+    border-color: #86EFAC;
+}
+
+.legend-square.unanswered {
+    background: var(--background);
+}
+
+.legend-square.current {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+
+/* Прогресс прохождения теста */
+
+.test-progress-block {
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+    margin-bottom: 25px;
+}
+
+.test-control-panel .btn {
+    width: 100%;
+}
+
+.test-warning {
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+
+/* Завершение тестирования */
+
+.test-finish {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+}
+
+.test-finish h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.test-finish p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.test-finish-actions {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+
+/* Адаптация для планшетов */
+
+@media (max-width: 1000px) {
+
+    .test-layout {
+        grid-template-columns: minmax(0, 1fr) 260px;
+        gap: 18px;
+    }
+
+    .test-sidebar {
+        top: 170px;
+    }
+
+    .test-control-panel {
+        padding: 18px;
+    }
+
+    .question-card {
+        padding: 22px;
+    }
+
+    .question-heading h2 {
+        font-size: 19px;
+    }
+
+}
+
+
+/* Адаптация для телефонов */
+
+@media (max-width: 768px) {
+
+    .test-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .test-sidebar {
+        position: static;
+        grid-row: 1;
+    }
+
+    .test-banner {
+        padding: 25px;
+    }
+
+    .question-card {
+        padding: 20px;
+    }
+
+    .question-heading h2 {
+        font-size: 18px;
+    }
+
+    .answer-option {
+        padding: 13px;
+        font-size: 14px;
+    }
+
+    .test-timer {
+        font-size: 36px;
+    }
+
+    .question-numbers {
+        max-width: 300px;
+    }
+
+    .test-finish-actions {
+        flex-direction: column;
+    }
+
+    .test-finish-actions .btn {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .question-heading {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+}/* =========================
+   18. Результаты тестирования
+========================= */
+
+.results-container {
+    max-width: 1000px;
+}
+
+
+/* Основная карточка результата */
+
+.result-summary {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 45px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.result-trophy {
+    width: 75px;
+    height: 75px;
+    background: #DCFCE7;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    margin: 0 auto 20px;
+}
+
+.result-summary .hero-label {
+    margin-bottom: 10px;
+}
+
+.result-summary h1 {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.3;
+    margin-bottom: 12px;
+}
+
+.result-test-name {
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+
+/* Круговой индикатор результата */
+
+.result-circle {
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: conic-gradient(
+        var(--primary) 0% var(--score),
+        var(--primary-light) var(--score) 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 35px auto 25px;
+}
+
+.result-circle-inner {
+    width: 182px;
+    height: 182px;
+    border-radius: 50%;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-circle-inner strong {
+    color: var(--text);
+    font-size: 48px;
+    line-height: 1.3;
+}
+
+.result-circle-inner span {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+
+/* Сообщение об успешном прохождении */
+
+.result-success-message {
+    display: inline-block;
+    background: #DCFCE7;
+    color: #166534;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.result-description {
+    max-width: 500px;
+    margin: 0 auto;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+
+/* Статистика результата */
+
+.result-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.result-stat {
+    padding: 24px 12px;
+    border-radius: 14px;
+}
+
+.result-stat-icon {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.result-stat strong {
+    display: block;
+    font-size: 32px;
+    line-height: 1.3;
+    margin-bottom: 8px;
+}
+
+.result-stat p {
+    font-size: 13px;
+}
+
+.correct-stat {
+    background: #F0FDF4;
+    color: #166534;
+}
+
+.incorrect-stat {
+    background: #FEF2F2;
+    color: #B91C1C;
+}
+
+.time-stat {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+
+/* Кнопки действий */
+
+.result-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.result-actions .btn {
+    padding: 13px 25px;
+}
+
+
+/* Разбор ответов */
+
+.answer-review {
+    margin-bottom: 30px;
+}
+
+.review-description {
+    margin-bottom: 25px;
+}
+
+.review-question {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+.review-question:last-child {
+    margin-bottom: 0;
+}
+
+.review-question summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px;
+    cursor: pointer;
+    background: var(--background);
+    font-size: 14px;
+    list-style: none;
+}
+
+.review-question summary::-webkit-details-marker {
+    display: none;
+}
+
+.review-question summary::after {
+    content: "+";
+    color: var(--text-secondary);
+    font-size: 20px;
+    margin-left: 5px;
+}
+
+.review-question[open] summary::after {
+    content: "−";
+}
+
+.review-question-title {
+    flex: 1;
+    font-weight: 500;
+}
+
+.review-status-icon {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.review-question.correct .review-status-icon {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.review-question.incorrect .review-status-icon {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+.review-points {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.review-question.correct .review-points {
+    color: var(--success);
+}
+
+.review-question.incorrect .review-points {
+    color: var(--error);
+}
+
+
+/* Ответы на вопросы */
+
+.review-answer {
+    padding: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.review-answer p {
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.review-answer p:last-child {
+    margin-bottom: 0;
+}
+
+.review-answer-correct {
+    background: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    color: #166534;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.review-answer-incorrect {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #B91C1C;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+
+/* История попыток */
+
+.attempt-history {
+    margin-bottom: 30px;
+}
+
+.attempt-history .table-wrapper {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.result-failed-score {
+    color: var(--error);
+    font-weight: 700;
+}
+
+.result-failed {
+    display: inline-block;
+    background: #FEE2E2;
+    color: #B91C1C;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.result-recommendation {
+    margin-bottom: 40px;
+}
+
+
+/* Адаптация для планшетов */
+
+@media (max-width: 900px) {
+
+    .result-summary {
+        padding: 30px;
+    }
+
+    .result-stats {
+        gap: 12px;
+    }
+
+}
+
+
+/* Адаптация для телефонов */
+
+@media (max-width: 600px) {
+
+    .result-summary {
+        padding: 25px 18px;
+        border-radius: 16px;
+    }
+
+    .result-circle {
+        width: 180px;
+        height: 180px;
+    }
+
+    .result-circle-inner {
+        width: 154px;
+        height: 154px;
+    }
+
+    .result-circle-inner strong {
+        font-size: 40px;
+    }
+
+    .result-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .result-stat {
+        padding: 18px;
+    }
+
+    .result-actions {
+        flex-direction: column;
+    }
+
+    .result-actions .btn {
+        width: 100%;
+    }
+
+    .review-question summary {
+        padding: 13px;
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .review-answer {
+        padding: 15px;
+    }
+
+}/* =========================
+   19. Кабинет преподавателя
+========================= */
+
+.teacher-page {
+    background: var(--background);
+}
+
+.teacher-courses {
+    margin-bottom: 35px;
+}
+
+
+/* Поиск и фильтрация курсов */
+
+.teacher-filters {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.teacher-filters .categories {
+    margin-bottom: 0;
+}
+
+.teacher-filters .search-input {
+    width: 280px;
+}
+
+
+/* Карточки курсов преподавателя */
+
+.teacher-course-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    transition: box-shadow 0.2s;
+}
+
+.teacher-course-card:hover {
+    box-shadow: 0 8px 25px rgba(38, 34, 61, 0.06);
+}
+
+.teacher-course-top {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.teacher-course-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.teacher-course-info h3 {
+    font-size: 21px;
+    margin: 10px 0;
+}
+
+.teacher-course-info p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.javascript-cover {
+    background: #FFF4DC;
+    color: #A16207;
+}
+
+
+/* Статусы публикации */
+
+.publication-status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.publication-status.published {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.publication-status.draft {
+    background: #FFF4DC;
+    color: #A16207;
+}
+
+.publication-status.archived {
+    background: #E1E3EC;
+    color: #66617B;
+}
+
+
+/* Информация о курсе */
+
+.teacher-course-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+
+/* Кнопки управления */
+
+.teacher-course-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding-top: 20px;
+    margin-top: 22px;
+    border-top: 1px solid var(--border);
+}
+
+.teacher-course-actions .btn {
+    font-size: 12px;
+    padding: 10px 16px;
+}
+
+.btn-publish {
+    background: var(--success);
+    color: var(--white);
+}
+
+.btn-publish:hover {
+    background: #15803D;
+}
+
+.btn-danger-outline {
+    background: transparent;
+    border: 1px solid #FECACA;
+    color: var(--error);
+}
+
+.btn-danger-outline:hover {
+    background: #FEE2E2;
+}
+
+
+/* Карточка создания нового курса */
+
+.create-course-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.6);
+    border: 2px dashed #D3C9F5;
+    border-radius: var(--radius);
+    padding: 30px 20px;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.create-course-card:hover {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+.create-course-icon {
+    width: 50px;
+    height: 50px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.create-course-card h3 {
+    font-size: 18px;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.create-course-card p {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+
+/* Быстрые действия */
+
+.teacher-quick-section {
+    margin-bottom: 35px;
+}
+
+.teacher-quick-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.teacher-quick-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.teacher-quick-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(38, 34, 61, 0.07);
+}
+
+.teacher-quick-card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.teacher-quick-card p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.teacher-quick-card > span {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* Последняя активность */
+
+.teacher-activity {
+    margin-bottom: 20px;
+}
+
+.activity-panel {
+    padding: 10px 25px;
+}
+
+.activity-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.activity-row:last-child {
+    border-bottom: none;
+}
+
+.activity-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.activity-icon.success-icon {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.activity-icon.info-icon {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.activity-icon.warning-icon {
+    background: #FFF4DC;
+    color: #A16207;
+}
+
+.activity-icon.error-icon {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+.activity-description {
+    flex: 1;
+    min-width: 0;
+}
+
+.activity-description h4 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.activity-description p {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+
+/* Адаптация для планшетов */
+
+@media (max-width: 1100px) {
+
+    .teacher-quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .teacher-course-card {
+        padding: 20px;
+    }
+
+    .teacher-course-top {
+        gap: 18px;
+    }
+
+    .teacher-course-meta {
+        gap: 10px;
+    }
+
+}
+
+
+/* Адаптация для телефонов */
+
+@media (max-width: 768px) {
+
+    .teacher-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .teacher-filters .search-input {
+        width: 100%;
+    }
+
+    .teacher-course-top {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .teacher-course-top .enrolled-image {
+        width: 100%;
+        height: 120px;
+    }
+
+    .teacher-course-info h3 {
+        font-size: 19px;
+    }
+
+    .teacher-course-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .teacher-course-actions .btn {
+        padding: 10px;
+        text-align: center;
+    }
+
+    .teacher-quick-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-panel {
+        padding: 5px 15px;
+    }
+
+    .activity-row {
+        gap: 10px;
+    }
+
+    .activity-description h4 {
+        font-size: 13px;
+    }
+
+    .activity-description p {
+        font-size: 11px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .teacher-course-actions {
+        grid-template-columns: 1fr;
+    }
+
+}/* =========================
+   20. Редактор учебного курса
+========================= */
+
+.editor-page {
+    background: var(--background);
+}
+
+
+/* Заголовок редактора */
+
+.editor-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.editor-heading h1 {
+    font-size: 32px;
+    margin: 12px 0 8px;
+    letter-spacing: -0.5px;
+}
+
+.editor-heading p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.editor-back {
+    color: var(--primary);
+    font-size: 13px;
+}
+
+.editor-back:hover {
+    text-decoration: underline;
+}
+
+
+/* Навигация редактора */
+
+.editor-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 15px;
+    margin-bottom: 25px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.editor-navigation a {
+    padding: 10px 15px;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+}
+
+.editor-navigation a:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+
+/* Общие панели редактора */
+
+.editor-panel {
+    margin-bottom: 25px;
+}
+
+.editor-panel h2 {
+    font-size: 24px;
+}
+
+.editor-description {
+    margin-bottom: 25px;
+}
+
+.editor-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.editor-section-heading h2 {
+    margin-bottom: 6px;
+}
+
+.editor-section-heading .btn {
+    flex-shrink: 0;
+}
+
+
+/* Формы редактирования */
+
+.editor-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.editor-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.editor-page textarea,
+.editor-page select {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--white);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.editor-page textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.editor-page select {
+    cursor: pointer;
+}
+
+.editor-page textarea:focus,
+.editor-page select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(115, 85, 219, 0.10);
+}
+
+.editor-page textarea::placeholder {
+    color: var(--text-secondary);
+}
+
+.editor-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 20px;
+    margin-top: 10px;
+    border-top: 1px solid var(--border);
+}
+
+
+/* Загрузка обложки */
+
+.cover-upload {
+    background: var(--background);
+    border: 2px dashed #D3C9F5;
+    border-radius: 14px;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.upload-icon {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 14px;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.cover-upload h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.cover-upload p {
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.cover-upload small {
+    display: block;
+    margin-top: 12px;
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.editor-page input[type="file"] {
+    padding: 12px;
+    font-size: 13px;
+}
+
+.editor-page input::file-selector-button {
+    background: var(--primary-light);
+    color: var(--primary);
+    border: none;
+    border-radius: 6px;
+    padding: 9px 14px;
+    margin-right: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+}
+
+.editor-page input::file-selector-button:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+
+/* Разделы учебного курса */
+
+.editor-module {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.editor-module summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 20px;
+    background: var(--background);
+    cursor: pointer;
+    list-style: none;
+}
+
+.editor-module summary::-webkit-details-marker {
+    display: none;
+}
+
+.editor-module summary::after {
+    content: "+";
+    color: var(--primary);
+    font-size: 24px;
+}
+
+.editor-module[open] summary {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.editor-module[open] summary::after {
+    content: "−";
+}
+
+.editor-module summary strong {
+    display: block;
+    font-size: 15px;
+}
+
+.editor-module summary small {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.editor-module-content {
+    padding: 5px 20px;
+}
+
+
+/* Строки учебных уроков */
+
+.editor-lesson-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.editor-lesson-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 9px;
+    font-size: 19px;
+}
+
+.editor-lesson-icon.test-icon {
+    background: #FFF4DC;
+    color: #A16207;
+}
+
+.editor-lesson-name {
+    flex: 1;
+    min-width: 0;
+}
+
+.editor-lesson-name strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.editor-lesson-name small {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.editor-row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.editor-row-actions .btn,
+.editor-lesson-row > .btn {
+    font-size: 12px;
+    padding: 8px 12px;
+}
+
+.module-add-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 18px 0;
+}
+
+.module-add-actions .btn {
+    font-size: 12px;
+}
+
+.editor-simple-list {
+    padding: 15px 25px;
+}
+
+.editor-simple-list li {
+    padding: 8px 0;
+    font-size: 14px;
+}
+
+.editor-simple-list li::marker {
+    color: var(--primary);
+}
+
+
+/* Добавление нового раздела */
+
+.add-module-panel {
+    padding: 22px;
+    margin-top: 25px;
+    background: var(--background);
+    border: 1px dashed #D3C9F5;
+    border-radius: 12px;
+}
+
+.add-module-panel h3 {
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+.add-module-panel .btn {
+    margin-top: 15px;
+}
+
+
+/* Редактор учебных материалов */
+
+.material-editor {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.editor-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px;
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+}
+
+.editor-toolbar button {
+    min-width: 34px;
+    height: 34px;
+    padding: 5px 9px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text);
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.editor-toolbar button:hover {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: #D3C9F5;
+}
+
+.toolbar-divider {
+    width: 1px;
+    height: 24px;
+    margin: 0 4px;
+    background: var(--border);
+}
+
+.material-editor textarea {
+    display: block;
+    border: none;
+    border-radius: 0;
+    min-height: 250px;
+    padding: 20px;
+}
+
+.material-editor:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(115, 85, 219, 0.08);
+}
+
+.material-editor textarea:focus {
+    box-shadow: none;
+}
+
+
+/* Проверка перед публикацией */
+
+.publication-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.publication-checklist > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+}
+
+.check-success,
+.check-pending {
+    width: 27px;
+    height: 27px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.check-success {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.check-pending {
+    background: #FFF4DC;
+    color: #A16207;
+}.publication-notice {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    border-radius: 9px;
+    padding: 18px;
+    margin-bottom: 25px;
+}
+
+.publication-notice strong {
+    display: block;
+    color: var(--primary);
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.publication-notice p {
+    font-size: 13px;
+}
+
+
+/* Адаптация для планшетов */
+
+@media (max-width: 1100px) {
+
+    .editor-lesson-row {
+        flex-wrap: wrap;
+    }
+
+    .editor-row-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .editor-panel {
+        padding: 22px;
+    }
+
+}
+
+
+/* Адаптация для телефонов */
+
+@media (max-width: 768px) {
+
+    .editor-heading {
+        flex-wrap: wrap;
+    }
+
+    .editor-heading h1 {
+        font-size: 26px;
+    }
+
+    .editor-panel {
+        padding: 18px;
+    }
+
+    .editor-panel h2 {
+        font-size: 21px;
+    }
+
+    .editor-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .editor-section-heading {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .editor-navigation {
+        gap: 5px;
+        padding: 10px;
+    }
+
+    .editor-navigation a {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+    .editor-module summary {
+        padding: 15px;
+    }
+
+    .editor-module summary strong {
+        font-size: 13px;
+    }
+
+    .editor-module-content {
+        padding: 5px 12px;
+    }
+
+    .editor-lesson-name strong {
+        font-size: 13px;
+    }
+
+    .editor-form-actions {
+        flex-direction: column;
+    }
+
+    .editor-form-actions .btn {
+        width: 100%;
+    }
+
+    .cover-upload {
+        padding: 20px 12px;
+    }
+
+    .material-editor textarea {
+        padding: 15px;
+    }
+
+    .editor-page textarea,
+    .editor-page select {
+        font-size: 16px;
+    }
+
+}/* =========================
+   21. Конструктор тестов
+========================= */
+
+.test-editor-page {
+    background: var(--background);
+}
+
+
+/* Дополнительные настройки теста */
+
+.test-settings-options {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.test-settings-options h3 {
+    font-size: 17px;
+    margin: 0 0 5px;
+}
+
+.test-settings-options .checkbox-label {
+    color: var(--text);
+    font-size: 14px;
+}
+
+
+/* Основная область вопросов */
+
+.test-editor-questions {
+    margin-bottom: 30px;
+}
+
+.test-editor-questions > .editor-section-heading h2 {
+    font-size: 25px;
+}
+
+.test-editor-questions > .editor-section-heading p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+
+/* Карточка редактирования вопроса */
+
+.question-editor-card {
+    margin-bottom: 25px;
+}
+
+.question-editor-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.question-editor-heading h3 {
+    color: var(--primary);
+    font-size: 19px;
+    margin: 0;
+}
+
+.question-editor-heading .btn {
+    font-size: 12px;
+    padding: 8px 14px;
+}
+
+
+/* Варианты ответов */
+
+.answer-editor-fieldset {
+    min-width: 0;
+    border: none;
+    padding: 0;
+}
+
+.answer-editor-fieldset legend {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.answer-editor-fieldset .answer-editor-hint {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.answer-edit-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--white);
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.answer-edit-row:last-child {
+    margin-bottom: 0;
+}
+
+.answer-edit-row:hover {
+    border-color: var(--primary);
+}
+
+
+/* Выбор правильного ответа */
+
+.answer-edit-row input[type="radio"],
+.answer-edit-row input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: var(--success);
+    cursor: pointer;
+}
+
+.answer-edit-row input[type="text"] {
+    width: 100%;
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    color: var(--text);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.answer-edit-row input[type="text"]:focus {
+    border-color: var(--primary);
+}
+
+.answer-edit-row input[type="text"]::placeholder {
+    color: var(--text-secondary);
+}
+
+
+/* Выделение правильного ответа */
+
+.answer-edit-row:has(input:checked) {
+    background: #F0FDF4;
+    border-color: #86EFAC;
+}
+
+.answer-edit-row:has(input:checked) input[type="text"] {
+    border-color: #BBF7D0;
+    color: #166534;
+}
+
+
+/* Удаление варианта ответа */
+
+.remove-answer {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    color: var(--error);
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.remove-answer:hover {
+    background: #FEE2E2;
+}
+
+.remove-answer:disabled {
+    color: #A0A2B0;
+    cursor: not-allowed;
+    background: transparent;
+}
+
+
+/* Добавление варианта ответа */
+
+.add-answer-btn {
+    align-self: flex-start;
+    font-size: 13px;
+    border-style: dashed;
+}
+
+
+/* Сворачиваемые вопросы */
+
+.question-preview {
+    background: var(--white);
+    margin-bottom: 15px;
+}
+
+.question-preview-content {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 22px;
+}
+
+.question-preview-content textarea {
+    min-height: 80px;
+}
+
+
+/* Блок добавления нового вопроса */
+
+#new-question {
+    border: 1px dashed #D3C9F5;
+}
+
+#new-question:target {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(115, 85, 219, 0.10);
+}
+
+
+/* Публикация теста */
+
+#test-publication {
+    margin-bottom: 30px;
+}
+
+
+/* Адаптация для планшетов */
+
+@media (max-width: 1100px) {
+
+    .question-editor-card {
+        padding: 20px;
+    }
+
+    .answer-edit-row {
+        gap: 10px;
+    }
+
+}
+
+
+/* Адаптация для телефонов */
+
+@media (max-width: 768px) {
+
+    .question-editor-card {
+        padding: 16px;
+    }
+
+    .question-editor-heading {
+        gap: 10px;
+    }
+
+    .question-editor-heading h3 {
+        font-size: 17px;
+    }
+
+    .question-editor-heading .btn {
+        font-size: 11px;
+        padding: 7px 10px;
+    }
+
+    .test-settings-options {
+        padding: 15px;
+    }
+
+    .test-settings-options .checkbox-label {
+        font-size: 13px;
+    }
+
+    .answer-edit-row {
+        padding: 9px;
+        gap: 8px;
+    }
+
+    .answer-edit-row input[type="text"] {
+        padding: 10px;
+        font-size: 16px;
+    }
+
+    .answer-edit-row input[type="radio"],
+    .answer-edit-row input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+    }
+
+    .remove-answer {
+        width: 26px;
+        height: 26px;
+    }
+
+    .question-preview-content {
+        padding: 15px;
+    }
+
+    .add-answer-btn {
+        width: 100%;
+    }
+
+}/* =========================
+   22. Успеваемость студентов
+========================= */
+
+.reports-page {
+    background: var(--background);
+}
+
+
+/* Параметры отчёта */
+
+.reports-filters {
+    margin-bottom: 25px;
+}
+
+.reports-filter-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    align-items: end;
+    gap: 20px;
+}
+
+.reports-filter-grid .btn {
+    min-height: 48px;
+}
+
+
+/* Общая статистика */
+
+.reports-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+
+/* Аналитические блоки */
+
+.reports-analytics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+    margin-bottom: 30px;
+}
+
+.reports-analytics .content-panel h2 {
+    font-size: 22px;
+}
+
+.report-panel-description {
+    font-size: 13px !important;
+    color: var(--text-secondary);
+    margin-bottom: 25px;
+}
+
+
+/* Средние результаты тестов */
+
+.report-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.report-chart-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.report-chart-label strong {
+    color: var(--primary);
+    font-size: 15px;
+}
+
+.report-progress {
+    height: 14px;
+}
+
+
+/* Круговая диаграмма */
+
+.completion-chart {
+    width: 185px;
+    height: 185px;
+    margin: 20px auto 28px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #16A34A 0% 75%,
+        #7355DB 75% 95.8333%,
+        #E1E3EC 95.8333% 100%
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.completion-chart-inner {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.completion-chart-inner strong {
+    font-size: 38px;
+    line-height: 1.3;
+}
+
+.completion-chart-inner span {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+
+/* Обозначения диаграммы */
+
+.completion-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.completion-legend-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.completion-legend-row strong {
+    margin-left: auto;
+    color: var(--text);
+}
+
+.chart-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.completed-dot {
+    background: #16A34A;
+}
+
+.studying-dot {
+    background: var(--primary);
+}
+
+.waiting-dot {
+    background: var(--border);
+}
+
+
+/* Таблица успеваемости */
+
+.student-report-panel {
+    margin-bottom: 30px;
+}
+
+.student-report-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.student-report-filters .search-input {
+    width: 100%;
+}
+
+.report-table {
+    min-width: 850px;
+}
+
+.report-table th {
+    white-space: nowrap;
+}
+
+.report-table td {
+    padding: 18px 12px;
+}
+
+.report-table th {
+    padding: 15px 12px;
+}
+
+.report-table .btn {
+    padding: 8px 12px;
+    font-size: 11px;
+}
+
+
+/* Информация о студенте */
+
+.report-student {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.report-student strong {
+    display: block;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.report-student small {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.report-student .student-avatar {
+    width: 38px;
+    height: 38px;
+    font-size: 12px;
+}
+
+
+/* Прогресс в таблице */
+
+.table-progress {
+    min-width: 90px;
+}
+
+.table-progress span {
+    display: block;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.table-progress .student-progress {
+    height: 7px;
+}
+
+
+/* Статусы обучения */
+
+.report-status {
+    display: inline-block;
+    white-space: nowrap;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.report-status.completed {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.report-status.studying {
+    background: #FFF4DC;
+    color: #A16207;
+}
+
+.report-status.waiting {
+    background: var(--background);
+    color: var(--text-secondary);
+}
+
+
+/* Нижняя часть таблицы */
+
+.report-table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.report-table-footer > span {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.report-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.report-pagination button {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 13px;
+}
+
+.report-pagination button.active {
+    background: var(--primary);
+    color: var(--white);
+    border-color: var(--primary);
+}
+
+.report-pagination button:disabled {
+    color: #A0A2B0;
+    background: var(--background);
+    cursor: not-allowed;
+}
+
+
+/* Подробная информация о студенте */
+
+.student-details-panel {
+    margin-bottom: 25px;
+}
+
+.student-details-panel:target {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(115, 85, 219, 0.10);
+}
+
+.report-student-profile {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.report-student-profile .student-avatar {
+    width: 70px;
+    height: 70px;
+    font-size: 22px;
+}
+
+.report-student-profile h3 {
+    font-size: 20px;
+    margin: 0 0 5px;
+}
+
+.report-student-profile p {
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+
+/* Индивидуальная статистика */
+
+.student-detail-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin: 20px 0 30px;
+}
+
+.student-detail-stats > div {
+    background: var(--primary-light);
+    border-radius: 12px;
+    padding: 22px 15px;
+    text-align: center;
+}
+
+.student-detail-stats strong {
+    display: block;
+    color: var(--primary);
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.student-detail-stats span {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.student-details-panel .table-wrapper {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.student-details-panel > .report-panel-description {
+    margin: 15px 0 0;
+}
+
+
+/* Адаптация для планшетов */
+
+@media (max-width: 1200px) {
+
+    .reports-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .reports-analytics {
+        grid-template-columns: 1fr;
+    }
+
+    .reports-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .reports-filter-grid .btn {
+        grid-column: 1 / -1;
+        justify-self: end;
+    }
+
+}
+
+
+/* Адаптация для телефонов */
+
+@media (max-width: 768px) {
+
+    .reports-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reports-filter-grid .btn {
+        width: 100%;
+    }
+
+    .reports-stats {
+        gap: 12px;
+    }
+
+    .reports-stats .stat-card {
+        padding: 16px;
+    }
+
+    .reports-stats .stat-card strong {
+        font-size: 26px;
+    }
+
+    .student-report-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .reports-analytics {
+        gap: 15px;
+    }
+
+    .report-chart-label {
+        font-size: 13px;
+    }
+
+    .student-detail-stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .report-student-profile .student-avatar {
+        width: 55px;
+        height: 55px;
+        font-size: 18px;
+    }
+
+    .report-student-profile h3 {
+        font-size: 17px;
+    }
+
+    .report-table-footer {
+        justify-content: center;
+    }
+
+    .report-pagination button {
+        width: 30px;
+        height: 30px;
+    }
+
+}/* =========================
+   23. Панель администратора
+========================= */
+
+.admin-page {
+    background: var(--background);
+}
+
+
+/* Карточки статистики */
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+
+/* Управление пользователями */
+
+.admin-users-panel {
+    margin-bottom: 30px;
+}
+
+.admin-users-panel .table-wrapper {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+
+/* Поиск и фильтрация */
+
+.admin-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.admin-filters .search-input {
+    width: 100%;
+}
+
+
+/* Таблица пользователей */
+
+.admin-table {
+    min-width: 950px;
+}
+
+.admin-table th {
+    padding: 16px 14px;
+    white-space: nowrap;
+}
+
+.admin-table td {
+    padding: 18px 14px;
+    vertical-align: middle;
+}
+
+.admin-table-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.admin-table-actions .btn {
+    font-size: 11px;
+    padding: 8px 12px;
+}
+
+
+/* Роли пользователей */
+
+.role-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.student-role {
+    background: #EDE9FE;
+    color: #7355DB;
+}
+
+.teacher-role {
+    background: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.admin-role {
+    background: #FFF4DC;
+    color: #A16207;
+}
+
+
+/* Статусы аккаунтов */
+
+.user-status {
+    display: inline-block;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.active-user {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.blocked-user {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+.protected-account {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+
+/* Редактирование пользователя */
+
+#edit-user:target,
+#add-user:target {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(115, 85, 219, 0.10);
+}
+
+
+/* Предупреждение о безопасности */
+
+.admin-security-note {
+    background: #FFF8E8;
+    border: 1px solid #FDE68A;
+    border-left: 4px solid #D97706;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.admin-security-note strong {
+    display: block;
+    color: #A16207;
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.admin-security-note p {
+    color: #92400E;
+    font-size: 13px;
+}
+
+
+/* Адаптация для планшетов */
+
+@media (max-width: 1200px) {
+
+    .admin-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-filters .search-input {
+        grid-column: 1 / -1;
+    }
+
+}
+
+
+/* Адаптация для телефонов */
+
+@media (max-width: 768px) {
+
+    .admin-stats {
+        gap: 12px;
+    }
+
+    .admin-stats .stat-card {
+        padding: 16px;
+    }
+
+    .admin-stats .stat-card strong {
+        font-size: 26px;
+    }
+
+    .admin-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-users-panel {
+        padding: 15px;
+    }
+
+    .admin-security-note {
+        padding: 15px;
+    }
+
+    .admin-table {
+        min-width: 850px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+
+}/* =========================
+   24. Управление курсами
+   администратора
+========================= */
+
+.admin-courses-page {
+    background: var(--background);
+}
+
+
+/* Карточка архивных курсов */
+
+.stat-icon.archive-icon {
+    background: #E1E3EC;
+    color: #777B8E;
+}
+
+
+/* Основная панель */
+
+.admin-courses-panel {
+    margin-bottom: 30px;
+}
+
+.admin-courses-panel .table-wrapper {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+
+/* Фильтры курсов */
+
+.admin-course-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.admin-course-filters .search-input {
+    width: 100%;
+}
+
+.admin-course-filters select {
+    min-width: 0;
+}
+
+
+/* Таблица учебных курсов */
+
+.admin-course-table {
+    min-width: 1050px;
+}
+
+.admin-course-table th {
+    padding: 16px 14px;
+    white-space: nowrap;
+}
+
+.admin-course-table td {
+    padding: 18px 14px;
+    vertical-align: middle;
+}
+
+.admin-course-table .publication-status {
+    white-space: nowrap;
+}
+
+
+/* Название и обложка курса */
+
+.admin-course-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-course-name strong {
+    display: block;
+    font-size: 13px;
+    min-width: 170px;
+}
+
+.admin-course-name small {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.mini-course-cover {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.archived-cover {
+    background: #E1E3EC;
+    color: #777B8E;
+}
+
+.publication-status.hidden-course {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+
+/* Управление выбранным курсом */
+
+#course-management:target {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(115, 85, 219, 0.10);
+}
+
+.managed-course-preview {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 20px;
+    background: var(--background);
+    border-radius: 14px;
+}
+
+.managed-course-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.managed-course-info h3 {
+    font-size: 22px;
+    margin: 10px 0;
+}
+
+.managed-course-info p {
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+
+/* Описание статусов */
+
+.course-status-guide {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.course-status-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.course-status-item p {
+    font-size: 13px;
+    margin-top: 12px;
+    line-height: 1.7;
+}
+
+
+/* Дополнительные действия */
+
+.danger-zone {
+    border-color: #FECACA;
+    margin-bottom: 30px;
+}
+
+.danger-zone h2 {
+    color: var(--error);
+}
+
+.danger-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.danger-action:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.danger-action h3 {
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+.danger-action p {
+    font-size: 13px;
+    max-width: 550px;
+}
+
+.danger-action .btn {
+    flex-shrink: 0;
+}
+
+
+/* Адаптация для планшетов */
+
+@media (max-width: 1200px) {
+
+    .admin-course-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-course-table {
+        min-width: 1000px;
+    }
+
+}
+
+
+/* Адаптация для телефонов */
+
+@media (max-width: 768px) {
+
+    .admin-courses-panel {
+        padding: 16px;
+    }
+
+    .admin-course-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .managed-course-preview {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px;
+    }
+
+    .managed-course-preview .enrolled-image {
+        width: 100%;
+        height: 120px;
+    }
+
+    .managed-course-info h3 {
+        font-size: 19px;
+    }
+
+    .course-status-guide {
+        grid-template-columns: 1fr;
+    }
+
+    .course-status-item {
+        padding: 16px;
+    }
+
+    .danger-action {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .danger-action .btn {
+        width: 100%;
+    }
+
+}/* =========================
+   25. Роли и права доступа
+========================= */
+
+.roles-page {
+    background: var(--background);
+}
+
+
+/* Карточки ролей */
+
+.roles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.role-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.role-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(38, 34, 61, 0.07);
+}
+
+.role-card-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+.role-card h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.role-system-name {
+    align-self: flex-start;
+    background: var(--background);
+    color: var(--text-secondary);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-family: Consolas, monospace;
+    margin-bottom: 15px;
+}
+
+.role-card > p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+
+/* Количество пользователей */
+
+.role-user-count {
+    display: flex;
+    flex-direction: column;
+    padding: 18px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+}
+
+.role-user-count strong {
+    color: var(--primary);
+    font-size: 35px;
+    line-height: 1.3;
+}
+
+.role-user-count span {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+
+/* Возможности роли */
+
+.role-feature-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+    flex: 1;
+}
+
+.role-feature-list li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 13px;
+}
+
+.role-feature-list li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--success);
+    font-weight: bold;
+}
+
+.role-card .btn {
+    width: 100%;
+    font-size: 12px;
+}
+
+
+/* Матрица прав доступа */
+
+.permissions-panel {
+    margin-bottom: 30px;
+}
+
+.permissions-panel .table-wrapper {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.permissions-table {
+    min-width: 700px;
+}
+
+.permissions-table th {
+    padding: 18px 15px;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.permissions-table th:first-child {
+    text-align: left;
+}
+
+.permissions-table td {
+    padding: 14px 15px;
+    text-align: center;
+}
+
+.permissions-table td:first-child {
+    text-align: left;
+    font-weight: 500;
+}
+
+.permissions-table .permission-group td {
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 13px;
+    padding: 13px 15px;
+}
+
+
+/* Разрешённые и запрещённые действия */
+
+.permission-allowed,
+.permission-denied {
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.permission-allowed {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.permission-denied {
+    background: var(--background);
+    color: #777B8E;
+}
+
+
+/* Условные обозначения */
+
+.permissions-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.permissions-legend > span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.permissions-panel .permissions-note {
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+
+/* Назначение роли */
+
+#assign-role:target {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(115, 85, 219, 0.10);
+}
+
+#assign-role .checkbox-label {
+    color: var(--text);
+}
+
+
+/* Правила безопасности */
+
+.security-rules-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.security-rule-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.security-rule-card h3 {
+    font-size: 17px;
+    margin: 0 0 12px;
+}
+
+.security-rule-card p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* Адаптация для планшетов */
+
+@media (max-width: 1200px) {
+
+    .roles-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .role-card {
+        padding: 20px;
+    }
+
+}
+
+
+/* Адаптация для телефонов */
+
+@media (max-width: 768px) {
+
+    .roles-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .role-card {
+        padding: 20px;
+    }
+
+    .role-card h2 {
+        font-size: 20px;
+    }
+
+    .role-user-count strong {
+        font-size: 30px;
+    }
+
+    .permissions-panel {
+        padding: 16px;
+    }
+
+    .permissions-legend {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .permissions-table th,
+    .permissions-table td {
+        padding: 12px;
+    }
+
+    .security-rules-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .security-rule-card {
+        padding: 18px;
+    }
+
+}/* =========================
+   26. Журнал действий
+========================= */
+
+.logs-page {
+    background: var(--background);
+}
+
+
+/* Карточка ошибок */
+
+.stat-icon.log-error-icon {
+    background: #FEE2E2;
+    color: #DC2626;
+}
+
+
+/* Фильтры журнала */
+
+.log-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.log-filter-grid input,
+.log-filter-grid select {
+    min-width: 0;
+}
+
+
+/* Панель журнала */
+
+.logs-panel {
+    margin-bottom: 30px;
+}
+
+.logs-panel .table-wrapper {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.logs-count {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+    white-space: nowrap;
+}
+
+
+/* Таблица событий */
+
+.logs-table {
+    min-width: 1150px;
+}
+
+.logs-table th {
+    padding: 16px 14px;
+    white-space: nowrap;
+}
+
+.logs-table td {
+    padding: 18px 14px;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.logs-table tbody tr:hover {
+    background: var(--background);
+}
+
+.logs-table .btn {
+    padding: 8px 12px;
+    font-size: 11px;
+}
+
+.log-date {
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.log-date small {
+    display: block;
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 5px;
+}
+
+
+/* Статусы событий */
+
+.log-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.log-success {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.log-warning {
+    background: #FFF4DC;
+    color: #A16207;
+}
+
+.log-error {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+
+/* Подробная информация */
+
+#log-details:target {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(115, 85, 219, 0.10);
+}
+
+.log-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.log-detail-item {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+}
+
+.log-detail-item span {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.log-detail-item strong {
+    display: block;
+    color: var(--text);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.log-description {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.log-description p {
+    font-size: 14px;
+}
+
+
+/* Изменение данных */
+
+.log-changes {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.log-change-before,
+.log-change-after {
+    flex: 1;
+    min-width: 0;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.log-change-before {
+    background: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    color: #166534;
+}
+
+.log-change-after {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    color: #B91C1C;
+}
+
+.log-change-before span,
+.log-change-after span {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.log-change-before strong,
+.log-change-after strong {
+    display: block;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.log-change-arrow {
+    color: var(--text-secondary);
+    font-size: 28px;
+}
+
+
+/* Адаптация для планшетов */
+
+@media (max-width: 1200px) {
+
+    .log-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .log-detail-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* Адаптация для телефонов */
+
+@media (max-width: 768px) {
+
+    .logs-panel {
+        padding: 16px;
+    }
+
+    .log-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .log-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .log-detail-item {
+        padding: 15px;
+    }
+
+    .log-changes {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .log-change-arrow {
+        text-align: center;
+        transform: rotate(90deg);
+    }
+
+    .logs-page .editor-heading > .btn {
+        width: 100%;
+    }
+
+}

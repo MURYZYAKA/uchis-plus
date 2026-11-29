@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Кабинет преподавателя | Учись+</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dashboard-page teacher-page">
+
+    <div class="dashboard">
+
+        <!-- Боковое меню -->
+        <aside class="dashboard-sidebar">
+
+            <a href="../index.html" class="logo">
+                Учись<span>+</span>
+            </a>
+
+            <div class="sidebar-label">
+                Преподавание
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <a href="#overview"
+                   class="sidebar-link active">
+
+                    <span class="sidebar-icon">▦</span>
+                    Обзор
+
+                </a>
+
+                <a href="#teacher-courses"
+                   class="sidebar-link">
+
+                    <span class="sidebar-icon">📚</span>
+                    Мои курсы
+
+                </a>
+
+                <a href="course-editor.html"
+                   class="sidebar-link">
+
+                    <span class="sidebar-icon">⊕</span>
+                    Создать курс
+
+                </a>
+
+                <a href="test-editor.html"
+                   class="sidebar-link">
+
+                    <span class="sidebar-icon">📝</span>
+                    Конструктор тестов
+
+                </a>
+
+                <a href="reports.html"
+                   class="sidebar-link">
+
+                    <span class="sidebar-icon">📊</span>
+                    Успеваемость
+
+                </a>
+
+                <a href="../index.html#courses"
+                   class="sidebar-link">
+
+                    <span class="sidebar-icon">▤</span>
+                    Каталог курсов
+
+                </a>
+
+            </nav>
+
+            <!-- Профиль преподавателя -->
+            <div class="sidebar-bottom">
+
+                <div class="student-profile">
+
+                    <div class="student-avatar">
+                        АМ
+                    </div>
+
+                    <div>
+
+                        <h4>Александр Морозов</h4>
+
+                        <p>Преподаватель</p>
+
+                    </div>
+
+                </div>
+
+                <a href="login.html" class="logout-link">
+                    ↪️ Выйти
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- Основная область -->
+        <main class="dashboard-main">
+
+            <!-- Верхняя панель -->
+            <div class="dashboard-topbar">
+
+                <span>
+                    Кабинет преподавателя / Обзор
+                </span>
+
+                <div class="topbar-profile">
+
+                    Александр Морозов
+
+                    <div class="student-avatar">
+                        АМ
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="dashboard-content">
+
+                <!-- Приветствие -->
+                <section class="dashboard-welcome" id="overview">
+
+                    <span class="hero-label">
+                        Пространство преподавателя
+                    </span>
+
+                    <h1>
+                        Добро пожаловать, Александр!
+                    </h1>
+
+                    <p>
+                        Создавай курсы, делись знаниями
+                        и помогай студентам развиваться.
+                    </p>
+
+                    <a href="course-editor.html"
+                       class="btn btn-primary">
+
+                        + Создать курс
+
+                    </a>
+
+                </section>
+
+                <!-- Статистика -->
+                <section class="stats-grid"
+                         aria-label="Статистика преподавателя">
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon purple">
+                            📚
+                        </div>
+
+                        <strong>2</strong>
+
+                        <p>Мои курсы</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon green">
+                            👥
+                        </div>
+
+                        <strong>24</strong>
+
+                        <p>Студенты</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon orange">
+                            📝
+                        </div>
+
+                        <strong>3</strong>
+
+                        <p>Созданные тесты</p>
+
+                    </article>
+
+                </section>
+
+                <!-- Управление курсами -->
+                <section class="teacher-courses"
+                         id="teacher-courses">
+
+                    <div class="section-header">
+
+                        <h2>Мои курсы</h2>
+
+                        <a href="course-editor.html"
+                           class="btn btn-primary">
+
+                            + Новый курс
+
+                        </a>
+
+                    </div>
+
+                    <!-- Фильтры -->
+                    <div class="teacher-filters">
+
+                        <div class="categories">
+
+                            <button type="button"
+                                    class="category active">
+                                Все курсы
+                            </button>
+
+                            <button type="button"
+                                    class="category">
+                                Опубликованные
+                            </button>
+
+                            <button type="button"
+                                    class="category">
+                                Черновики
+                            </button>
+
+                        </div>
+
+                        <input
+                            type="search"
+                            class="search-input"
+                            placeholder="Поиск моих курсов..."
+                            aria-label="Поиск моих курсов"
+                        >
+
+                    </div>
+
+                    <!-- Первый курс -->
+                    <article class="teacher-course-card">
+
+                        <div class="teacher-course-top">
+
+                            <div class="enrolled-image programming">
+                                HTML / CSS
+                            </div>
+
+                            <div class="teacher-course-info">
+
+                                <span class="publication-status published">
+                                    ● Опубликован
+                                </span>
+
+                                <h3>
+                                    Основы веб-разработки
+                                </h3>
+
+                                <p>
+                                    Курс по созданию современных
+                                    сайтов с использованием HTML и CSS.
+                                </p>
+
+                                <div class="teacher-course-meta">
+
+                                    <span>📚 12 уроков</span>
+
+                                    <span>📝 3 теста</span>
+
+                                    <span>👥 24 студента</span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="teacher-course-actions">
+
+                            <a href="course-editor.html?course=1"
+                               class="btn btn-primary">
+                                Редактировать
+                            </a>
+
+                            <a href="test-editor.html?course=1"
+                               class="btn btn-outline">
+                                Тесты
+                            </a>
+
+                            <a href="reports.html?course=1"
+                               class="btn btn-outline">
+                                Результаты
+                            </a><a href="course.html"
+                               class="btn btn-outline">
+                                Просмотр
+                            </a>
+
+                            <button type="button"
+                                    class="btn btn-danger-outline"
+                                    disabled>
+                                Снять с публикации
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Второй курс -->
+                    <article class="teacher-course-card">
+
+                        <div class="teacher-course-top">
+
+                            <div class="enrolled-image javascript-cover">
+                                JavaScript
+                            </div>
+
+                            <div class="teacher-course-info">
+
+                                <span class="publication-status draft">
+                                    ● Черновик
+                                </span>
+
+                                <h3>
+                                    JavaScript для начинающих
+                                </h3>
+
+                                <p>
+                                    Изучение основ JavaScript
+                                    и создание интерактивных сайтов.
+                                </p>
+
+                                <div class="teacher-course-meta">
+
+                                    <span>📚 4 урока</span>
+
+                                    <span>📝 0 тестов</span>
+
+                                    <span>👥 0 студентов</span>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="teacher-course-actions">
+
+                            <a href="course-editor.html?course=2"
+                               class="btn btn-primary">
+                                Редактировать
+                            </a>
+
+                            <a href="test-editor.html?course=2"
+                               class="btn btn-outline">
+                                Создать тест
+                            </a>
+
+                            <button type="button"
+                                    class="btn btn-publish"
+                                    disabled>
+                                Опубликовать
+                            </button>
+
+                            <button type="button"
+                                    class="btn btn-danger-outline"
+                                    disabled>
+                                Удалить
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Карточка создания курса -->
+                    <a href="course-editor.html"
+                       class="create-course-card">
+
+                        <div class="create-course-icon">
+                            +
+                        </div>
+
+                        <h3>Создать новый курс</h3>
+
+                        <p>
+                            Добавь учебные материалы,
+                            уроки и проверочные тесты.
+                        </p>
+
+                    </a>
+
+                </section>
+
+                <!-- Быстрые действия -->
+                <section class="teacher-quick-section">
+
+                    <div class="section-header">
+
+                        <h2>Быстрые действия</h2>
+
+                    </div>
+
+                    <div class="teacher-quick-grid">
+
+                        <a href="course-editor.html"
+                           class="teacher-quick-card">
+
+                            <div class="stat-icon purple">
+                                📚
+                            </div>
+
+                            <h3>Редактор курсов</h3>
+
+                            <p>
+                                Управление разделами,
+                                уроками и материалами.
+                            </p>
+
+                            <span>Перейти →</span>
+
+                        </a>
+
+                        <a href="test-editor.html"
+                           class="teacher-quick-card">
+
+                            <div class="stat-icon orange">
+                                📝
+                            </div>
+
+                            <h3>Конструктор тестов</h3>
+
+                            <p>
+                                Создание вопросов
+                                и вариантов ответов.
+                            </p>
+
+                            <span>Перейти →</span>
+
+                        </a>
+
+                        <a href="reports.html"
+                           class="teacher-quick-card">
+
+                            <div class="stat-icon green">
+                                📊
+                            </div>
+
+                            <h3>Успеваемость</h3>
+
+                            <p>
+                                Просмотр результатов
+                                и прогресса студентов.
+                            </p>
+
+                            <span>Перейти →</span>
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+                <!-- Последняя активность -->
+                <section class="teacher-activity">
+
+                    <div class="section-header">
+
+                        <h2>Последняя активность</h2>
+
+                    </div>
+
+                    <div class="content-panel activity-panel">
+
+                        <div class="activity-row">
+
+                            <div class="activity-icon success-icon">
+                                ✓
+                            </div>
+
+                            <div class="activity-description">
+
+                                <h4>
+                                    Иван Иванов прошёл тест
+                                </h4>
+
+                                <p>
+                                    Основы HTML · Сегодня, 14:25
+                                </p>
+
+                            </div>
+
+                            <strong class="result-score">
+                                80%
+                            </strong>
+
+                        </div>
+
+                        <div class="activity-row">
+
+                            <div class="activity-icon info-icon">
+                                +
+                            </div>
+
+                            <div class="activity-description">
+
+                                <h4>
+                                    Анна Петрова записалась на курс
+                                </h4>
+
+                                <p>
+                                    Основы веб-разработки · Сегодня, 12:10
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="activity-row">
+
+                            <div class="activity-icon warning-icon">
+                                📝
+                            </div>
+
+                            <div class="activity-description">
+
+                                <h4>
+                                    Михаил Соколов завершил урок
+                                </h4>
+
+                                <p>
+                                    Основные HTML-теги · Вчера, 18:40
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="activity-row">
+
+                            <div class="activity-icon error-icon">
+                                ✕
+                            </div>
+
+                            <div class="activity-description">
+
+                                <h4>
+                                    Ольга Смирнова не прошла тест
+                                </h4>
+
+                                <p>
+                                    Основы HTML · Вчера, 16:15
+                                </p>
+
+                            </div>
+
+                            <strong class="result-failed-score">
+                                60%
+                            </strong></div>
+
+                    </div>
+
+                </section>
+
+                <div class="dashboard-footer">
+                    © 2026 Учись+ — образовательная платформа.
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

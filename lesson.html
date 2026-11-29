@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Введение в веб-разработку | Учись+</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="lesson-page">
+
+    <!-- Шапка сайта -->
+    <header class="header">
+
+        <div class="container header-content">
+
+            <a href="../index.html" class="logo">
+                Учись<span>+</span>
+            </a>
+
+            <div class="lesson-header-title">
+                Основы веб-разработки
+            </div>
+
+            <a href="student.html" class="btn btn-outline">
+                Личный кабинет
+            </a>
+
+        </div>
+
+    </header>
+
+    <div class="lesson-layout">
+
+        <!-- Боковое меню курса -->
+        <aside class="lesson-sidebar">
+
+            <h2>Содержание курса</h2>
+
+            <div class="lesson-course-progress">
+
+                <div class="progress-info">
+                    <span>Прогресс обучения</span>
+                    <strong>0%</strong>
+                </div>
+
+                <progress
+                    class="student-progress"
+                    value="0"
+                    max="12"
+                    aria-label="Прогресс курса"
+                ></progress>
+
+                <p>0 из 12 уроков пройдено</p>
+
+            </div>
+
+            <!-- Первый раздел -->
+            <details class="lesson-module" open>
+
+                <summary>Раздел 1. Основы HTML</summary>
+
+                <div class="lesson-module-items">
+
+                    <a href="lesson.html"
+                       class="lesson-menu-link active"
+                       aria-current="page">
+
+                        <span>▶️</span>
+                        Введение в веб-разработку
+
+                    </a>
+
+                    <div class="lesson-menu-link locked">
+                        <span>🔒</span>
+                        Структура HTML-документа
+                    </div>
+
+                    <div class="lesson-menu-link locked">
+                        <span>🔒</span>
+                        Основные HTML-теги
+                    </div>
+
+                    <div class="lesson-menu-link locked">
+                        <span>🔒</span>
+                        Формы и таблицы
+                    </div>
+
+                    <div class="lesson-menu-link locked">
+                        <span>📝</span>
+                        Тест по основам HTML
+                    </div>
+
+                </div>
+
+            </details>
+
+            <!-- Второй раздел -->
+            <details class="lesson-module">
+
+                <summary>Раздел 2. Основы CSS</summary>
+
+                <div class="lesson-module-items">
+
+                    <div class="lesson-menu-link locked">
+                        🔒 Подключение CSS
+                    </div>
+
+                    <div class="lesson-menu-link locked">
+                        🔒 Селекторы и свойства
+                    </div>
+
+                    <div class="lesson-menu-link locked">
+                        🔒 Цвета, шрифты и отступы
+                    </div>
+
+                    <div class="lesson-menu-link locked">
+                        🔒 Flexbox и CSS Grid
+                    </div>
+
+                    <div class="lesson-menu-link locked">
+                        📝 Тест по основам CSS
+                    </div>
+
+                </div>
+
+            </details>
+
+            <!-- Третий раздел -->
+            <details class="lesson-module">
+
+                <summary>Раздел 3. Адаптивная вёрстка</summary>
+
+                <div class="lesson-module-items">
+
+                    <div class="lesson-menu-link locked">
+                        🔒 Основы адаптивного дизайна
+                    </div>
+
+                    <div class="lesson-menu-link locked">
+                        🔒 Медиазапросы
+                    </div>
+
+                    <div class="lesson-menu-link locked">
+                        🔒 Мобильная вёрстка
+                    </div>
+
+                    <div class="lesson-menu-link locked">
+                        🔒 Создание итогового сайта
+                    </div>
+
+                    <div class="lesson-menu-link locked">
+                        📝 Итоговый тест
+                    </div>
+
+                </div>
+
+            </details>
+
+            <a href="course.html" class="btn btn-outline lesson-back">
+                ← Вернуться к курсу
+            </a>
+
+        </aside>
+
+        <!-- Основная область урока -->
+        <main class="lesson-main">
+
+            <div class="breadcrumbs">
+
+                <a href="../index.html">Главная</a>
+                <span>/</span>
+
+                <a href="course.html">Курс</a>
+                <span>/</span>
+
+                <span>Урок 1</span>
+
+            </div>
+
+            <article class="lesson-content-card">
+
+                <!-- Заголовок урока -->
+                <div class="lesson-top">
+
+                    <span class="hero-label">
+                        Урок 1 из 12
+                    </span>
+
+                    <span class="lesson-duration">
+                        ⏱️ 15 минут
+                    </span>
+
+                </div>
+
+                <h1>Введение в веб-разработку</h1>
+
+                <p class="lesson-intro">
+                    В этом уроке познакомимся с основными
+                    технологиями создания веб-сайтов и узнаем,
+                    из чего состоит современное веб-приложение.
+                </p>
+
+                <!-- Теоретический материал -->
+                <section class="lesson-section">
+
+                    <h2>1. Что такое веб-разработка?</h2>
+
+                    <p>
+                        Веб-разработка — это процесс создания
+                        сайтов и веб-приложений, которые
+                        доступны пользователям через браузер.
+                    </p>
+
+                    <p>
+                        Современные сайты могут содержать текст,
+                        изображения, видео, формы регистрации,
+                        личные кабинеты и другие интерактивные
+                        элементы.
+                    </p>
+
+                </section>
+
+                <section class="lesson-section">
+
+                    <h2>2. Основные технологии</h2>
+
+                    <p>
+                        Для создания клиентской части сайта
+                        используются три основные технологии:
+                        HTML, CSS и JavaScript.
+                    </p>
+
+                    <div class="technology-grid">
+
+                        <div class="technology-card html-tech">
+                            <strong>HTML</strong>
+                            <p>Структура страницы</p>
+                        </div>
+
+                        <div class="technology-card css-tech">
+                            <strong>CSS</strong>
+                            <p>Внешнее оформление</p>
+                        </div>
+
+                        <div class="technology-card js-tech">
+                            <strong>JS</strong>
+                            <p>Интерактивность</p>
+                        </div>
+
+                    </div>
+
+                    <ul class="lesson-list">
+
+                        <li>
+                            <strong>HTML</strong> — определяет
+                            структуру и содержимое страницы.
+                        </li>
+
+                        <li>
+                            <strong>CSS</strong> — отвечает за
+                            цвета, шрифты и расположение элементов.
+                        </li>
+
+                        <li>
+                            <strong>JavaScript</strong> — позволяет
+                            создавать интерактивные функции.
+                        </li>
+
+                    </ul>
+
+                </section>
+
+                <!-- Пример программного кода -->
+                <section class="lesson-section">
+
+                    <h2>3. Создание первой страницы</h2>
+
+                    <p>
+                        Рассмотрим простой пример HTML-документа.
+                    </p>
+
+                    <div class="code-example"><div class="code-example-header">
+                            <span>index.html</span>
+                            <span>HTML</span>
+                        </div>
+
+                        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Мой первый сайт&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Привет, мир!&lt;/h1&gt;
+    &lt;p&gt;Моя первая веб-страница.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+                    </div>
+
+                    <p>
+                        Если сохранить этот код в файле
+                        index.html и открыть его в браузере,
+                        получится простая веб-страница.
+                    </p>
+
+                    <div class="lesson-code-result">
+
+                        <span>Результат выполнения:</span>
+
+                        <h3>Привет, мир!</h3>
+
+                        <p>Моя первая веб-страница.</p>
+
+                    </div>
+
+                </section>
+
+                <!-- Практическое задание -->
+                <section class="lesson-section">
+
+                    <h2>4. Практическое задание</h2>
+
+                    <ol class="lesson-list">
+
+                        <li>
+                            Создай папку для своего первого сайта.
+                        </li>
+
+                        <li>
+                            Создай файл index.html.
+                        </li>
+
+                        <li>
+                            Вставь пример HTML-кода.
+                        </li>
+
+                        <li>
+                            Измени заголовок и текст страницы.
+                        </li>
+
+                        <li>
+                            Открой файл в браузере.
+                        </li>
+
+                    </ol>
+
+                </section>
+
+                <!-- Важная информация -->
+                <div class="lesson-note">
+
+                    <h3>💡 Запомни!</h3>
+
+                    <p>
+                        HTML отвечает за структуру страницы,
+                        CSS — за внешний вид, а JavaScript —
+                        за её поведение и интерактивность.
+                    </p>
+
+                </div>
+
+                <!-- Отметка о прохождении -->
+                <div class="lesson-completion">
+
+                    <label class="completion-checkbox">
+
+                        <input
+                            type="checkbox"
+                            name="completed"
+                        >
+
+                        <span>
+                            Я изучил материал и выполнил задание
+                        </span>
+
+                    </label>
+
+                </div>
+
+                <!-- Навигация между уроками -->
+                <div class="lesson-navigation">
+
+                    <a href="course.html" class="btn btn-outline">
+                        ← К программе курса
+                    </a>
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        disabled
+                    >
+                        Следующий урок →
+                    </button>
+
+                </div>
+
+            </article>
+
+            <div class="dashboard-footer">
+                © 2026 Учись+ — образовательная платформа.
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

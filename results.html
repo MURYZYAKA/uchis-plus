@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Результаты тестирования | Учись+</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="results-page">
+
+    <!-- Шапка сайта -->
+    <header class="header">
+
+        <div class="container header-content">
+
+            <a href="../index.html" class="logo">
+                Учись<span>+</span>
+            </a>
+
+            <div class="lesson-header-title">
+                Основы веб-разработки
+            </div>
+
+            <a href="student.html" class="btn btn-outline">
+                Личный кабинет
+            </a>
+
+        </div>
+
+    </header>
+
+    <main class="container results-container">
+
+        <!-- Навигационная цепочка -->
+        <div class="breadcrumbs">
+
+            <a href="../index.html">Главная</a>
+            <span>/</span>
+
+            <a href="course.html">Курс</a>
+            <span>/</span>
+
+            <span>Результаты тестирования</span>
+
+        </div>
+
+        <!-- Итоговый результат -->
+        <section class="result-summary">
+
+            <div class="result-trophy">
+                🏆
+            </div>
+
+            <span class="hero-label">
+                Тестирование завершено
+            </span>
+
+            <h1>Тест успешно пройден!</h1>
+
+            <p class="result-test-name">
+                Тест по основам HTML
+            </p>
+
+            <!-- Круговой индикатор результата -->
+            <div class="result-circle"
+                 style="--score: 80%;"
+                 role="img"
+                 aria-label="Результат тестирования: 80 процентов">
+
+                <div class="result-circle-inner">
+
+                    <strong>80%</strong>
+
+                    <span>4 из 5 баллов</span>
+
+                </div>
+
+            </div>
+
+            <div class="result-success-message">
+
+                ✓ Проходной балл достигнут
+
+            </div>
+
+            <p class="result-description">
+
+                Отличная работа! Ты успешно справился
+                с проверкой знаний и можешь продолжить обучение.
+
+            </p>
+
+            <!-- Статистика тестирования -->
+            <div class="result-stats">
+
+                <article class="result-stat correct-stat">
+
+                    <span class="result-stat-icon">✓</span>
+
+                    <strong>4</strong>
+
+                    <p>Правильных ответов</p>
+
+                </article>
+
+                <article class="result-stat incorrect-stat">
+
+                    <span class="result-stat-icon">✕</span>
+
+                    <strong>1</strong>
+
+                    <p>Неправильных ответов</p>
+
+                </article>
+
+                <article class="result-stat time-stat">
+
+                    <span class="result-stat-icon">⏱️</span>
+
+                    <strong>05:24</strong>
+
+                    <p>Время прохождения</p>
+
+                </article>
+
+            </div>
+
+            <!-- Кнопки действий -->
+            <div class="result-actions">
+
+                <a href="test.html" class="btn btn-outline">
+                    Пройти повторно
+                </a>
+
+                <a href="course.html" class="btn btn-primary">
+                    Продолжить обучение →
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Разбор ответов -->
+        <section class="content-panel answer-review">
+
+            <h2>Разбор ответов</h2>
+
+            <p class="review-description">
+
+                Посмотри результаты каждого вопроса
+                и обрати внимание на допущенные ошибки.
+
+            </p>
+
+            <!-- Первый вопрос -->
+            <details class="review-question correct">
+
+                <summary>
+
+                    <span class="review-status-icon">✓</span>
+
+                    <span class="review-question-title">
+                        1. Что такое HTML?
+                    </span>
+
+                    <span class="review-points">1/1</span>
+
+                </summary>
+
+                <div class="review-answer">
+
+                    <p>Твой ответ:</p>
+
+                    <div class="review-answer-correct">
+                        Язык разметки гипертекста
+                    </div>
+
+                    <p>
+                        HTML используется для создания
+                        структуры веб-страниц.
+                    </p>
+
+                </div>
+
+            </details>
+
+            <!-- Второй вопрос -->
+            <details class="review-question correct">
+
+                <summary>
+
+                    <span class="review-status-icon">✓</span>
+
+                    <span class="review-question-title">
+                        2. Какие элементы относятся к HTML?
+                    </span>
+
+                    <span class="review-points">1/1</span>
+
+                </summary>
+
+                <div class="review-answer">
+
+                    <p>Твои ответы:</p>
+
+                    <div class="review-answer-correct">
+                        &lt;h1&gt;, &lt;p&gt;, &lt;div&gt;
+                    </div>
+
+                    <p>
+                        Все выбранные элементы являются
+                        HTML-тегами.
+                    </p>
+
+                </div>
+
+            </details>
+
+            <!-- Третий вопрос -->
+            <details class="review-question correct">
+
+                <summary>
+
+                    <span class="review-status-icon">✓</span>
+
+                    <span class="review-question-title">
+                        3. Какой тег используется для создания ссылки?
+                    </span>
+
+                    <span class="review-points">1/1</span>
+
+                </summary>
+
+                <div class="review-answer">
+
+                    <p>Твой ответ:</p>
+
+                    <div class="review-answer-correct">
+                        &lt;a&gt;
+                    </div>
+
+                    <p>
+                        Тег &lt;a&gt; используется
+                        для создания гиперссылок.
+                    </p>
+
+                </div>
+
+            </details>
+
+            <!-- Четвёртый вопрос -->
+            <details class="review-question incorrect" open>
+
+                <summary>
+
+                    <span class="review-status-icon">✕</span>
+
+                    <span class="review-question-title">
+                        4. Какие теги используются для создания списков?
+                    </span>
+
+                    <span class="review-points">0/1</span>
+
+                </summary>
+
+                <div class="review-answer">
+
+                    <p>Твои ответы:</p>
+
+                    <div class="review-answer-incorrect">
+                        &lt;ul&gt;, &lt;li&gt;
+                    </div>
+
+                    <p>Правильные ответы:</p>
+
+                    <div class="review-answer-correct">
+                        &lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;
+                    </div>
+
+                    <p>
+                        Тег ul создаёт маркированный список,
+                        ol — нумерованный список,
+                        а li обозначает элемент списка.
+                        Ты выбрал не все правильные варианты.
+                    </p>
+
+                </div>
+
+            </details>
+
+            <!-- Пятый вопрос -->
+            <details class="review-question correct">
+
+                <summary>
+
+                    <span class="review-status-icon">✓</span>
+
+                    <span class="review-question-title">
+                        5. Где находится видимое содержимое HTML-страницы?
+                    </span>
+
+                    <span class="review-points">1/1</span>
+
+                </summary>
+
+                <div class="review-answer">
+
+                    <p>Твой ответ:</p>
+
+                    <div class="review-answer-correct">
+                        &lt;body&gt;
+                    </div>
+
+                    <p>
+                        Внутри тега body находится содержимое,
+                        которое отображается в браузере.
+                    </p>
+
+                </div>
+
+            </details>
+
+        </section><!-- История попыток -->
+        <section class="content-panel attempt-history">
+
+            <h2>История попыток</h2>
+
+            <p class="review-description">
+
+                Здесь отображаются результаты
+                предыдущих прохождений теста.
+
+            </p>
+
+            <div class="table-wrapper">
+
+                <table class="student-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Попытка</th>
+                            <th>Баллы</th>
+                            <th>Результат</th>
+                            <th>Время</th>
+                            <th>Статус</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>№ 2</td>
+
+                            <td>4 из 5</td>
+
+                            <td class="result-score">
+                                80%
+                            </td>
+
+                            <td>05:24</td>
+
+                            <td>
+
+                                <span class="result-passed">
+                                    Пройден
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>№ 1</td>
+
+                            <td>3 из 5</td>
+
+                            <td class="result-failed-score">
+                                60%
+                            </td>
+
+                            <td>07:12</td>
+
+                            <td>
+
+                                <span class="result-failed">
+                                    Не пройден
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Рекомендации студенту -->
+        <section class="dashboard-recommendation result-recommendation">
+
+            <div>
+
+                <h2>Продолжай развиваться!</h2>
+
+                <p>
+                    Повтори материал урока или вернись
+                    в личный кабинет, чтобы выбрать другой курс.
+                </p>
+
+            </div>
+
+            <a href="student.html" class="btn btn-primary">
+                В личный кабинет
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <a href="../index.html" class="logo">
+                Учись<span>+</span>
+            </a>
+
+            <p>© 2026 Учись+ — образовательная платформа.</p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

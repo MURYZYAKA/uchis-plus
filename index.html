@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Учись+ | Образовательная платформа</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container header-content">
+
+            <a href="index.html" class="logo">
+                Учись<span>+</span>
+            </a>
+
+            <nav class="navigation">
+                <a href="index.html">Главная</a>
+                <a href="#courses">Курсы</a>
+                <a href="#about">О платформе</a>
+            </nav>
+
+            <div class="auth-buttons">
+
+                <a href="pages/login.html" class="btn btn-outline">
+                    Войти
+                </a>
+
+                <a href="pages/register.html" class="btn btn-primary">
+                    Регистрация
+                </a>
+
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Основное содержимое -->
+    <main class="container">
+
+        <!-- Приветственный блок -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="hero-label">
+                    Твоё пространство знаний
+                </span>
+
+                <h1>
+                    Учись сегодня —<br>
+                    <span>создавай завтра.</span>
+                </h1>
+
+                <p>
+                    Осваивай новые навыки, проходи курсы,
+                    проверяй знания и отслеживай свой прогресс.
+                </p>
+
+                <a href="#courses" class="btn btn-primary">
+                    Начать обучение
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Каталог курсов -->
+        <section class="courses" id="courses">
+
+            <div class="section-header">
+
+                <h2>Каталог курсов</h2>
+
+                <input
+                    type="search"
+                    class="search-input"
+                    placeholder="Поиск курсов..."
+                    aria-label="Поиск курсов"
+                >
+
+            </div>
+
+            <!-- Категории курсов -->
+            <div class="categories">
+
+                <button class="category active">
+                    Все курсы
+                </button>
+
+                <button class="category">
+                    Программирование
+                </button>
+
+                <button class="category">
+                    Дизайн
+                </button>
+
+                <button class="category">
+                    Базы данных
+                </button>
+
+            </div>
+
+            <!-- Карточки курсов -->
+            <div class="course-grid">
+
+                <!-- Первый курс -->
+                <article class="course-card">
+
+                    <div class="course-image programming">
+                        HTML / CSS
+                    </div>
+
+                    <div class="course-content">
+
+                        <span class="course-category">
+                            Программирование
+                        </span>
+
+                        <h3>Основы веб-разработки</h3>
+
+                        <p>
+                            Изучи HTML и CSS и создай свой первый сайт.
+                        </p>
+
+                        <div class="course-info">
+                            <span>12 уроков</span>
+                            <span>3 теста</span>
+                        </div>
+
+                        <a href="pages/course.html" class="btn btn-primary">
+                            Подробнее
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- Второй курс -->
+                <article class="course-card">
+
+                    <div class="course-image design">
+                        UI / UX
+                    </div>
+
+                    <div class="course-content">
+
+                        <span class="course-category">
+                            Дизайн
+                        </span>
+
+                        <h3>Основы UI/UX-дизайна</h3>
+
+                        <p>
+                            Научись создавать красивые и удобные интерфейсы.
+                        </p>
+
+                        <div class="course-info">
+                            <span>8 уроков</span>
+                            <span>2 теста</span>
+                        </div>
+
+                        <a href="pages/course.html" class="btn btn-primary">
+                            Подробнее
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- Третий курс -->
+                <article class="course-card">
+
+                    <div class="course-image database">
+                        SQL
+                    </div>
+
+                    <div class="course-content">
+
+                        <span class="course-category">
+                            Базы данных
+                        </span>
+
+                        <h3>Базы данных и SQL</h3>
+
+                        <p>
+                            Освой хранение данных и написание SQL-запросов.
+                        </p>
+
+                        <div class="course-info">
+                            <span>10 уроков</span>
+                            <span>4 теста</span>
+                        </div>
+
+                        <a href="pages/course.html" class="btn btn-primary">
+                            Подробнее
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Информация о платформе -->
+        <section class="about" id="about">
+
+            <h2>О платформе «Учись+»</h2>
+
+            <p>
+                Учись+ — образовательная платформа,
+                предназначенная для изучения курсов,
+                прохождения тестов и контроля успеваемости.
+            </p>
+
+        </section>
+
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <a href="index.html" class="logo">
+                Учись<span>+</span>
+            </a>
+
+            <p>© 2026 Учись+ — образовательная платформа.</p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>

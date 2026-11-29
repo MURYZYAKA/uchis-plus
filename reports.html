@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Успеваемость студентов | Учись+</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dashboard-page editor-page reports-page">
+
+    <div class="dashboard">
+
+        <!-- Боковое меню -->
+        <aside class="dashboard-sidebar">
+
+            <a href="../index.html" class="logo">
+                Учись<span>+</span>
+            </a>
+
+            <div class="sidebar-label">
+                Преподавание
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <a href="teacher.html" class="sidebar-link">
+                    <span class="sidebar-icon">▦</span>
+                    Обзор
+                </a>
+
+                <a href="teacher.html#teacher-courses"
+                   class="sidebar-link">
+                    <span class="sidebar-icon">📚</span>
+                    Мои курсы
+                </a>
+
+                <a href="course-editor.html" class="sidebar-link">
+                    <span class="sidebar-icon">✎</span>
+                    Редактор курса
+                </a>
+
+                <a href="test-editor.html" class="sidebar-link">
+                    <span class="sidebar-icon">📝</span>
+                    Конструктор тестов
+                </a>
+
+                <a href="reports.html"
+                   class="sidebar-link active"
+                   aria-current="page">
+                    <span class="sidebar-icon">📊</span>
+                    Успеваемость
+                </a>
+
+                <a href="../index.html#courses"
+                   class="sidebar-link">
+                    <span class="sidebar-icon">▤</span>
+                    Каталог курсов
+                </a>
+
+            </nav>
+
+            <!-- Профиль преподавателя -->
+            <div class="sidebar-bottom">
+
+                <div class="student-profile">
+
+                    <div class="student-avatar">АМ</div>
+
+                    <div>
+                        <h4>Александр Морозов</h4>
+                        <p>Преподаватель</p>
+                    </div>
+
+                </div>
+
+                <a href="login.html" class="logout-link">
+                    ↪️ Выйти
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- Основная область -->
+        <main class="dashboard-main">
+
+            <div class="dashboard-topbar">
+
+                <span>
+                    Кабинет преподавателя / Успеваемость
+                </span>
+
+                <div class="topbar-profile">
+                    Александр Морозов
+                    <div class="student-avatar">АМ</div>
+                </div>
+
+            </div>
+
+            <div class="dashboard-content">
+
+                <!-- Заголовок страницы -->
+                <div class="editor-heading">
+
+                    <div>
+
+                        <a href="teacher.html" class="editor-back">
+                            ← Вернуться в кабинет
+                        </a>
+
+                        <h1>Успеваемость студентов</h1>
+
+                        <p>
+                            Отслеживай результаты тестирования
+                            и прогресс обучения студентов.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Выбор курса -->
+                <section class="content-panel reports-filters">
+
+                    <h2>Параметры отчёта</h2>
+
+                    <div class="reports-filter-grid">
+
+                        <div class="form-group">
+
+                            <label for="report-course">
+                                Учебный курс
+                            </label>
+
+                            <select id="report-course">
+
+                                <option value="1">
+                                    Основы веб-разработки
+                                </option>
+
+                                <option value="2">
+                                    JavaScript для начинающих
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="report-period">
+                                Период
+                            </label>
+
+                            <select id="report-period">
+
+                                <option value="all">
+                                    За всё время
+                                </option>
+
+                                <option value="week">
+                                    Последняя неделя
+                                </option>
+
+                                <option value="month">
+                                    Последний месяц
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-primary">
+                            Применить
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <!-- Общая статистика -->
+                <section class="reports-stats"
+                         aria-label="Статистика успеваемости">
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon purple">
+                            👥
+                        </div>
+
+                        <strong>24</strong>
+
+                        <p>Студентов на курсе</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon green">
+                            ✓
+                        </div>
+
+                        <strong>85%</strong>
+
+                        <p>Средний балл</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon orange">
+                            🎓
+                        </div>
+
+                        <strong>18</strong>
+
+                        <p>Завершили курс</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon purple">
+                            📊
+                        </div>
+
+                        <strong>75%</strong>
+
+                        <p>Доля завершивших курс</p>
+
+                    </article>
+
+                </section>
+
+                <!-- Аналитика -->
+                <div class="reports-analytics">
+
+                    <!-- Средний балл по тестам -->
+                    <section class="content-panel">
+
+                        <h2>Результаты по тестам</h2>
+
+                        <p class="report-panel-description">
+                            Средний балл студентов по каждому тесту.
+                        </p>
+
+                        <div class="report-chart">
+
+                            <div class="report-chart-item">
+
+                                <div class="report-chart-label">
+
+                                    <span>Тест по основам HTML</span>
+
+                                    <strong>85%</strong>
+
+                                </div>
+
+                                <progress
+                                    class="student-progress report-progress"
+                                    value="85"
+                                    max="100"
+                                    aria-label="Средний балл по HTML"
+                                ></progress>
+
+                            </div>
+
+                            <div class="report-chart-item">
+
+                                <div class="report-chart-label">
+
+                                    <span>Тест по основам CSS</span>
+
+                                    <strong>78%</strong>
+
+                                </div><progress
+                                    class="student-progress report-progress"
+                                    value="78"
+                                    max="100"
+                                    aria-label="Средний балл по CSS"
+                                ></progress>
+
+                            </div>
+
+                            <div class="report-chart-item">
+
+                                <div class="report-chart-label">
+
+                                    <span>Итоговый тест</span>
+
+                                    <strong>92%</strong>
+
+                                </div>
+
+                                <progress
+                                    class="student-progress report-progress"
+                                    value="92"
+                                    max="100"
+                                    aria-label="Средний балл итогового теста"
+                                ></progress>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Завершение курса -->
+                    <section class="content-panel course-completion-report">
+
+                        <h2>Завершение курса</h2>
+
+                        <p class="report-panel-description">
+                            Распределение студентов по статусам.
+                        </p>
+
+                        <div class="completion-chart"
+                             role="img"
+                             aria-label="75 процентов завершили курс,
+                             20,83 процента обучаются,
+                             4,17 процента не приступили">
+
+                            <div class="completion-chart-inner">
+
+                                <strong>24</strong>
+
+                                <span>Студента</span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="completion-legend">
+
+                            <div class="completion-legend-row">
+
+                                <span class="chart-dot completed-dot"></span>
+
+                                <span>Завершили курс</span>
+
+                                <strong>18</strong>
+
+                            </div>
+
+                            <div class="completion-legend-row">
+
+                                <span class="chart-dot studying-dot"></span>
+
+                                <span>В процессе обучения</span>
+
+                                <strong>5</strong>
+
+                            </div>
+
+                            <div class="completion-legend-row">
+
+                                <span class="chart-dot waiting-dot"></span>
+
+                                <span>Не приступили</span>
+
+                                <strong>1</strong>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <!-- Таблица успеваемости -->
+                <section class="content-panel student-report-panel">
+
+                    <div class="editor-section-heading">
+
+                        <div>
+
+                            <h2>Успеваемость студентов</h2>
+
+                            <p>
+                                Индивидуальные результаты обучения.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Поиск и фильтрация -->
+                    <div class="student-report-filters">
+
+                        <input
+                            type="search"
+                            class="search-input"
+                            placeholder="Поиск по имени..."
+                            aria-label="Поиск студента"
+                        >
+
+                        <select aria-label="Статус обучения">
+
+                            <option value="all">
+                                Все статусы
+                            </option>
+
+                            <option value="completed">
+                                Завершён
+                            </option>
+
+                            <option value="studying">
+                                В процессе
+                            </option>
+
+                            <option value="waiting">
+                                Не начат
+                            </option>
+
+                        </select>
+
+                        <select aria-label="Сортировка студентов">
+
+                            <option value="name">
+                                По имени
+                            </option>
+
+                            <option value="score">
+                                По среднему баллу
+                            </option>
+
+                            <option value="progress">
+                                По прогрессу
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="student-table report-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Студент</th>
+                                    <th>Уроки</th>
+                                    <th>Прогресс</th>
+                                    <th>Средний балл</th>
+                                    <th>Статус</th>
+                                    <th>Действие</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <!-- Студент 1 -->
+                                <tr>
+
+                                    <td>
+
+                                        <div class="report-student">
+
+                                            <div class="student-avatar">
+                                                ИИ
+                                            </div>
+
+                                            <div>
+                                                <strong>Иван Иванов</strong>
+                                                <small>ivan@example.com</small>
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>8 / 12</td>
+
+                                    <td>
+
+                                        <div class="table-progress">
+
+                                            <span>67%</span>
+
+                                            <progress
+                                                class="student-progress"
+                                                value="8"
+                                                max="12"
+                                                aria-label="Прогресс Ивана"
+                                            ></progress>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td class="result-score">
+                                        80%
+                                    </td>
+
+                                    <td>
+                                        <span class="report-status studying">
+                                            В процессе
+                                        </span>
+                                    </td>
+
+                                    <td>
+
+                                        <a href="#student-details"
+                                           class="btn btn-outline">
+                                            Подробнее
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                                <!-- Студент 2 -->
+                                <tr>
+
+                                    <td>
+
+                                        <div class="report-student">
+
+                                            <div class="student-avatar">
+                                                АП
+                                            </div><div>
+                                                <strong>Анна Петрова</strong>
+                                                <small>anna@example.com</small>
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>12 / 12</td>
+
+                                    <td>
+
+                                        <div class="table-progress">
+
+                                            <span>100%</span>
+
+                                            <progress
+                                                class="student-progress"
+                                                value="12"
+                                                max="12"
+                                                aria-label="Прогресс Анны"
+                                            ></progress>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td class="result-score">
+                                        95%
+                                    </td>
+
+                                    <td>
+                                        <span class="report-status completed">
+                                            Завершён
+                                        </span>
+                                    </td>
+
+                                    <td>
+
+                                        <button type="button"
+                                                class="btn btn-outline"
+                                                disabled>
+                                            Подробнее
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                                <!-- Студент 3 -->
+                                <tr>
+
+                                    <td>
+
+                                        <div class="report-student">
+
+                                            <div class="student-avatar">
+                                                МС
+                                            </div>
+
+                                            <div>
+                                                <strong>Михаил Соколов</strong>
+                                                <small>mikhail@example.com</small>
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>9 / 12</td>
+
+                                    <td>
+
+                                        <div class="table-progress">
+
+                                            <span>75%</span>
+
+                                            <progress
+                                                class="student-progress"
+                                                value="9"
+                                                max="12"
+                                                aria-label="Прогресс Михаила"
+                                            ></progress>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td class="result-score">
+                                        85%
+                                    </td>
+
+                                    <td>
+                                        <span class="report-status studying">
+                                            В процессе
+                                        </span>
+                                    </td>
+
+                                    <td>
+
+                                        <button type="button"
+                                                class="btn btn-outline"
+                                                disabled>
+                                            Подробнее
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                                <!-- Студент 4 -->
+                                <tr>
+
+                                    <td>
+
+                                        <div class="report-student">
+
+                                            <div class="student-avatar">
+                                                ОС
+                                            </div>
+
+                                            <div>
+                                                <strong>Ольга Смирнова</strong>
+                                                <small>olga@example.com</small>
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>5 / 12</td>
+
+                                    <td>
+
+                                        <div class="table-progress">
+
+                                            <span>42%</span>
+
+                                            <progress
+                                                class="student-progress"
+                                                value="5"
+                                                max="12"
+                                                aria-label="Прогресс Ольги"
+                                            ></progress>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td class="result-failed-score">
+                                        60%
+                                    </td>
+
+                                    <td>
+                                        <span class="report-status studying">
+                                            В процессе
+                                        </span>
+                                    </td>
+
+                                    <td>
+
+                                        <button type="button"
+                                                class="btn btn-outline"
+                                                disabled>
+                                            Подробнее
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                                <!-- Студент 5 -->
+                                <tr>
+
+                                    <td>
+
+                                        <div class="report-student">
+
+                                            <div class="student-avatar">
+                                                ДК
+                                            </div>
+
+                                            <div>
+                                                <strong>Дмитрий Козлов</strong>
+                                                <small>dmitry@example.com</small>
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td>12 / 12</td>
+
+                                    <td>
+
+                                        <div class="table-progress">
+
+                                            <span>100%</span>
+
+                                            <progress
+                                                class="student-progress"
+                                                value="12"
+                                                max="12"
+                                                aria-label="Прогресс Дмитрия"
+                                            ></progress>
+
+                                        </div>
+
+                                    </td>
+
+                                    <td class="result-score">
+                                        100%
+                                    </td><td>
+                                        <span class="report-status completed">
+                                            Завершён
+                                        </span>
+                                    </td>
+
+                                    <td>
+
+                                        <button type="button"
+                                                class="btn btn-outline"
+                                                disabled>
+                                            Подробнее
+                                        </button>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="report-table-footer">
+
+                        <span>
+                            Показано 5 из 24 студентов
+                        </span>
+
+                        <div class="report-pagination">
+
+                            <button type="button" disabled>
+                                ←
+                            </button>
+
+                            <button type="button" class="active">
+                                1
+                            </button>
+
+                            <button type="button" disabled>2</button>
+
+                            <button type="button" disabled>3</button>
+
+                            <button type="button" disabled>4</button>
+
+                            <button type="button" disabled>5</button>
+
+                            <button type="button" disabled>
+                                →
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Подробная информация о студенте -->
+                <section class="content-panel student-details-panel"
+                         id="student-details">
+
+                    <h2>Подробная информация о студенте</h2>
+
+                    <div class="report-student-profile">
+
+                        <div class="student-avatar">
+                            ИИ
+                        </div>
+
+                        <div>
+
+                            <h3>Иван Иванов</h3>
+
+                            <p>ivan@example.com</p>
+
+                            <span class="report-status studying">
+                                В процессе обучения
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="student-detail-stats">
+
+                        <div>
+                            <strong>8 / 12</strong>
+                            <span>Пройдено уроков</span>
+                        </div>
+
+                        <div>
+                            <strong>67%</strong>
+                            <span>Прогресс курса</span>
+                        </div>
+
+                        <div>
+                            <strong>80%</strong>
+                            <span>Средний балл</span>
+                        </div>
+
+                    </div>
+
+                    <h3>История тестирования</h3>
+
+                    <div class="table-wrapper">
+
+                        <table class="student-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Тест</th>
+                                    <th>Попытка</th>
+                                    <th>Баллы</th>
+                                    <th>Результат</th>
+                                    <th>Статус</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+
+                                    <td>Основы HTML</td>
+                                    <td>№ 2</td>
+                                    <td>4 / 5</td>
+
+                                    <td class="result-score">
+                                        80%
+                                    </td>
+
+                                    <td>
+                                        <span class="result-passed">
+                                            Пройден
+                                        </span>
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td>Основы HTML</td>
+                                    <td>№ 1</td>
+                                    <td>3 / 5</td>
+
+                                    <td class="result-failed-score">
+                                        60%
+                                    </td>
+
+                                    <td>
+                                        <span class="result-failed">
+                                            Не пройден
+                                        </span>
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p class="report-panel-description">
+                        Средний балл студента рассчитан
+                        по последним завершённым попыткам каждого теста.
+                    </p>
+
+                </section>
+
+                <div class="dashboard-footer">
+                    © 2026 Учись+ — образовательная платформа.
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

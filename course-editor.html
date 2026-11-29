@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Редактор курса | Учись+</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dashboard-page editor-page">
+
+    <div class="dashboard">
+
+        <!-- Боковое меню -->
+        <aside class="dashboard-sidebar">
+
+            <a href="../index.html" class="logo">
+                Учись<span>+</span>
+            </a>
+
+            <div class="sidebar-label">
+                Преподавание
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <a href="teacher.html" class="sidebar-link">
+                    <span class="sidebar-icon">▦</span>
+                    Обзор
+                </a>
+
+                <a href="teacher.html#teacher-courses"
+                   class="sidebar-link">
+                    <span class="sidebar-icon">📚</span>
+                    Мои курсы
+                </a>
+
+                <a href="course-editor.html"
+                   class="sidebar-link active">
+                    <span class="sidebar-icon">✎</span>
+                    Редактор курса
+                </a>
+
+                <a href="test-editor.html"
+                   class="sidebar-link">
+                    <span class="sidebar-icon">📝</span>
+                    Конструктор тестов
+                </a>
+
+                <a href="reports.html" class="sidebar-link">
+                    <span class="sidebar-icon">📊</span>
+                    Успеваемость
+                </a>
+
+                <a href="../index.html#courses"
+                   class="sidebar-link">
+                    <span class="sidebar-icon">▤</span>
+                    Каталог курсов
+                </a>
+
+            </nav>
+
+            <!-- Профиль преподавателя -->
+            <div class="sidebar-bottom">
+
+                <div class="student-profile">
+
+                    <div class="student-avatar">АМ</div>
+
+                    <div>
+                        <h4>Александр Морозов</h4>
+                        <p>Преподаватель</p>
+                    </div>
+
+                </div>
+
+                <a href="login.html" class="logout-link">
+                    ↪️ Выйти
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- Основная область -->
+        <main class="dashboard-main">
+
+            <div class="dashboard-topbar">
+
+                <span>
+                    Кабинет преподавателя / Редактор курса
+                </span>
+
+                <div class="topbar-profile">
+                    Александр Морозов
+                    <div class="student-avatar">АМ</div>
+                </div>
+
+            </div>
+
+            <div class="dashboard-content">
+
+                <!-- Заголовок страницы -->
+                <div class="editor-heading">
+
+                    <div>
+
+                        <a href="teacher.html"
+                           class="editor-back">
+                            ← Вернуться к моим курсам
+                        </a>
+
+                        <h1>Редактор курса</h1>
+
+                        <p>
+                            Создавай учебные материалы
+                            и управляй содержимым курса.
+                        </p>
+
+                    </div>
+
+                    <span class="publication-status draft">
+                        ● Черновик
+                    </span>
+
+                </div>
+
+                <!-- Навигация редактора -->
+                <nav class="editor-navigation">
+
+                    <a href="#course-information">
+                        Основная информация
+                    </a>
+
+                    <a href="#course-program">
+                        Программа курса
+                    </a>
+
+                    <a href="#lesson-editor">
+                        Учебные материалы
+                    </a>
+
+                    <a href="#course-publication">
+                        Публикация
+                    </a>
+
+                </nav>
+
+                <!-- Основная информация -->
+                <section class="content-panel editor-panel"
+                         id="course-information">
+
+                    <h2>Основная информация</h2>
+
+                    <p class="editor-description">
+                        Заполни информацию, которую будут
+                        видеть студенты в каталоге курсов.
+                    </p>
+
+                    <form class="editor-form">
+
+                        <div class="form-group">
+
+                            <label for="course-name">
+                                Название курса *
+                            </label>
+
+                            <input
+                                type="text"
+                                id="course-name"
+                                name="title"
+                                value="Основы веб-разработки"
+                                maxlength="150"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="course-description">
+                                Описание курса *
+                            </label>
+
+                            <textarea
+                                id="course-description"
+                                name="description"
+                                rows="5"
+                                required
+                            >Научись создавать современные сайты с нуля, используя HTML и CSS. Изучи основные технологии веб-разработки и создай свой первый сайт.</textarea>
+
+                        </div>
+
+                        <div class="editor-form-grid">
+
+                            <div class="form-group">
+
+                                <label for="course-category">
+                                    Категория *
+                                </label>
+
+                                <select
+                                    id="course-category"
+                                    name="category"
+                                    required
+                                >
+
+                                    <option value="programming">
+                                        Программирование
+                                    </option>
+
+                                    <option value="design">
+                                        Дизайн
+                                    </option>
+
+                                    <option value="database">
+                                        Базы данных
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="course-level">
+                                    Уровень сложности
+                                </label>
+
+                                <select
+                                    id="course-level"
+                                    name="level"
+                                >
+
+                                    <option value="beginner">
+                                        Начальный
+                                    </option>
+
+                                    <option value="intermediate">
+                                        Средний
+                                    </option>
+
+                                    <option value="advanced">
+                                        Продвинутый
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Обложка курса -->
+                        <div class="form-group">
+
+                            <label for="course-cover">
+                                Обложка курса
+                            </label>
+
+                            <div class="cover-upload">
+
+                                <div class="upload-icon">↑</div>
+
+                                <h3>Загрузить изображение</h3><p>
+                                    Рекомендуемый размер:
+                                    1200 × 600 пикселей
+                                </p>
+
+                                <input
+                                    type="file"
+                                    id="course-cover"
+                                    name="cover"
+                                    accept="image/png,image/jpeg,image/webp"
+                                >
+
+                                <small>
+                                    JPG, PNG или WEBP
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="editor-form-actions">
+
+                            <button type="button"
+                                    class="btn btn-primary">
+                                Сохранить информацию
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- Программа обучения -->
+                <section class="content-panel editor-panel"
+                         id="course-program">
+
+                    <div class="editor-section-heading">
+
+                        <div>
+
+                            <h2>Программа обучения</h2>
+
+                            <p>
+                                3 раздела · 12 уроков · 3 теста
+                            </p>
+
+                        </div>
+
+                        <a href="#new-module"
+                           class="btn btn-primary">
+                            + Добавить раздел
+                        </a>
+
+                    </div>
+
+                    <!-- Первый раздел -->
+                    <details class="editor-module" open>
+
+                        <summary>
+
+                            <div>
+                                <strong>Раздел 1. Основы HTML</strong>
+                                <small>4 урока · 1 тест</small>
+                            </div>
+
+                        </summary>
+
+                        <div class="editor-module-content">
+
+                            <div class="editor-lesson-row">
+
+                                <span class="editor-lesson-icon">▤</span>
+
+                                <div class="editor-lesson-name">
+                                    <strong>
+                                        1. Введение в веб-разработку
+                                    </strong>
+                                    <small>Текстовый урок · 15 мин</small>
+                                </div>
+
+                                <div class="editor-row-actions">
+
+                                    <a href="#lesson-editor"
+                                       class="btn btn-outline">
+                                        Изменить
+                                    </a>
+
+                                    <button
+                                        type="button"
+                                        class="btn btn-danger-outline"
+                                        disabled
+                                    >
+                                        Удалить
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <div class="editor-lesson-row">
+
+                                <span class="editor-lesson-icon">▤</span>
+
+                                <div class="editor-lesson-name">
+                                    <strong>
+                                        2. Структура HTML-документа
+                                    </strong>
+                                    <small>Текстовый урок · 20 мин</small>
+                                </div>
+
+                                <div class="editor-row-actions">
+
+                                    <button type="button"
+                                            class="btn btn-outline"
+                                            disabled>
+                                        Изменить
+                                    </button>
+
+                                    <button type="button"
+                                            class="btn btn-danger-outline"
+                                            disabled>
+                                        Удалить
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <div class="editor-lesson-row">
+
+                                <span class="editor-lesson-icon">▤</span>
+
+                                <div class="editor-lesson-name">
+                                    <strong>
+                                        3. Основные HTML-теги
+                                    </strong>
+                                    <small>Текстовый урок · 30 мин</small>
+                                </div>
+
+                                <div class="editor-row-actions">
+
+                                    <button type="button"
+                                            class="btn btn-outline"
+                                            disabled>
+                                        Изменить
+                                    </button>
+
+                                    <button type="button"
+                                            class="btn btn-danger-outline"
+                                            disabled>
+                                        Удалить
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <div class="editor-lesson-row">
+
+                                <span class="editor-lesson-icon">▤</span>
+
+                                <div class="editor-lesson-name">
+                                    <strong>4. Формы и таблицы</strong>
+                                    <small>Текстовый урок · 25 мин</small>
+                                </div>
+
+                                <div class="editor-row-actions">
+
+                                    <button type="button"
+                                            class="btn btn-outline"
+                                            disabled>
+                                        Изменить
+                                    </button>
+
+                                    <button type="button"
+                                            class="btn btn-danger-outline"
+                                            disabled>
+                                        Удалить
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Тест раздела -->
+                            <div class="editor-lesson-row">
+
+                                <span class="editor-lesson-icon test-icon">
+                                    📝
+                                </span>
+
+                                <div class="editor-lesson-name">
+
+                                    <strong>Тест по основам HTML</strong>
+
+                                    <small>
+                                        5 вопросов · 15 минут
+                                    </small>
+
+                                </div>
+
+                                <a href="test-editor.html?course=1"
+                                   class="btn btn-outline">
+                                    Настроить
+                                </a>
+
+                            </div>
+
+                            <div class="module-add-actions">
+
+                                <a href="#new-lesson"
+                                   class="btn btn-outline">
+                                    + Добавить урок
+                                </a>
+
+                                <a href="test-editor.html?course=1"
+                                   class="btn btn-outline">
+                                    + Добавить тест
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </details><!-- Второй раздел -->
+                    <details class="editor-module">
+
+                        <summary>
+
+                            <div>
+
+                                <strong>Раздел 2. Основы CSS</strong>
+
+                                <small>4 урока · 1 тест</small>
+
+                            </div>
+
+                        </summary>
+
+                        <div class="editor-module-content">
+
+                            <ol class="editor-simple-list">
+
+                                <li>Подключение CSS</li>
+
+                                <li>Селекторы и свойства</li>
+
+                                <li>Цвета, шрифты и отступы</li>
+
+                                <li>Flexbox и CSS Grid</li>
+
+                            </ol>
+
+                            <p>Тест по основам CSS</p>
+
+                            <div class="module-add-actions">
+
+                                <a href="#new-lesson"
+                                   class="btn btn-outline">
+                                    + Добавить урок
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </details>
+
+                    <!-- Третий раздел -->
+                    <details class="editor-module">
+
+                        <summary>
+
+                            <div>
+
+                                <strong>
+                                    Раздел 3. Адаптивная вёрстка
+                                </strong>
+
+                                <small>4 урока · 1 тест</small>
+
+                            </div>
+
+                        </summary>
+
+                        <div class="editor-module-content">
+
+                            <ol class="editor-simple-list">
+
+                                <li>Основы адаптивного дизайна</li>
+
+                                <li>Медиазапросы</li>
+
+                                <li>Мобильная вёрстка</li>
+
+                                <li>Создание итогового сайта</li>
+
+                            </ol>
+
+                            <p>Итоговый тест</p>
+
+                            <div class="module-add-actions">
+
+                                <a href="#new-lesson"
+                                   class="btn btn-outline">
+                                    + Добавить урок
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </details>
+
+                    <!-- Добавление нового раздела -->
+                    <div class="add-module-panel" id="new-module">
+
+                        <h3>Новый раздел</h3>
+
+                        <div class="form-group">
+
+                            <label for="module-name">
+                                Название раздела
+                            </label>
+
+                            <input
+                                type="text"
+                                id="module-name"
+                                placeholder="Введите название раздела"
+                            >
+
+                        </div>
+
+                        <button type="button"
+                                class="btn btn-primary">
+                            Добавить раздел
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <!-- Редактор существующего урока -->
+                <section class="content-panel editor-panel"
+                         id="lesson-editor">
+
+                    <h2>Редактор учебного материала</h2>
+
+                    <p class="editor-description">
+                        Редактируй содержание урока,
+                        добавляй теорию и практические задания.
+                    </p>
+
+                    <form class="editor-form">
+
+                        <div class="editor-form-grid">
+
+                            <div class="form-group">
+
+                                <label for="lesson-module">
+                                    Раздел курса
+                                </label>
+
+                                <select id="lesson-module">
+
+                                    <option value="1">
+                                        Основы HTML
+                                    </option>
+
+                                    <option value="2">
+                                        Основы CSS
+                                    </option>
+
+                                    <option value="3">
+                                        Адаптивная вёрстка
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="lesson-duration">
+                                    Продолжительность, мин
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="lesson-duration"
+                                    min="1"
+                                    value="15"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="lesson-title">
+                                Название урока
+                            </label>
+
+                            <input
+                                type="text"
+                                id="lesson-title"
+                                value="Введение в веб-разработку"
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="lesson-material">
+                                Учебный материал
+                            </label>
+
+                            <div class="material-editor">
+
+                                <!-- Панель форматирования -->
+                                <div class="editor-toolbar">
+
+                                    <button type="button"
+                                            title="Жирный текст">
+                                        <strong>B</strong>
+                                    </button>
+
+                                    <button type="button"
+                                            title="Курсив">
+                                        <em>I</em>
+                                    </button>
+
+                                    <button type="button"
+                                            title="Подчёркивание">
+                                        <u>U</u>
+                                    </button>
+
+                                    <span class="toolbar-divider"></span>
+
+                                    <button type="button"
+                                            title="Заголовок">
+                                        H1
+                                    </button>
+
+                                    <button type="button"
+                                            title="Подзаголовок">
+                                        H2
+                                    </button>
+
+                                    <button type="button"
+                                            title="Список">
+                                        ☷
+                                    </button>
+
+                                    <button type="button"
+                                            title="Программный код">
+                                        &lt;/&gt;
+                                    </button>
+
+                                </div>
+
+                                <textarea
+                                    id="lesson-material"
+                                    rows="10"
+                                >Веб-разработка — это процесс создания сайтов и веб-приложений, доступных через браузер.
+
+Основные технологии веб-разработки:
+
+HTML — структура веб-страницы.
+CSS — оформление элементов сайта.
+JavaScript — интерактивность.
+
+Практическое задание:
+Создайте файл index.html и разработайте свою первую веб-страницу.</textarea></div>
+
+                        </div>
+
+                        <!-- Дополнительные материалы -->
+                        <div class="form-group">
+
+                            <label for="lesson-file">
+                                Дополнительные материалы
+                            </label>
+
+                            <input
+                                type="file"
+                                id="lesson-file"
+                                accept=".pdf,.docx,.txt,.png,.jpg,.zip"
+                                multiple
+                            >
+
+                            <small class="form-hint">
+                                Можно выбрать несколько файлов.
+                            </small>
+
+                        </div>
+
+                        <div class="editor-form-actions">
+
+                            <a href="lesson.html"
+                               class="btn btn-outline">
+                                Предпросмотр урока
+                            </a>
+
+                            <button type="button"
+                                    class="btn btn-primary">
+                                Сохранить урок
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- Создание нового урока -->
+                <section class="content-panel editor-panel"
+                         id="new-lesson">
+
+                    <h2>Добавление нового урока</h2>
+
+                    <p class="editor-description">
+                        Создай новый учебный материал.
+                    </p>
+
+                    <form class="editor-form">
+
+                        <div class="form-group">
+
+                            <label for="new-lesson-module">
+                                Раздел
+                            </label>
+
+                            <select id="new-lesson-module">
+
+                                <option>Основы HTML</option>
+
+                                <option>Основы CSS</option>
+
+                                <option>
+                                    Адаптивная вёрстка
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="new-lesson-title">
+                                Название урока
+                            </label>
+
+                            <input
+                                type="text"
+                                id="new-lesson-title"
+                                placeholder="Введите название урока"
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="new-lesson-material">
+                                Содержание урока
+                            </label>
+
+                            <textarea
+                                id="new-lesson-material"
+                                rows="5"
+                                placeholder="Введите учебный материал..."
+                            ></textarea>
+
+                        </div>
+
+                        <div class="editor-form-actions">
+
+                            <button type="button"
+                                    class="btn btn-primary">
+                                + Создать урок
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- Публикация курса -->
+                <section class="content-panel editor-panel"
+                         id="course-publication">
+
+                    <h2>Публикация курса</h2>
+
+                    <p class="editor-description">
+                        Перед публикацией убедись,
+                        что курс готов к обучению студентов.
+                    </p>
+
+                    <div class="publication-checklist">
+
+                        <div>
+                            <span class="check-success">✓</span>
+                            Название и описание заполнены
+                        </div>
+
+                        <div>
+                            <span class="check-success">✓</span>
+                            Созданы разделы курса
+                        </div>
+
+                        <div>
+                            <span class="check-success">✓</span>
+                            Добавлены учебные материалы
+                        </div>
+
+                        <div>
+                            <span class="check-success">✓</span>
+                            Добавлены проверочные тесты
+                        </div>
+
+                        <div>
+                            <span class="check-pending">○</span>
+                            Проверена готовность курса
+                        </div>
+
+                    </div>
+
+                    <div class="publication-notice">
+
+                        <strong>Обрати внимание</strong>
+
+                        <p>
+                            После публикации курс станет доступен
+                            студентам в общем каталоге платформы.
+                        </p>
+
+                    </div>
+
+                    <div class="editor-form-actions">
+
+                        <a href="course.html"
+                           class="btn btn-outline">
+                            Предпросмотр курса
+                        </a>
+
+                        <button type="button"
+                                class="btn btn-outline">
+                            Сохранить черновик
+                        </button>
+
+                        <button type="button"
+                                class="btn btn-publish">
+                            Опубликовать курс
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <div class="dashboard-footer">
+                    © 2026 Учись+ — образовательная платформа.
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

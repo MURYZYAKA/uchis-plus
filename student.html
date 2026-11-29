@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Личный кабинет студента | Учись+</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+    <div class="dashboard">
+
+        <!-- Боковое меню -->
+        <aside class="dashboard-sidebar">
+
+            <a href="../index.html" class="logo">
+                Учись<span>+</span>
+            </a>
+
+            <div class="sidebar-label">
+                Обучение
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <a href="#overview" class="sidebar-link active">
+                    <span class="sidebar-icon">▦</span>
+                    Обзор
+                </a>
+
+                <a href="#my-courses" class="sidebar-link">
+                    <span class="sidebar-icon">📚</span>
+                    Мои курсы
+                </a>
+
+                <a href="../index.html#courses" class="sidebar-link">
+                    <span class="sidebar-icon">▤</span>
+                    Каталог курсов
+                </a>
+
+                <a href="#my-results" class="sidebar-link">
+                    <span class="sidebar-icon">📊</span>
+                    Результаты
+                </a>
+
+            </nav>
+
+            <!-- Профиль пользователя -->
+            <div class="sidebar-bottom">
+
+                <div class="student-profile">
+
+                    <div class="student-avatar">
+                        ИИ
+                    </div>
+
+                    <div>
+                        <h4>Иван Иванов</h4>
+                        <p>Студент</p>
+                    </div>
+
+                </div>
+
+                <a href="login.html" class="logout-link">
+                    ↪️ Выйти
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- Основная область кабинета -->
+        <main class="dashboard-main">
+
+            <!-- Верхняя панель -->
+            <div class="dashboard-topbar">
+
+                <span>Личный кабинет / Обзор</span>
+
+                <div class="topbar-profile">
+                    Елизавета Бараева
+                    <div class="student-avatar">ЕБ</div>
+                </div>
+
+            </div>
+
+            <div class="dashboard-content">
+
+                <!-- Приветствие -->
+                <section class="dashboard-welcome" id="overview">
+
+                    <span class="hero-label">
+                        Твоё пространство знаний
+                    </span>
+
+                    <h1>Привет, Елизавета! 👋</h1>
+
+                    <p>
+                        Продолжай обучение, развивай свои навыки
+                        и достигай новых целей.
+                    </p>
+
+                    <a href="#my-courses" class="btn btn-primary">
+                        Продолжить обучение
+                    </a>
+
+                </section>
+
+                <!-- Статистика студента -->
+                <section class="stats-grid" aria-label="Статистика обучения">
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon purple">
+                            📚
+                        </div>
+
+                        <strong>2</strong>
+
+                        <p>Активные курсы</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon green">
+                            ✓
+                        </div>
+
+                        <strong>12</strong>
+
+                        <p>Пройдено уроков</p>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-icon orange">
+                            🏆
+                        </div>
+
+                        <strong>85%</strong>
+
+                        <p>Средний балл</p>
+
+                    </article>
+
+                </section>
+
+                <!-- Курсы студента -->
+                <section class="student-courses" id="my-courses">
+
+                    <div class="section-header">
+
+                        <h2>Мои курсы</h2>
+
+                        <a href="../index.html#courses"
+                           class="btn btn-outline">
+                            Все курсы
+                        </a>
+
+                    </div>
+
+                    <!-- Первый курс -->
+                    <article class="enrolled-course">
+
+                        <div class="enrolled-image programming">
+                            HTML / CSS
+                        </div>
+
+                        <div class="enrolled-content">
+
+                            <span class="course-category">
+                                Программирование
+                            </span>
+
+                            <h3>Основы веб-разработки</h3>
+
+                            <p>
+                                Преподаватель: Александр Морозов
+                            </p>
+
+                            <div class="progress-info">
+
+                                <span>8 из 12 уроков</span>
+
+                                <strong>67%</strong>
+
+                            </div>
+
+                            <progress
+                                class="student-progress"
+                                value="8"
+                                max="12"
+                                aria-label="Прогресс веб-разработки"
+                            ></progress>
+
+                        </div>
+
+                        <div class="enrolled-actions">
+
+                            <span class="course-state">
+                                В процессе
+                            </span>
+
+                            <a href="course.html"
+                               class="btn btn-primary">
+                                Продолжить
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    <!-- Второй курс -->
+                    <article class="enrolled-course">
+
+                        <div class="enrolled-image database">
+                            SQL
+                        </div>
+
+                        <div class="enrolled-content">
+
+                            <span class="course-category">
+                                Базы данных
+                            </span>
+
+                            <h3>Базы данных и SQL</h3>
+
+                            <p>
+                                Преподаватель: Дмитрий Волков
+                            </p>
+
+                            <div class="progress-info">
+
+                                <span>4 из 10 уроков</span>
+
+                                <strong>40%</strong>
+
+                            </div>
+
+                            <progress
+                                class="student-progress"
+                                value="4"
+                                max="10"
+                                aria-label="Прогресс курса SQL"
+                            ></progress>
+
+                        </div>
+
+                        <div class="enrolled-actions">
+
+                            <span class="course-state">
+                                В процессе
+                            </span>
+
+                            <button
+                                type="button"
+                                class="btn btn-primary"
+                                disabled
+                            >
+                                Продолжить
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- Результаты тестирования -->
+                <section class="student-results" id="my-results">
+
+                    <div class="section-header">
+
+                        <h2>Последние результаты</h2>
+
+                    </div>
+
+                    <div class="results-panel">
+
+                        <div class="table-wrapper">
+
+                            <table class="student-table">
+
+                                <thead><tr>
+                                        <th>Название теста</th>
+                                        <th>Курс</th>
+                                        <th>Результат</th>
+                                        <th>Статус</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <tr>
+
+                                        <td>
+                                            Основы HTML
+                                        </td>
+
+                                        <td>
+                                            Веб-разработка
+                                        </td>
+
+                                        <td class="result-score">
+                                            90%
+                                        </td>
+
+                                        <td>
+                                            <span class="result-passed">
+                                                Пройден
+                                            </span>
+                                        </td>
+
+                                    </tr>
+
+                                    <tr>
+
+                                        <td>
+                                            Основы SQL
+                                        </td>
+
+                                        <td>
+                                            Базы данных
+                                        </td>
+
+                                        <td class="result-score">
+                                            80%
+                                        </td>
+
+                                        <td>
+                                            <span class="result-passed">
+                                                Пройден
+                                            </span>
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Дополнительный блок -->
+                <section class="dashboard-recommendation">
+
+                    <div>
+
+                        <h2>Хочешь узнать больше?</h2>
+
+                        <p>
+                            Открой для себя новые курсы
+                            и направления обучения.
+                        </p>
+
+                    </div>
+
+                    <a href="../index.html#courses"
+                       class="btn btn-primary">
+                        Перейти в каталог
+                    </a>
+
+                </section>
+
+                <div class="dashboard-footer">
+                    © 2026 Учись+ — образовательная платформа.
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

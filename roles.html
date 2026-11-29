@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Роли и права доступа | Учись+</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="dashboard-page editor-page admin-page roles-page">
+
+    <div class="dashboard">
+
+        <!-- Боковое меню -->
+        <aside class="dashboard-sidebar">
+
+            <a href="../index.html" class="logo">
+                Учись<span>+</span>
+            </a>
+
+            <div class="sidebar-label">
+                Администрирование
+            </div>
+
+            <nav class="sidebar-navigation">
+
+                <a href="admin.html#admin-overview"
+                   class="sidebar-link">
+                    <span class="sidebar-icon">▦</span>
+                    Обзор
+                </a>
+
+                <a href="admin.html#admin-users"
+                   class="sidebar-link">
+                    <span class="sidebar-icon">👥</span>
+                    Пользователи
+                </a>
+
+                <a href="admin-courses.html"
+                   class="sidebar-link">
+                    <span class="sidebar-icon">📚</span>
+                    Управление курсами
+                </a>
+
+                <a href="roles.html"
+                   class="sidebar-link active"
+                   aria-current="page">
+                    <span class="sidebar-icon">🛡</span>
+                    Роли и права
+                </a>
+
+                <a href="logs.html" class="sidebar-link">
+                    <span class="sidebar-icon">☷</span>
+                    Журнал действий
+                </a>
+
+                <a href="../index.html" class="sidebar-link">
+                    <span class="sidebar-icon">⌂</span>
+                    На главную
+                </a>
+
+            </nav>
+
+            <!-- Профиль администратора -->
+            <div class="sidebar-bottom">
+
+                <div class="student-profile">
+
+                    <div class="student-avatar">АД</div>
+
+                    <div>
+                        <h4>Администратор</h4>
+                        <p>Управление системой</p>
+                    </div>
+
+                </div>
+
+                <a href="login.html" class="logout-link">
+                    ↪️ Выйти
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- Основная область -->
+        <main class="dashboard-main">
+
+            <div class="dashboard-topbar">
+
+                <span>
+                    Панель администратора / Роли и права
+                </span>
+
+                <div class="topbar-profile">
+                    Администратор
+                    <div class="student-avatar">АД</div>
+                </div>
+
+            </div>
+
+            <div class="dashboard-content">
+
+                <!-- Заголовок страницы -->
+                <div class="editor-heading">
+
+                    <div>
+
+                        <a href="admin.html" class="editor-back">
+                            ← Вернуться в панель администратора
+                        </a>
+
+                        <h1>Роли и права доступа</h1>
+
+                        <p>
+                            Управляй полномочиями пользователей
+                            и доступом к функциям платформы.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- Карточки ролей -->
+                <section class="roles-grid">
+
+                    <!-- Студент -->
+                    <article class="role-card">
+
+                        <div class="role-card-icon student-role">
+                            🎓
+                        </div>
+
+                        <h2>Студент</h2>
+
+                        <span class="role-system-name">
+                            student
+                        </span>
+
+                        <p>
+                            Изучение учебных материалов,
+                            прохождение курсов и тестирования.
+                        </p>
+
+                        <div class="role-user-count">
+
+                            <strong>24</strong>
+
+                            <span>Пользователя</span>
+
+                        </div>
+
+                        <ul class="role-feature-list">
+
+                            <li>Запись на учебные курсы</li>
+                            <li>Прохождение уроков</li>
+                            <li>Прохождение тестов</li>
+                            <li>Просмотр своих результатов</li>
+
+                        </ul>
+
+                        <a href="student.html"
+                           class="btn btn-outline">
+                            Просмотр интерфейса
+                        </a>
+
+                    </article>
+
+                    <!-- Преподаватель -->
+                    <article class="role-card">
+
+                        <div class="role-card-icon teacher-role">
+                            📚
+                        </div>
+
+                        <h2>Преподаватель</h2>
+
+                        <span class="role-system-name">
+                            teacher
+                        </span>
+
+                        <p>
+                            Создание образовательных курсов
+                            и контроль результатов студентов.
+                        </p>
+
+                        <div class="role-user-count">
+
+                            <strong>5</strong>
+
+                            <span>Пользователей</span>
+
+                        </div>
+
+                        <ul class="role-feature-list">
+
+                            <li>Создание собственных курсов</li>
+                            <li>Управление уроками</li>
+                            <li>Создание тестирования</li>
+                            <li>Контроль успеваемости</li>
+
+                        </ul>
+
+                        <a href="teacher.html"
+                           class="btn btn-outline">
+                            Просмотр интерфейса
+                        </a>
+
+                    </article>
+
+                    <!-- Администратор -->
+                    <article class="role-card">
+
+                        <div class="role-card-icon admin-role">
+                            🛡
+                        </div>
+
+                        <h2>Администратор</h2>
+
+                        <span class="role-system-name">
+                            admin
+                        </span>
+
+                        <p>
+                            Управление пользователями,
+                            курсами и безопасностью системы.
+                        </p>
+
+                        <div class="role-user-count">
+
+                            <strong>1</strong>
+
+                            <span>Пользователь</span>
+
+                        </div>
+
+                        <ul class="role-feature-list">
+
+                            <li>Управление пользователями</li>
+                            <li>Управление всеми курсами</li>
+                            <li>Назначение ролей</li>
+                            <li>Просмотр журнала действий</li>
+
+                        </ul>
+
+                        <a href="admin.html"
+                           class="btn btn-outline">
+                            Просмотр интерфейса
+                        </a>
+
+                    </article>
+
+                </section>
+
+                <!-- Матрица прав доступа -->
+                <section class="content-panel permissions-panel">
+
+                    <h2>Матрица прав доступа</h2>
+
+                    <p class="editor-description">
+                        Таблица разрешений для каждой роли
+                        образовательной платформы.
+                    </p>
+
+                    <div class="permissions-legend">
+
+                        <span>
+                            <span class="permission-allowed">✓</span>
+                            Доступ разрешён
+                        </span>
+
+                        <span>
+                            <span class="permission-denied">—</span>
+                            Доступ запрещён
+                        </span>
+
+                    </div><div class="table-wrapper">
+
+                        <table class="student-table permissions-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Функция системы</th>
+                                    <th>Студент</th>
+                                    <th>Преподаватель</th>
+                                    <th>Администратор</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr class="permission-group">
+                                    <td colspan="4">
+                                        Общие функции
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Просмотр каталога курсов</td>
+                                    <td><span class="permission-allowed">✓</span></td>
+                                    <td><span class="permission-allowed">✓</span></td>
+                                    <td><span class="permission-allowed">✓</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Доступ в личный кабинет</td>
+                                    <td><span class="permission-allowed">✓</span></td>
+                                    <td><span class="permission-allowed">✓</span></td>
+                                    <td><span class="permission-allowed">✓</span></td>
+                                </tr>
+
+                                <tr class="permission-group">
+                                    <td colspan="4">
+                                        Обучение
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Запись на курс</td>
+                                    <td><span class="permission-allowed">✓</span></td>
+                                    <td><span class="permission-denied">—</span></td>
+                                    <td><span class="permission-denied">—</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Прохождение уроков</td>
+                                    <td><span class="permission-allowed">✓</span></td>
+                                    <td><span class="permission-denied">—</span></td>
+                                    <td><span class="permission-denied">—</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Прохождение тестирования</td>
+                                    <td><span class="permission-allowed">✓</span></td>
+                                    <td><span class="permission-denied">—</span></td>
+                                    <td><span class="permission-denied">—</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Просмотр своих результатов</td>
+                                    <td><span class="permission-allowed">✓</span></td>
+                                    <td><span class="permission-denied">—</span></td>
+                                    <td><span class="permission-denied">—</span></td>
+                                </tr>
+
+                                <tr class="permission-group">
+                                    <td colspan="4">
+                                        Преподавание
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Создание учебных курсов</td>
+                                    <td><span class="permission-denied">—</span></td>
+                                    <td><span class="permission-allowed">✓</span></td>
+                                    <td><span class="permission-denied">—</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Редактирование своих курсов</td>
+                                    <td><span class="permission-denied">—</span></td>
+                                    <td><span class="permission-allowed">✓</span></td>
+                                    <td><span class="permission-denied">—</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Создание разделов и уроков</td>
+                                    <td><span class="permission-denied">—</span></td>
+                                    <td><span class="permission-allowed">✓</span></td>
+                                    <td><span class="permission-denied">—</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Создание и настройка тестов</td>
+                                    <td><span class="permission-denied">—</span></td>
+                                    <td><span class="permission-allowed">✓</span></td>
+                                    <td><span class="permission-denied">—</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Публикация своих курсов</td>
+                                    <td><span class="permission-denied">—</span></td>
+                                    <td><span class="permission-allowed">✓</span></td>
+                                    <td><span class="permission-denied">—</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Успеваемость своих студентов</td>
+                                    <td><span class="permission-denied">—</span></td>
+                                    <td><span class="permission-allowed">✓</span></td>
+                                    <td><span class="permission-denied">—</span></td>
+                                </tr>
+
+                                <tr class="permission-group">
+                                    <td colspan="4">
+                                        Администрирование
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Управление всеми курсами</td>
+                                    <td><span class="permission-denied">—</span></td>
+                                    <td><span class="permission-denied">—</span></td>
+                                    <td><span class="permission-allowed">✓</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Управление пользователями</td>
+                                    <td><span class="permission-denied">—</span></td>
+                                    <td><span class="permission-denied">—</span></td>
+                                    <td><span class="permission-allowed">✓</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Блокировка аккаунтов</td>
+                                    <td><span class="permission-denied">—</span></td>
+                                    <td><span class="permission-denied">—</span></td>
+                                    <td><span class="permission-allowed">✓</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td>Назначение ролей</td>
+                                    <td><span class="permission-denied">—</span></td>
+                                    <td><span class="permission-denied">—</span></td>
+                                    <td><span class="permission-allowed">✓</span></td>
+                                </tr><tr>
+                                    <td>Просмотр журнала действий</td>
+                                    <td><span class="permission-denied">—</span></td>
+                                    <td><span class="permission-denied">—</span></td>
+                                    <td><span class="permission-allowed">✓</span></td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <p class="permissions-note">
+                        Системные роли имеют фиксированный набор
+                        полномочий. Назначать роли пользователям
+                        может только администратор.
+                    </p>
+
+                </section>
+
+                <!-- Назначение роли -->
+                <section class="content-panel editor-panel"
+                         id="assign-role">
+
+                    <h2>Назначение роли пользователю</h2>
+
+                    <p class="editor-description">
+                        Выбери пользователя и укажи его новую роль.
+                    </p>
+
+                    <form class="editor-form">
+
+                        <div class="form-group">
+
+                            <label for="role-user">
+                                Пользователь
+                            </label>
+
+                            <select id="role-user"
+                                    name="user_id">
+
+                                <option value="1">
+                                    Иван Иванов — студент
+                                </option>
+
+                                <option value="2">
+                                    Анна Петрова — студент
+                                </option>
+
+                                <option value="3">
+                                    Александр Морозов — преподаватель
+                                </option>
+
+                                <option value="4">
+                                    Дмитрий Волков — преподаватель
+                                </option>
+
+                                <option value="5">
+                                    Ольга Смирнова — студент
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="new-role">
+                                Новая роль пользователя
+                            </label>
+
+                            <select id="new-role"
+                                    name="role">
+
+                                <option value="student">
+                                    Студент
+                                </option>
+
+                                <option value="teacher">
+                                    Преподаватель
+                                </option>
+
+                                <option value="admin">
+                                    Администратор
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="role-reason">
+                                Причина изменения роли
+                            </label>
+
+                            <textarea
+                                id="role-reason"
+                                name="reason"
+                                rows="4"
+                                placeholder="Укажите причину назначения новой роли..."
+                                required
+                            ></textarea>
+
+                        </div>
+
+                        <div class="admin-security-note">
+
+                            <strong>Внимание!</strong>
+
+                            <p>
+                                Изменение роли пользователя
+                                может предоставить или ограничить
+                                доступ к функциям системы.
+                                Действие будет записано
+                                в журнал администратора.
+                            </p>
+
+                        </div>
+
+                        <label class="checkbox-label">
+
+                            <input type="checkbox"
+                                   name="confirm_role_change"
+                                   required>
+
+                            Подтверждаю изменение прав доступа
+
+                        </label>
+
+                        <div class="editor-form-actions">
+
+                            <a href="admin.html#admin-users"
+                               class="btn btn-outline">
+                                Отмена
+                            </a>
+
+                            <button type="button"
+                                    class="btn btn-primary"
+                                    disabled>
+                                Сохранить изменения
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+                <!-- Правила безопасности -->
+                <section class="content-panel editor-panel">
+
+                    <h2>Правила безопасности</h2>
+
+                    <div class="security-rules-grid">
+
+                        <article class="security-rule-card">
+
+                            <div class="stat-icon purple">
+                                🛡
+                            </div>
+
+                            <h3>Разграничение доступа</h3>
+
+                            <p>
+                                Каждый пользователь получает
+                                доступ только к функциям,
+                                предусмотренным его ролью.
+                            </p>
+
+                        </article>
+
+                        <article class="security-rule-card">
+
+                            <div class="stat-icon green">
+                                ✓
+                            </div>
+
+                            <h3>Проверка полномочий</h3>
+
+                            <p>
+                                Сервер проверяет роль пользователя
+                                перед выполнением защищённых
+                                операций.
+                            </p>
+
+                        </article>
+
+                        <article class="security-rule-card">
+
+                            <div class="stat-icon orange">
+                                🔒
+                            </div>
+
+                            <h3>Защита администратора</h3>
+
+                            <p>
+                                Нельзя удалить, заблокировать
+                                или лишить полномочий последнего
+                                активного администратора.
+                            </p>
+
+                        </article>
+
+                        <article class="security-rule-card">
+
+                            <div class="stat-icon purple">
+                                ☷
+                            </div>
+
+                            <h3>Журналирование</h3>
+
+                            <p>
+                                Изменения ролей и важные действия
+                                пользователей сохраняются
+                                в журнале системы.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                    <div class="editor-form-actions">
+
+                        <a href="logs.html"
+                           class="btn btn-outline">
+                            Открыть журнал действий →
+                        </a>
+
+                    </div>
+
+                </section>
+
+                <div class="dashboard-footer">
+                    © 2026 Учись+ — образовательная платформа.
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
