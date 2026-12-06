@@ -1,0 +1,5274 @@
+{
+  "info": {
+    "_postman_id": "22d9f44b-0ddb-402d-9bdf-8bc06bac3bfa",
+    "name": "Учись+ | Этап 2 — комплексное тестирование API",
+    "description": "Запускать всю коллекцию последовательно (1 iteration). Требуются локальная education_platform, существующий активный admin и таблица login_rate_limits. Cookie jar должен быть включён. Создаёт уникальных тестовых преподавателя, студента и курс. Оставляет данные для отчёта. При несовпадении HTTP/JSON останавливает Runner. Не запускать на рабочем сервере.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost/education-platform/api",
+      "type": "string"
+    },
+    {
+      "key": "adminEmail",
+      "value": "admin@example.com",
+      "type": "string"
+    },
+    {
+      "key": "adminPassword",
+      "value": "Admin12345",
+      "type": "string"
+    },
+    {
+      "key": "demoPassword",
+      "value": "Test12345!",
+      "type": "string"
+    },
+    {
+      "key": "csrf",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "a1",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "a2",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "a3",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "attemptId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "categoryId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "courseId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "enrollmentId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "firstAttemptId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "lesson1Id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "lesson2Id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "q1",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "q2",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "questionOrder",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "runId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "sectionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "studentId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "teacherId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "teacherRoleId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tempCourseId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tempLessonId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "tempSectionId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 — Подготовка и регистрация",
+      "item": [
+        {
+          "name": "API доступен",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/index.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"runId\", Date.now().toString()+Math.floor(Math.random()*1000)); pm.collectionVariables.set(\"csrf\", \"\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Получить CSRF",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/csrf.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Токен получен\", () => pm.expect(d.csrf_token).to.match(/^[a-f0-9]{64}$/)); pm.collectionVariables.set(\"csrf\",d.csrf_token);",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Выход",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/logout.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Новый CSRF после выхода",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/csrf.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Токен получен\", () => pm.expect(d.csrf_token).to.match(/^[a-f0-9]{64}$/)); pm.collectionVariables.set(\"csrf\",d.csrf_token);",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Без авторизации — 401",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/me.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(false); });",
+                  "if (pm.response.code === 401 && j && j.success === false) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Без CSRF — 403",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/register.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.remove(\"X-CSRF-Token\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(false); });",
+                  "if (pm.response.code === 403 && j && j.success === false) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Категории",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/courses/categories.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Категории существуют\",()=>pm.expect(d.length).to.be.above(0)); const cat=d.find(x=>x.name===\"Программирование\")||d[0]; pm.collectionVariables.set(\"categoryId\",Number(cat.id));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Публичный каталог",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/courses/index.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Только опубликованные курсы\",()=>pm.expect(d.every(x=>x.status===\"published\")).to.eql(true));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Регистрация: teacher",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/register.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullname\": \"Тестовый преподаватель\",\n  \"email\": \"teacher-{{runId}}@example.com\",\n  \"password\": \"{{demoPassword}}\",\n  \"confirm_password\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 201 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Получен ID teacherId\", () => pm.expect(Number(d.id)).to.be.above(0)); pm.collectionVariables.set(\"teacherId\", Number(d.id)); pm.test(\"Начальная роль student\",()=>pm.expect(d.role).to.eql(\"student\"));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Регистрация: student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/register.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullname\": \"Тестовый студент\",\n  \"email\": \"student-{{runId}}@example.com\",\n  \"password\": \"{{demoPassword}}\",\n  \"confirm_password\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 201 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Получен ID studentId\", () => pm.expect(Number(d.id)).to.be.above(0)); pm.collectionVariables.set(\"studentId\", Number(d.id)); pm.test(\"Начальная роль student\",()=>pm.expect(d.role).to.eql(\"student\"));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Повторный email — 409",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/register.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullname\": \"Повторный студент\",\n  \"email\": \"student-{{runId}}@example.com\",\n  \"password\": \"{{demoPassword}}\",\n  \"confirm_password\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(false); });",
+                  "if (pm.response.code === 409 && j && j.success === false) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 — Администратор и роли",
+      "item": [
+        {
+          "name": "Вход: admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Роль admin\", () => pm.expect(d.role).to.eql(\"admin\"));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Новый CSRF после входа: admin",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/csrf.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Токен получен\", () => pm.expect(d.csrf_token).to.match(/^[a-f0-9]{64}$/)); pm.collectionVariables.set(\"csrf\",d.csrf_token);",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Текущий администратор",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/me.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Роль admin\",()=>pm.expect(d.role).to.eql(\"admin\"));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Роли пользователей",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/users/roles.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " const r=d.find(x=>x.name===\"teacher\"); pm.test(\"Роль teacher существует\",()=>pm.expect(r).to.be.an(\"object\")); pm.collectionVariables.set(\"teacherRoleId\",Number(r.id));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Назначение преподавателя",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/users/role.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": {{teacherId}},\n  \"role_id\": {{teacherRoleId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Роль назначена\",()=>pm.expect(d.role).to.eql(\"teacher\"));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Блокировка тестового студента",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/users/status.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": {{studentId}},\n  \"status\": \"blocked\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Статус blocked\",()=>pm.expect(d.status).to.eql(\"blocked\"));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Разблокировка тестового студента",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/users/status.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": {{studentId}},\n  \"status\": \"active\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Статус active\",()=>pm.expect(d.status).to.eql(\"active\"));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Список пользователей",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/users/index.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Тестовые пользователи присутствуют\",()=>{const rows=Array.isArray(d)?d:d.users; pm.expect(rows.some(x=>Number(x.id)===Number(pm.collectionVariables.get(\"studentId\")))).to.eql(true);});",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Выход",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/logout.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Новый CSRF после выхода",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/csrf.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Токен получен\", () => pm.expect(d.csrf_token).to.match(/^[a-f0-9]{64}$/)); pm.collectionVariables.set(\"csrf\",d.csrf_token);",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 — Курсы, разделы и уроки",
+      "item": [
+        {
+          "name": "Вход: teacher",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"teacher-{{runId}}@example.com\",\n  \"password\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Роль teacher\", () => pm.expect(d.role).to.eql(\"teacher\"));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Новый CSRF после входа: teacher",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/csrf.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Токен получен\", () => pm.expect(d.csrf_token).to.match(/^[a-f0-9]{64}$/)); pm.collectionVariables.set(\"csrf\",d.csrf_token);",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Преподавателю запрещена админ-панель",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/dashboard.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(false); });",
+                  "if (pm.response.code === 403 && j && j.success === false) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Создать курс",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/courses/create.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Основы веб-разработки — тест {{runId}}\",\n  \"description\": \"Учебный курс для проверки API.\",\n  \"category_id\": {{categoryId}},\n  \"level\": \"beginner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 201 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Получен ID courseId\", () => pm.expect(Number(d.id)).to.be.above(0)); pm.collectionVariables.set(\"courseId\", Number(d.id)); pm.test(\"Черновик\",()=>pm.expect(d.status).to.eql(\"draft\"));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Публикация пустого курса — 409",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/courses/status.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": {{courseId}},\n  \"status\": \"published\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(false); });",
+                  "if (pm.response.code === 409 && j && j.success === false) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Мои курсы",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/courses/my.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Новый курс найден\",()=>pm.expect(d.some(x=>Number(x.id)===Number(pm.collectionVariables.get(\"courseId\")))).to.eql(true));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Информация о курсе",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/courses/detail.php?id={{courseId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Правильный курс\",()=>pm.expect(Number(d.id)).to.eql(Number(pm.collectionVariables.get(\"courseId\"))));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Редактирование курса",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/courses/update.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Основы веб-разработки — тест {{runId}}\",\n  \"description\": \"Практический курс HTML и CSS.\",\n  \"category_id\": {{categoryId}},\n  \"level\": \"beginner\",\n  \"id\": {{courseId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Описание обновлено\",()=>pm.expect(d.description).to.eql(\"Практический курс HTML и CSS.\"));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Создать раздел",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/sections/index.php?course_id={{courseId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Основы HTML\",\n  \"description\": \"Учебный раздел\",\n  \"sort_order\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 201 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Получен ID sectionId\", () => pm.expect(Number(d.id)).to.be.above(0)); pm.collectionVariables.set(\"sectionId\", Number(d.id));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Редактировать раздел",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/sections/index.php?course_id={{courseId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": {{sectionId}},\n  \"title\": \"Основы HTML и CSS\",\n  \"description\": \"Теория и практика\",\n  \"sort_order\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Создать временный раздел",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/sections/index.php?course_id={{courseId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Временный раздел\",\n  \"sort_order\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 201 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Получен ID tempSectionId\", () => pm.expect(Number(d.id)).to.be.above(0)); pm.collectionVariables.set(\"tempSectionId\", Number(d.id));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Удалить временный раздел",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/sections/index.php?course_id={{courseId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": {{tempSectionId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Список разделов",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/sections/index.php?course_id={{courseId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Один раздел\",()=>pm.expect(d.length).to.eql(1));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Создать урок 1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/lessons/index.php?section_id={{sectionId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Введение в HTML\",\n  \"content\": \"HTML — язык разметки гипертекста.\",\n  \"practical_task\": \"Создать пример страницы.\",\n  \"duration\": 15,\n  \"sort_order\": 1,\n  \"status\": \"published\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 201 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Получен ID lesson1Id\", () => pm.expect(Number(d.id)).to.be.above(0)); pm.collectionVariables.set(\"lesson1Id\", Number(d.id));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Создать урок 2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/lessons/index.php?section_id={{sectionId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Основы CSS\",\n  \"content\": \"CSS задаёт оформление веб-страницы.\",\n  \"practical_task\": \"Создать пример страницы.\",\n  \"duration\": 15,\n  \"sort_order\": 2,\n  \"status\": \"published\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 201 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Получен ID lesson2Id\", () => pm.expect(Number(d.id)).to.be.above(0)); pm.collectionVariables.set(\"lesson2Id\", Number(d.id));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Редактировать урок",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/lessons/index.php?section_id={{sectionId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": {{lesson1Id}},\n  \"title\": \"Введение в HTML\",\n  \"content\": \"HTML описывает структуру страницы.\",\n  \"practical_task\": \"Создать HTML-документ.\",\n  \"duration\": 20,\n  \"sort_order\": 1,\n  \"status\": \"published\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Создать временный урок",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/lessons/index.php?section_id={{sectionId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Временный урок\",\n  \"content\": \"Проверка удаления\",\n  \"sort_order\": 3\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 201 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Получен ID tempLessonId\", () => pm.expect(Number(d.id)).to.be.above(0)); pm.collectionVariables.set(\"tempLessonId\", Number(d.id));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Удалить временный урок",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/lessons/index.php?section_id={{sectionId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": {{tempLessonId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Список уроков",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/lessons/index.php?section_id={{sectionId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Два урока\",()=>pm.expect(d.length).to.eql(2));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Удаление непустого раздела — 409",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/sections/index.php?course_id={{courseId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": {{sectionId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(false); });",
+                  "if (pm.response.code === 409 && j && j.success === false) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04 — Редактор тестов и публикация",
+      "item": [
+        {
+          "name": "Создать тест",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tests/index.php?section_id={{sectionId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Тест HTML и CSS\",\n  \"description\": \"Проверка знаний\",\n  \"time_limit\": 15,\n  \"passing_score\": 80,\n  \"shuffle_questions\": true,\n  \"shuffle_answers\": true,\n  \"show_correct_answers\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 201 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Получен ID testId\", () => pm.expect(Number(d.id)).to.be.above(0)); pm.collectionVariables.set(\"testId\", Number(d.id));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Редактировать настройки теста",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tests/index.php?section_id={{sectionId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Тест HTML и CSS\",\n  \"description\": \"Проверка знаний\",\n  \"time_limit\": 10,\n  \"passing_score\": 80,\n  \"shuffle_questions\": true,\n  \"shuffle_answers\": true,\n  \"show_correct_answers\": true,\n  \"id\": {{testId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Публикация теста без вопросов — 409",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tests/publish.php?section_id={{sectionId}}&test_id={{testId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"published\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(false); });",
+                  "if (pm.response.code === 409 && j && j.success === false) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Сохранить вопросы",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tests/questions.php?section_id={{sectionId}}&test_id={{testId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"questions\": [\n    {\n      \"question_text\": \"Что такое HTML?\",\n      \"question_type\": \"single\",\n      \"points\": 1,\n      \"explanation\": \"HTML — язык разметки.\",\n      \"options\": [\n        {\n          \"option_text\": \"Язык разметки\",\n          \"is_correct\": true\n        },\n        {\n          \"option_text\": \"База данных\",\n          \"is_correct\": false\n        }\n      ]\n    },\n    {\n      \"question_text\": \"Какие свойства относятся к CSS?\",\n      \"question_type\": \"multiple\",\n      \"points\": 1,\n      \"explanation\": \"color и margin — свойства CSS.\",\n      \"options\": [\n        {\n          \"option_text\": \"color\",\n          \"is_correct\": true\n        },\n        {\n          \"option_text\": \"margin\",\n          \"is_correct\": true\n        },\n        {\n          \"option_text\": \"SELECT\",\n          \"is_correct\": false\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"2 вопроса, 2 балла\",()=>{pm.expect(d.questions_count).to.eql(2);pm.expect(d.max_points).to.eql(2);});",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Получить вопросы редактора",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tests/questions.php?section_id={{sectionId}}&test_id={{testId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " const a=d.find(x=>x.question_type===\"single\"), b=d.find(x=>x.question_type===\"multiple\");",
+                  "pm.test(\"Одиночный и множественный выбор\",()=>{pm.expect(a).to.be.an(\"object\");pm.expect(b).to.be.an(\"object\");});",
+                  "pm.collectionVariables.set(\"q1\",Number(a.id));pm.collectionVariables.set(\"q2\",Number(b.id));",
+                  "pm.collectionVariables.set(\"a1\",Number(a.options.find(x=>Number(x.is_correct)===1).id));",
+                  "const correct=b.options.filter(x=>Number(x.is_correct)===1);pm.collectionVariables.set(\"a2\",Number(correct[0].id));pm.collectionVariables.set(\"a3\",Number(correct[1].id));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Опубликовать тест",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tests/publish.php?section_id={{sectionId}}&test_id={{testId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"published\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Тест опубликован\",()=>pm.expect(d.status).to.eql(\"published\"));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Опубликовать курс",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/courses/status.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": {{courseId}},\n  \"status\": \"published\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Курс опубликован\",()=>pm.expect(d.status).to.eql(\"published\"));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Удаление опубликованного курса — 409",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/courses/delete.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": {{courseId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(false); });",
+                  "if (pm.response.code === 409 && j && j.success === false) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Создать черновик для удаления",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/courses/create.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Черновик для удаления {{runId}}\",\n  \"description\": \"Учебный курс для проверки API.\",\n  \"category_id\": {{categoryId}},\n  \"level\": \"beginner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 201 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Получен ID tempCourseId\", () => pm.expect(Number(d.id)).to.be.above(0)); pm.collectionVariables.set(\"tempCourseId\", Number(d.id));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Удалить черновик",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/courses/delete.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": {{tempCourseId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Выход",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/logout.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Новый CSRF после выхода",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/csrf.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Токен получен\", () => pm.expect(d.csrf_token).to.match(/^[a-f0-9]{64}$/)); pm.collectionVariables.set(\"csrf\",d.csrf_token);",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Публичная программа курса",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/courses/program.php?course_id={{courseId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"2 урока и 1 тест, без учебного текста\",()=>{pm.expect(d.lessons_count).to.eql(2);pm.expect(d.tests_count).to.eql(1);pm.expect(d.sections[0].lessons[0]).not.to.have.property(\"content\");});",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "05 — Студент и прогресс",
+      "item": [
+        {
+          "name": "Вход: student",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"student-{{runId}}@example.com\",\n  \"password\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Роль student\", () => pm.expect(d.role).to.eql(\"student\"));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Новый CSRF после входа: student",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/csrf.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Токен получен\", () => pm.expect(d.csrf_token).to.match(/^[a-f0-9]{64}$/)); pm.collectionVariables.set(\"csrf\",d.csrf_token);",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Студенту запрещено создавать курс",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/courses/create.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Основы веб-разработки — тест {{runId}}\",\n  \"description\": \"Учебный курс для проверки API.\",\n  \"category_id\": {{categoryId}},\n  \"level\": \"beginner\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(false); });",
+                  "if (pm.response.code === 403 && j && j.success === false) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Студенту запрещён журнал",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/logs.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(false); });",
+                  "if (pm.response.code === 403 && j && j.success === false) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Уроки без записи — 403",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/progress/index.php?course_id={{courseId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(false); });",
+                  "if (pm.response.code === 403 && j && j.success === false) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Запись на курс",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/enrollments/index.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"course_id\": {{courseId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 201 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Получен ID enrollmentId\", () => pm.expect(Number(d.id)).to.be.above(0)); pm.collectionVariables.set(\"enrollmentId\", Number(d.id));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Повторная запись — 409",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/enrollments/index.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"course_id\": {{courseId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(false); });",
+                  "if (pm.response.code === 409 && j && j.success === false) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Отменить запись",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/enrollments/index.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"course_id\": {{courseId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Отменена\",()=>pm.expect(d.status).to.eql(\"cancelled\"));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Восстановить запись",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/enrollments/index.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"course_id\": {{courseId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Та же запись\",()=>pm.expect(Number(d.id)).to.eql(Number(pm.collectionVariables.get(\"enrollmentId\"))));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Мои курсы студента",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/enrollments/my.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Курс найден\",()=>pm.expect(d.some(x=>Number(x.course_id)===Number(pm.collectionVariables.get(\"courseId\")))).to.eql(true));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Программа студента: 0%",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/progress/index.php?course_id={{courseId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Первый открыт, второй закрыт\",()=>{pm.expect(d.progress_percent).to.eql(0);pm.expect(d.lessons[0].is_locked).to.eql(false);pm.expect(d.lessons[1].is_locked).to.eql(true);});",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Второй урок заблокирован",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/progress/index.php?course_id={{courseId}}&lesson_id={{lesson2Id}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(false); });",
+                  "if (pm.response.code === 403 && j && j.success === false) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Тест до уроков заблокирован",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/attempts/start.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"test_id\": {{testId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(false); });",
+                  "if (pm.response.code === 403 && j && j.success === false) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Список тестов: locked",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tests/available.php?course_id={{courseId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Тест заблокирован\",()=>pm.expect(d.tests[0].display_status).to.eql(\"locked\"));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Получить первый урок",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/progress/index.php?course_id={{courseId}}&lesson_id={{lesson1Id}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Учебный текст получен\",()=>pm.expect(d.content).to.eql(\"HTML описывает структуру страницы.\"));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Начать первый урок",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/progress/index.php?course_id={{courseId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lesson_id\": {{lesson1Id}},\n  \"action\": \"start\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"in_progress\",()=>pm.expect(d.lesson_status).to.eql(\"in_progress\"));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Завершить урок 1 — 50%",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/progress/index.php?course_id={{courseId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lesson_id\": {{lesson1Id}},\n  \"action\": \"complete\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Прогресс 50%, курс ещё не завершён\",()=>{pm.expect(d.progress.progress_percent).to.eql(50);pm.expect(d.progress.course_completed).to.eql(false);});",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Завершить урок 1 — 50%",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/progress/index.php?course_id={{courseId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lesson_id\": {{lesson1Id}},\n  \"action\": \"complete\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Прогресс 50%, курс ещё не завершён\",()=>{pm.expect(d.progress.progress_percent).to.eql(50);pm.expect(d.progress.course_completed).to.eql(false);});",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Завершить урок 2 — 100%",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/progress/index.php?course_id={{courseId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lesson_id\": {{lesson2Id}},\n  \"action\": \"complete\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Прогресс 100%, курс ещё не завершён\",()=>{pm.expect(d.progress.progress_percent).to.eql(100);pm.expect(d.progress.course_completed).to.eql(false);});",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Список тестов: available",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tests/available.php?course_id={{courseId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Тест доступен\",()=>pm.expect(d.tests[0].can_start).to.eql(true));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "06 — Попытки, баллы, история",
+      "item": [
+        {
+          "name": "Начать попытку 1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/attempts/start.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"test_id\": {{testId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 201 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Получен ID attemptId\", () => pm.expect(Number(d.attempt_id)).to.be.above(0)); pm.collectionVariables.set(\"attemptId\", Number(d.attempt_id)); pm.test(\"Таймер и отсутствие ключей ответов\",()=>{pm.expect(d.remaining_seconds).to.be.above(0);pm.expect(d.status).to.eql(\"in_progress\");pm.expect(d.questions.every(q=>!Object.prototype.hasOwnProperty.call(q,\"explanation\")&&q.options.every(o=>!Object.prototype.hasOwnProperty.call(o,\"is_correct\")))).to.eql(true);}); pm.collectionVariables.set(\"firstAttemptId\",d.attempt_id); pm.collectionVariables.set(\"questionOrder\",JSON.stringify(d.questions.map(x=>[x.id,x.options.map(o=>o.id)])));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Восстановить попытку",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/attempts/start.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"test_id\": {{testId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Та же попытка и порядок\",()=>{pm.expect(Number(d.attempt_id)).to.eql(Number(pm.collectionVariables.get(\"firstAttemptId\")));pm.expect(JSON.stringify(d.questions.map(x=>[x.id,x.options.map(o=>o.id)]))).to.eql(pm.collectionVariables.get(\"questionOrder\"));});",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Чужой вариант ответа — 400",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/attempts/index.php?attempt_id={{attemptId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answers\": [\n    {\n      \"question_id\": {{q1}},\n      \"selected_options\": [\n        {{a2}}\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(false); });",
+                  "if (pm.response.code === 400 && j && j.success === false) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Сохранить один правильный ответ",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/attempts/index.php?attempt_id={{attemptId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answers\": [\n    {\n      \"question_id\": {{q1}},\n      \"selected_options\": [\n        {{a1}}\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Ответ сохранён\",()=>pm.expect(d.saved_answers).to.eql(1));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Получить сохранённые ответы",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/attempts/index.php?attempt_id={{attemptId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Ответ восстановлен\",()=>{const q=d.questions.find(x=>Number(x.id)===Number(pm.collectionVariables.get(\"q1\")));pm.expect(q.selected_options.map(Number)).to.eql([Number(pm.collectionVariables.get(\"a1\"))]);});",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Завершить попытку 1 — 50%",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/attempts/index.php?attempt_id={{attemptId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"50%, не сдан\",()=>{pm.expect(d.score_percent).to.eql(50);pm.expect(d.is_passed).to.eql(false);});",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Повторная отправка — тот же результат",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/attempts/index.php?attempt_id={{attemptId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answers\": [\n    {\n      \"question_id\": {{q2}},\n      \"selected_options\": [\n        {{a2}},\n        {{a3}}\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Результат не изменён\",()=>pm.expect(d.score_percent).to.eql(50));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Изменение завершённой попытки — 409",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/attempts/index.php?attempt_id={{attemptId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answers\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(false); });",
+                  "if (pm.response.code === 409 && j && j.success === false) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Начать попытку 2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/attempts/start.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"test_id\": {{testId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 201 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Получен ID attemptId\", () => pm.expect(Number(d.attempt_id)).to.be.above(0)); pm.collectionVariables.set(\"attemptId\", Number(d.attempt_id)); pm.test(\"Таймер и отсутствие ключей ответов\",()=>{pm.expect(d.remaining_seconds).to.be.above(0);pm.expect(d.status).to.eql(\"in_progress\");pm.expect(d.questions.every(q=>!Object.prototype.hasOwnProperty.call(q,\"explanation\")&&q.options.every(o=>!Object.prototype.hasOwnProperty.call(o,\"is_correct\")))).to.eql(true);}); pm.test(\"Вторая попытка\",()=>pm.expect(d.attempt_number).to.eql(2));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Сдать тест — 100%",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/attempts/index.php?attempt_id={{attemptId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"answers\": [\n    {\n      \"question_id\": {{q1}},\n      \"selected_options\": [\n        {{a1}}\n      ]\n    },\n    {\n      \"question_id\": {{q2}},\n      \"selected_options\": [\n        {{a2}},\n        {{a3}}\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"100%, 2 балла, тест сдан\",()=>{pm.expect(d.score_percent).to.eql(100);pm.expect(d.earned_points).to.eql(2);pm.expect(d.is_passed).to.eql(true);});",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "История результатов",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/attempts/history.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Две попытки данного теста\",()=>pm.expect(d.filter(x=>Number(x.test_id)===Number(pm.collectionVariables.get(\"testId\"))).length).to.eql(2));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Курс автоматически завершён",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/enrollments/my.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"completed и 100%\",()=>{const c=d.find(x=>Number(x.course_id)===Number(pm.collectionVariables.get(\"courseId\")));pm.expect(c.enrollment_status).to.eql(\"completed\");pm.expect(c.progress_percent).to.eql(100);});",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Выход",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/logout.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Новый CSRF после выхода",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/csrf.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Токен получен\", () => pm.expect(d.csrf_token).to.match(/^[a-f0-9]{64}$/)); pm.collectionVariables.set(\"csrf\",d.csrf_token);",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "07 — Отчёты и защита истории",
+      "item": [
+        {
+          "name": "Вход: teacher",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"teacher-{{runId}}@example.com\",\n  \"password\": \"{{demoPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Роль teacher\", () => pm.expect(d.role).to.eql(\"teacher\"));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Новый CSRF после входа: teacher",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/csrf.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Токен получен\", () => pm.expect(d.csrf_token).to.match(/^[a-f0-9]{64}$/)); pm.collectionVariables.set(\"csrf\",d.csrf_token);",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Нельзя удалить пройденный урок",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/lessons/index.php?section_id={{sectionId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": {{lesson1Id}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(false); });",
+                  "if (pm.response.code === 409 && j && j.success === false) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Нельзя вернуть тест с попытками в черновик",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/tests/publish.php?section_id={{sectionId}}&test_id={{testId}}",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"draft\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(false); });",
+                  "if (pm.response.code === 409 && j && j.success === false) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Отчёт по курсам",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/reports/index.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Курс и средний балл 75%\",()=>{const c=d.courses.find(x=>Number(x.id)===Number(pm.collectionVariables.get(\"courseId\")));pm.expect(c.average_score).to.eql(75);pm.expect(c.completed_students).to.eql(1);});",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Отчёт по студентам",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/reports/students.php?course_id={{courseId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Студент завершил курс\",()=>{pm.expect(d.total_students).to.eql(1);pm.expect(d.students[0].progress_percent).to.eql(100);pm.expect(d.students[0].passed_tests).to.eql(1);});",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Подробный отчёт",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/reports/results.php?course_id={{courseId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"2 попытки, средний 75%, 1 успешная\",()=>{pm.expect(d.statistics.total_attempts).to.eql(2);pm.expect(d.statistics.average_score).to.eql(75);pm.expect(d.statistics.passed_attempts).to.eql(1);});",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Скрыть курс",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/courses/status.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": {{courseId}},\n  \"status\": \"hidden\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"hidden\",()=>pm.expect(d.status).to.eql(\"hidden\"));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Снова опубликовать курс",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/courses/status.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": {{courseId}},\n  \"status\": \"published\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Выход",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/logout.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " ",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Новый CSRF после выхода",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/csrf.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Токен получен\", () => pm.expect(d.csrf_token).to.match(/^[a-f0-9]{64}$/)); pm.collectionVariables.set(\"csrf\",d.csrf_token);",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "08 — Админ-статистика и журнал",
+      "item": [
+        {
+          "name": "Вход: admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login.php",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{adminEmail}}\",\n  \"password\": \"{{adminPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.request.headers.upsert({key:\"X-CSRF-Token\", value:pm.collectionVariables.get(\"csrf\") || \"\"});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Роль admin\", () => pm.expect(d.role).to.eql(\"admin\"));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Новый CSRF после входа: admin",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/csrf.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Токен получен\", () => pm.expect(d.csrf_token).to.match(/^[a-f0-9]{64}$/)); pm.collectionVariables.set(\"csrf\",d.csrf_token);",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Все курсы с фильтром",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/courses.php?search={{runId}}&status=published",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Тестовый курс найден\",()=>pm.expect(d.courses.some(x=>Number(x.id)===Number(pm.collectionVariables.get(\"courseId\")))).to.eql(true));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Статистика платформы",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/dashboard.php",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Разделы статистики\",()=>{[\"users\",\"courses\",\"materials\",\"enrollments\",\"testing\"].forEach(k=>pm.expect(d).to.have.property(k));});",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Журнал результатов студента",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/logs.php?action=test_complete&user_id={{studentId}}",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Ровно 2 события завершения\",()=>pm.expect(d.total).to.eql(2));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Журнал назначения роли",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/logs.php?action=role_update&limit=100",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Назначение роли записано\",()=>pm.expect(d.logs.some(x=>Number(x.entity_id)===Number(pm.collectionVariables.get(\"teacherId\")))).to.eql(true));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Журнал блокировки",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/admin/logs.php?action=user_block&limit=100",
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "let j;",
+                  "try { j = pm.response.json(); } catch (e) { j = null; }",
+                  "pm.test(\"JSON и success\", () => { pm.expect(j).to.be.an(\"object\"); pm.expect(j.success).to.eql(true); });",
+                  "if (pm.response.code === 200 && j && j.success === true) {",
+                  " const d = j.data;",
+                  " pm.test(\"Блокировка записана\",()=>pm.expect(d.logs.some(x=>Number(x.entity_id)===Number(pm.collectionVariables.get(\"studentId\")))).to.eql(true));",
+                  "} else {",
+                  " pm.execution.setNextRequest(null);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    }
+  ]
+}
