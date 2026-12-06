@@ -1,0 +1,19 @@
+# Запрещаем просмотр содержимого папок
+Options -Indexes
+
+# Включаем правила перенаправления Apache
+RewriteEngine On
+
+# Запрещаем доступ к скрытым файлам и папкам
+RewriteRule (^|/)\. - [F,L]
+
+# Защищаем файлы базы данных
+RewriteRule ^database(?:/|$) - [F,L,NC]
+
+# Защищаем служебные папки API
+RewriteRule ^api/(config|helpers|middleware)(?:/|$) - [F,L,NC]
+
+# Запрещаем скачивание служебных файлов
+<FilesMatch "\.(sql|ini|log|bak|env|conf|dist)$">
+    Require all denied
+</FilesMatch>
