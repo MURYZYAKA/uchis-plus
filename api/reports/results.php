@@ -14,7 +14,7 @@ $courseId = filter_var(
     FILTER_VALIDATE_INT
 );
 
-if (!$courseId  $courseId < 1) {
+if (!$courseId   || $courseId < 1) {
     Response::error("Некорректный ID курса", 400);
 }
 
@@ -115,7 +115,7 @@ try {
             FILTER_VALIDATE_INT
         );
 
-        if (!$studentId  $studentId < 1) {
+        if (!$studentId   || $studentId < 1) {
             Response::error(
                 "Некорректный ID студента",
                 400

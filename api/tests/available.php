@@ -14,7 +14,7 @@ $courseId = filter_var(
     FILTER_VALIDATE_INT
 );
 
-if (!$courseId  $courseId < 1) {
+if (!$courseId   || $courseId < 1) {
     Response::error("Некорректный ID курса", 400);
 }
 
@@ -66,7 +66,7 @@ try {
     $enrollment = $query->fetch();
 
     if (!$enrollment 
-        $enrollment["status"] === "cancelled") {
+         || $enrollment["status"] === "cancelled") {
 
         Response::error(
             "Вы не записаны на этот курс",

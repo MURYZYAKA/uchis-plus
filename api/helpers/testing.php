@@ -99,7 +99,7 @@ class Testing
         $db, $answers, $questions
     ) {
         if (!is_array($answers) 
-            array_values($answers) !== $answers) {
+             || array_values($answers) !== $answers) {
 
             self::fail(
                 $db,
@@ -115,10 +115,10 @@ class Testing
             $selected = $answer["selected_options"] ?? null;
 
             if (!is_int($questionId) 
-                !isset($questions[$questionId]) 
-                isset($validated[$questionId]) 
-                !is_array($selected) 
-                array_values($selected) !== $selected) {
+                 || !isset($questions[$questionId]) 
+                 || isset($validated[$questionId]) 
+                 || !is_array($selected) 
+                 || array_values($selected) !== $selected) {
 
                 self::fail($db, "Некорректный ответ");
             }
@@ -137,7 +137,7 @@ class Testing
             foreach ($selected as $optionId) {
 
                 if (!is_int($optionId) 
-                    !isset($question["options"][$optionId])) {
+                     || !isset($question["options"][$optionId])) {
 
                     self::fail(
                         $db,

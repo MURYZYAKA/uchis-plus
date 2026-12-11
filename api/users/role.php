@@ -23,8 +23,8 @@ try {
     $roleId = $data["role_id"] ?? null;
 
     if (!is_int($id) 
-        !is_int($roleId) 
-        $id < 1 ||
+         || !is_int($roleId) 
+         || $id < 1 ||
         $roleId < 1) {
 
         Response::error(

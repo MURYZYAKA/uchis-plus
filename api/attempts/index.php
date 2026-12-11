@@ -19,7 +19,7 @@ $attemptId = filter_var(
     FILTER_VALIDATE_INT
 );
 
-if (!$attemptId  $attemptId < 1) {
+if (!$attemptId   || $attemptId < 1) {
     Response::error("Некорректный ID попытки", 400);
 }
 
@@ -163,7 +163,7 @@ try {
     if (!in_array($courseStatus, [
         "published", "hidden"
     ], true) 
-        $enrollmentStatus !== "active" ||
+         || $enrollmentStatus !== "active" ||
         $test["status"] !== "published") {
 
         Testing::fail(

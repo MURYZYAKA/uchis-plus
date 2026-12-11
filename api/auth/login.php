@@ -29,7 +29,7 @@ try {
 
     // Проверяем входные данные
     if (!is_string($email) 
-        !is_string($password)) {
+         || !is_string($password)) {
 
         Response::error(
             "Некорректные данные",
@@ -40,7 +40,7 @@ try {
     $email = strtolower(trim($email));
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL) 
-        strlen($email) > 255) {
+         || strlen($email) > 255) {
 
         Response::error(
             "Некорректный email",
@@ -49,8 +49,8 @@ try {
     }
 
     if ($password === "" 
-        strlen($password) > 72 
-        strpos($password, "\0") !== false) {
+         || strlen($password) > 72 
+         || strpos($password, "\0") !== false) {
 
         Response::error(
             "Некорректный пароль",

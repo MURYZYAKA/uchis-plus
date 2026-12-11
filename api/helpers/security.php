@@ -61,10 +61,10 @@ class Security
             $_SESSION["csrf_token"] ?? "";
 
         if (!is_string($token) 
-            !is_string($sessionToken) 
-            $token === "" 
-            $sessionToken === "" 
-            !hash_equals($sessionToken, $token)) {
+             || !is_string($sessionToken) 
+             || $token === "" 
+             || $sessionToken === "" 
+             || !hash_equals($sessionToken, $token)) {
 
             Response::error(
                 "Недействительный CSRF-токен",

@@ -18,7 +18,7 @@ $courseId = filter_var(
     FILTER_VALIDATE_INT
 );
 
-if (!$courseId  $courseId < 1) {
+if (!$courseId   || $courseId < 1) {
     Response::error("Некорректный ID курса", 400);
 }
 
@@ -92,11 +92,11 @@ try {
 
     // Проверка ID существующего раздела
     if ($method === "PUT" 
-        $method === "DELETE") {
+         || $method === "DELETE") {
 
         $id = $data["id"] ?? null;
 
-        if (!is_int($id)  $id < 1) {
+        if (!is_int($id)   || $id < 1) {
             Response::error(
                 "Некорректный ID раздела",
                 400
@@ -117,15 +117,15 @@ try {
 
     // Создание и редактирование
     if ($method === "POST" 
-        $method === "PUT") {
+         || $method === "PUT") {
 
         $title = $data["title"] ?? "";
         $description = $data["description"] ?? "";
         $sortOrder = $data["sort_order"] ?? 1;
 
         if (!is_string($title) 
-            !is_string($description) 
-            !is_int($sortOrder)) {
+             || !is_string($description) 
+             || !is_int($sortOrder)) {
 
             Response::error(
                 "Некорректные данные",
@@ -137,10 +137,10 @@ try {
         $description = trim($description);
 
         if (mb_strlen($title) < 2 
-            mb_strlen($title) > 150 
-            strlen($description) > 65535 
-            $sortOrder < 1 
-            $sortOrder > 4294967295) {
+             || mb_strlen($title) > 150 
+             || strlen($description) > 65535 
+             || $sortOrder < 1 
+             || $sortOrder > 4294967295) {
 
             Response::error(
                 "Проверьте название, описание и порядок раздела",

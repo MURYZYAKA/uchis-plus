@@ -22,8 +22,8 @@ $testId = filter_var(
     FILTER_VALIDATE_INT
 );
 
-if (!$sectionId  $sectionId < 1 
-    !$testId  $testId < 1) {
+if (!$sectionId   || $sectionId < 1 
+     || !$testId   || $testId < 1) {
 
     Response::error("Некорректные ID", 400);
 }
@@ -110,8 +110,8 @@ try {
     $questions = $data["questions"] ?? null;
 
     if (!is_array($questions) 
-        array_values($questions) !== $questions 
-        count($questions) > 100) {
+         || array_values($questions) !== $questions 
+         || count($questions) > 100) {
 
         TestEditor::fail(
             $connection,
@@ -129,14 +129,14 @@ try {
         $options = $question["options"] ?? null;
 
         if (!is_string($text) 
-            trim($text) === "" 
-            strlen($text) > 65535 
-            !is_string($explanation) 
-            strlen($explanation) > 65535 
-            !is_int($points) 
-            $points < 1 
-            $points > 1000 
-            !in_array($type, [
+             || trim($text) === "" 
+             || strlen($text) > 65535 
+             || !is_string($explanation) 
+             || strlen($explanation) > 65535 
+             || !is_int($points) 
+             || $points < 1 
+             || $points > 1000 
+             || !in_array($type, [
                 "single",
                 "multiple"
             ], true)) {
@@ -148,9 +148,9 @@ try {
         }
 
         if (!is_array($options) 
-            array_values($options) !== $options 
-            count($options) < 2 
-            count($options) > 20) {
+             || array_values($options) !== $options 
+             || count($options) < 2 
+             || count($options) > 20) {
 
             TestEditor::fail(
                 $connection,
@@ -169,8 +169,8 @@ try {
                 $option["is_correct"] ?? null;
 
             if (!is_string($optionText) 
-                trim($optionText) === "" 
-                strlen($optionText) > 65535 ||
+                 || trim($optionText) === "" 
+                 || strlen($optionText) > 65535 ||
                 !is_bool($isCorrect)) {
 
                 TestEditor::fail(

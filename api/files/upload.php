@@ -39,7 +39,7 @@ try {
         );
     }
 
-    if (!$id  $id < 1) {
+    if (!$id   || $id < 1) {
         Response::error("Некорректный ID", 400);
     }
 
@@ -47,8 +47,8 @@ try {
     $file = $_FILES["file"] ?? null;
 
     if (!is_array($file) 
-        !isset($file["error"]) 
-        !is_int($file["error"])) {
+         || !isset($file["error"]) 
+         || !is_int($file["error"])) {
 
         Response::error("Файл не передан", 400);
     }
@@ -89,7 +89,7 @@ try {
 
     $size = filesize($temporaryPath);
 
-    if ($size === false  $size < 1) {
+    if ($size === false   || $size < 1) {
         Response::error("Файл пуст или повреждён", 400);
     }
 
@@ -133,8 +133,8 @@ try {
         $image = @getimagesize($temporaryPath);
 
         if (!$image 
-            ($image["mime"] ?? "") !== $mime 
-            $image[0] > 8000 ||
+             || ($image["mime"] ?? "") !== $mime 
+             || $image[0] > 8000 ||
             $image[1] > 8000) {
 
             Response::error(

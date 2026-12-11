@@ -24,18 +24,18 @@ try {
     );
 
     if (!is_array($data) 
-        !isset(
+         || !isset(
             $data["id"],
             $data["title"],
             $data["description"],
             $data["category_id"],
             $data["level"]
         ) 
-        !is_int($data["id"]) 
-        !is_int($data["category_id"]) 
-        !is_string($data["title"]) 
-        !is_string($data["description"]) 
-        !is_string($data["level"])) {
+         || !is_int($data["id"]) 
+         || !is_int($data["category_id"]) 
+         || !is_string($data["title"]) 
+         || !is_string($data["description"]) 
+         || !is_string($data["level"])) {
 
         Response::error("Некорректные данные", 400);
     }
@@ -46,12 +46,12 @@ try {
     $categoryId = $data["category_id"];
     $level = $data["level"];
 
-    if ($id < 1  $categoryId < 1) {
+    if ($id < 1   || $categoryId < 1) {
         Response::error("Некорректный ID", 400);
     }
 
     if (mb_strlen($title) < 3 
-        mb_strlen($title) > 150) {
+         || mb_strlen($title) > 150) {
 
         Response::error(
             "Некорректное название курса",

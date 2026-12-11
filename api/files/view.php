@@ -22,9 +22,9 @@ if (!in_array($type, [
     "cover",
     "material"
 ], true) 
-    !$id 
-    $id < 1 
-    !Storage::validFilename($filename)) {
+     || !$id 
+     || $id < 1 
+     || !Storage::validFilename($filename)) {
 
     Response::error(
         "Некорректные параметры файла",
@@ -59,7 +59,7 @@ try {
         $course = $query->fetch();
 
         if (!$course 
-            $course["cover_image"] !== $url) {
+             || $course["cover_image"] !== $url) {
 
             Response::error("Файл не найден", 404);
         }
@@ -71,7 +71,7 @@ try {
 
             $allowed =
                 $user["role"] === "admin" 
-                (
+                 || (
                     $user["role"] === "teacher" &&
                     (int) $course["teacher_id"] ===
                     (int) $user["id"]
@@ -145,7 +145,7 @@ try {
         $lesson = $query->fetch();
 
         if (!$lesson 
-            $lesson["material_url"] !== $url) {
+             || $lesson["material_url"] !== $url) {
 
             Response::error("Файл не найден", 404);
         }
@@ -153,7 +153,7 @@ try {
         // Проверяем преподавателя и администратора
         $allowed =
             $user["role"] === "admin" 
-            (
+             || (
                 $user["role"] === "teacher" &&
                 (int) $lesson["teacher_id"] ===
                 (int) $user["id"]
@@ -268,7 +268,7 @@ try {
         $filename;
 
     if (!is_file($path) 
-        !is_readable($path)) {
+         || !is_readable($path)) {
 
         Response::error("Файл не найден", 404);
     }

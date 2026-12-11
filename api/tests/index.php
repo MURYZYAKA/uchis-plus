@@ -19,7 +19,7 @@ $sectionId = filter_var(
     FILTER_VALIDATE_INT
 );
 
-if (!$sectionId  $sectionId < 1) {
+if (!$sectionId   || $sectionId < 1) {
     Response::error("Некорректный ID раздела", 400);
 }
 
@@ -83,11 +83,11 @@ try {
 
     // Проверяем существующий тест
     if ($method === "PUT" 
-        $method === "DELETE") {
+         || $method === "DELETE") {
 
         $id = $data["id"] ?? null;
 
-        if (!is_int($id)  $id < 1) {
+        if (!is_int($id)   || $id < 1) {
             TestEditor::fail(
                 $connection,
                 "Некорректный ID теста"
@@ -141,12 +141,12 @@ try {
 
     // Проверяем настройки
     if (!is_string($title) 
-        !is_string($description) 
-        !is_int($timeLimit) 
-        !is_int($passingScore) 
-        !is_bool($shuffleQuestions) 
-        !is_bool($shuffleAnswers) 
-        !is_bool($showCorrectAnswers)) {
+         || !is_string($description) 
+         || !is_int($timeLimit) 
+         || !is_int($passingScore) 
+         || !is_bool($shuffleQuestions) 
+         || !is_bool($shuffleAnswers) 
+         || !is_bool($showCorrectAnswers)) {
 
         TestEditor::fail(
             $connection,
@@ -158,8 +158,8 @@ try {
     $description = trim($description);
 
     if (mb_strlen($title) < 2 
-        mb_strlen($title) > 150 
-        strlen($description) > 65535) {
+         || mb_strlen($title) > 150 
+         || strlen($description) > 65535) {
 
         TestEditor::fail(
             $connection,
@@ -167,7 +167,7 @@ try {
         );
     }
 
-    if ($timeLimit < 1  $timeLimit > 180) {
+    if ($timeLimit < 1   || $timeLimit > 180) {
         TestEditor::fail(
             $connection,
             "Время должно быть от 1 до 180 минут"

@@ -20,7 +20,7 @@ try {
 
     $testId = $data["test_id"] ?? null;
 
-    if (!is_int($testId)  $testId < 1) {
+    if (!is_int($testId)   || $testId < 1) {
         Response::error("Некорректный ID теста", 400);
     }
 
@@ -82,7 +82,7 @@ try {
     $enrollment = $query->fetch();
 
     if (!$enrollment 
-        $enrollment["status"] !== "active") {
+         || $enrollment["status"] !== "active") {
 
         Testing::fail(
             $db,

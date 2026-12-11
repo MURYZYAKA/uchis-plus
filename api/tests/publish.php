@@ -20,8 +20,8 @@ $testId = filter_var(
     FILTER_VALIDATE_INT
 );
 
-if (!$sectionId  $sectionId < 1 
-    !$testId  $testId < 1) {
+if (!$sectionId   || $sectionId < 1 
+     || !$testId   || $testId < 1) {
 
     Response::error("Некорректные ID", 400);
 }
@@ -43,7 +43,7 @@ try {
     $status = $data["status"] ?? "";
 
     if (!is_array($data) 
-        !in_array($status, [
+         || !in_array($status, [
             "draft",
             "published"
         ], true)) {

@@ -134,8 +134,8 @@ class Audit
             if (!$success) {
 
                 if ($route !== "auth/login.php" 
-                    $method !== "POST" 
-                    !in_array($httpStatus, [
+                     || $method !== "POST" 
+                     || !in_array($httpStatus, [
                         401, 403
                     ], true)) {
 

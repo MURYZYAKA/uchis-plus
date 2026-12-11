@@ -29,9 +29,9 @@ try {
 
     // Проверяем типы данных
     if (!is_int($id) 
-        $id < 1 
-        !is_string($fullname) 
-        !is_string($email)) {
+         || $id < 1 
+         || !is_string($fullname) 
+         || !is_string($email)) {
 
         Response::error(
             "Некорректные данные",
@@ -44,7 +44,7 @@ try {
 
     // Проверяем имя
     if (mb_strlen($fullname) < 2 
-        mb_strlen($fullname) > 100) {
+         || mb_strlen($fullname) > 100) {
 
         Response::error(
             "Имя должно содержать от 2 до 100 символов",

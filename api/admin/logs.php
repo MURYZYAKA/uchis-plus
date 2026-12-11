@@ -21,8 +21,8 @@ try {
     $search = $_GET["search"] ?? "";
 
     if (!is_string($action) 
-        !is_string($status) 
-        !is_string($search)) {
+         || !is_string($status) 
+         || !is_string($search)) {
 
         Response::error(
             "Некорректные параметры",
@@ -33,7 +33,7 @@ try {
     $search = trim($search);
 
     if (mb_strlen($search) > 150 
-        mb_strlen($action) > 100) {
+         || mb_strlen($action) > 100) {
 
         Response::error(
             "Слишком длинный запрос",
@@ -66,11 +66,11 @@ try {
     );
 
     if (!$page 
-        $page < 1 
-        $page > 100000 
-        !$limit 
-        $limit < 1 
-        $limit > 100) {
+         || $page < 1 
+         || $page > 100000 
+         || !$limit 
+         || $limit < 1 
+         || $limit > 100) {
 
         Response::error(
             "Некорректные параметры страницы",

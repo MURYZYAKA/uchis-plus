@@ -18,7 +18,7 @@ $sectionId = filter_var(
     FILTER_VALIDATE_INT
 );
 
-if (!$sectionId  $sectionId < 1) {
+if (!$sectionId   || $sectionId < 1) {
     Response::error("Некорректный ID раздела", 400);
 }
 
@@ -99,11 +99,11 @@ try {
 
     // Проверка существующего урока
     if ($method === "PUT" 
-        $method === "DELETE") {
+         || $method === "DELETE") {
 
         $id = $data["id"] ?? null;
 
-        if (!is_int($id)  $id < 1) {
+        if (!is_int($id)   || $id < 1) {
             Response::error(
                 "Некорректный ID урока",
                 400
@@ -128,7 +128,7 @@ try {
 
     // Создание и редактирование урока
     if ($method === "POST" 
-        $method === "PUT") {
+         || $method === "PUT") {
 
         $title = $data["title"] ?? "";
         $content = $data["content"] ?? "";
@@ -140,11 +140,11 @@ try {
 
         // Проверка типов данных
         if (!is_string($title) 
-            !is_string($content) 
-            !is_string($practicalTask) 
-            !is_int($duration) 
-            !is_int($sortOrder) 
-            !is_string($status)) {
+             || !is_string($content) 
+             || !is_string($practicalTask) 
+             || !is_int($duration) 
+             || !is_int($sortOrder) 
+             || !is_string($status)) {
 
             Response::error(
                 "Некорректные данные",
@@ -158,7 +158,7 @@ try {
 
         // Проверка названия
         if (mb_strlen($title) < 2 
-            mb_strlen($title) > 150) {
+             || mb_strlen($title) > 150) {
 
             Response::error(
                 "Название должно содержать от 2 до 150 символов",
@@ -168,7 +168,7 @@ try {
 
         // Проверка учебного материала
         if ($content === "" 
-            strlen($content) > 1000000) {
+             || strlen($content) > 1000000) {
             Response::error(
                 "Некорректный учебный материал",
                 400
@@ -183,7 +183,7 @@ try {
         }
 
         // Проверка продолжительности
-        if ($duration < 1  $duration > 600) {
+        if ($duration < 1   || $duration > 600) {
             Response::error(
                 "Продолжительность должна быть от 1 до 600 минут",
                 400
@@ -192,7 +192,7 @@ try {
 
         // Проверка порядкового номера
         if ($sortOrder < 1 
-            $sortOrder > 4294967295) {
+             || $sortOrder > 4294967295) {
             Response::error(
                 "Некорректный порядковый номер",
                 400
@@ -219,12 +219,12 @@ try {
         if ($materialUrl !== null) {
 
             if (!is_string($materialUrl) 
-                mb_strlen($materialUrl) > 255 
-                !filter_var(
+                 || mb_strlen($materialUrl) > 255 
+                 || !filter_var(
                     $materialUrl,
                     FILTER_VALIDATE_URL
                 ) 
-                !in_array(
+                 || !in_array(
                     parse_url(
                         $materialUrl,
                         PHP_URL_SCHEME
