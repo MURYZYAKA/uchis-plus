@@ -1,0 +1,68 @@
+[
+    {
+        "id": 1,
+        "user_id": 1,
+        "actor_role": "student",
+        "action": "user_register",
+        "entity_type": "user",
+        "entity_id": 1,
+        "description": "Регистрация нового пользователя",
+        "status": "success",
+        "created_at": "2026-12-07 09:00:00"
+    },
+    {
+        "id": 2,
+        "user_id": 2,
+        "actor_role": "teacher",
+        "action": "course_create",
+        "entity_type": "course",
+        "entity_id": 5,
+        "description": "Создан курс по разработке REST API",
+        "status": "success",
+        "created_at": "2026-12-05 10:00:00"
+    },
+    {
+        "id": 3,
+        "user_id": 1,
+        "actor_role": "student",
+        "action": "course_enroll",
+        "entity_type": "course",
+        "entity_id": 1,
+        "description": "Студент записался на курс HTML и CSS",
+        "status": "success",
+        "created_at": "2026-12-07 10:00:00"
+    },
+    {
+        "id": 4,
+        "user_id": 1,
+        "actor_role": "student",
+        "action": "test_complete",
+        "entity_type": "attempt",
+        "entity_id": 2,
+        "description": "Тест по HTML успешно пройден",
+        "status": "success",
+        "created_at": "2026-12-08 10:05:00"
+    },
+    {
+        "id": 5,
+        "user_id": 3,
+        "actor_role": "admin",
+        "action": "user_block",
+        "entity_type": "user",
+        "entity_id": 5,
+        "description": "Пользователь заблокирован администратором",
+        "status": "success",
+        "created_at": "2026-12-09 15:00:00"
+    },
+    {
+        "id": 6,
+        "user_id": 5,
+        "actor_role": "student",
+        "action": "user_login",
+        "entity_type": "user",
+        "entity_id": 5,
+        "description": "Попытка входа заблокированного пользователя",
+        "status": "warning",
+        "created_at": "2026-12-10 12:00:00"
+    }
+]

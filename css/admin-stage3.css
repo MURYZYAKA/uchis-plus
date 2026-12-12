@@ -1,0 +1,16 @@
+.stage3-admin,.stage3-admin-body{min-width:0;display:grid;gap:20px}.stage3-admin-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}.stage3-admin-field{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:14px;color:var(--text-secondary,#6b657b)}.stage3-admin input,.stage3-admin select{max-width:100%;min-width:0;border:1px solid var(--border,#e5e3eb);border-radius:8px;padding:10px;background:#fff;color:var(--text,#26223d);font:inherit}.stage3-admin-table-wrap{overflow-x:auto;margin:16px 0}.stage3-admin-table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}.stage3-admin-table th,.stage3-admin-table td{padding:12px;border-bottom:1px solid var(--border,#e5e3eb);vertical-align:top;overflow-wrap:anywhere}.stage3-admin-table th{background:#f0ecff;color:#51409a;white-space:nowrap}.stage3-admin-table .btn{font-size:13px;padding:8px 10px}.stage3-admin details summary{cursor:pointer;color:#7355db;font-weight:600}.stage3-admin-report{border:1px solid var(--border,#e5e3eb);padding:16px;border-radius:12px;margin:12px 0}.stage3-admin details label{margin:8px 0}.stage3-admin button:disabled{opacity:.5;cursor:not-allowed}.stage3-admin :focus-visible{outline:2px solid #7355db;outline-offset:2px}@media(max-width:760px){.stage3-admin .stage3-panel{padding:14px}.stage3-admin-row{align-items:flex-start}.stage3-admin-field{max-width:100%}}
+
+/* Users table: readable columns, horizontal scrolling on narrow screens. */
+.stage3-admin .stage3-admin-table:has(select[aria-label^="Роль:"]) {
+    min-width: 860px;
+    table-layout: auto;
+}
+.stage3-admin-table:has(select[aria-label^="Роль:"]) td:nth-child(1) { min-width: 230px; overflow-wrap: normal; }
+.stage3-admin-table:has(select[aria-label^="Роль:"]) td:nth-child(1) .stage3-muted { overflow-wrap: anywhere; }
+.stage3-admin-table:has(select[aria-label^="Роль:"]) td:nth-child(2) { min-width: 185px; }
+.stage3-admin-table:has(select[aria-label^="Роль:"]) td:nth-child(2) select { width: 100%; min-width: 165px; }
+.stage3-admin-table:has(select[aria-label^="Роль:"]) td:nth-child(3) { min-width: 125px; white-space: nowrap; }
+.stage3-admin-table:has(select[aria-label^="Роль:"]) td:nth-child(4) { min-width: 265px; }
+.stage3-admin-table:has(select[aria-label^="Роль:"]) td:nth-child(4) .btn { white-space: nowrap; }
+.stage3-admin-table-wrap { min-width: 0; max-width: 100%; }
+.stage3-admin-body > *, .stage3-admin .stage3-panel { min-width: 0; }

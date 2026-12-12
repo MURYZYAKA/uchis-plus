@@ -1,0 +1,134 @@
+[
+    {
+        "id": 1,
+        "section_id": 1,
+        "title": "Что такое HTML",
+        "content": "HTML — язык разметки, предназначенный для создания структуры веб-страниц.",
+        "practical_task": "Создайте HTML-документ с заголовком и абзацем.",
+        "material_url": null,
+        "duration": 15,
+        "sort_order": 1,
+        "status": "published"
+    },
+    {
+        "id": 2,
+        "section_id": 1,
+        "title": "Основные HTML-теги",
+        "content": "HTML-теги используются для создания заголовков, списков, ссылок, изображений и других элементов.",
+        "practical_task": "Создайте страницу со списком и ссылкой.",
+        "material_url": null,
+        "duration": 25,
+        "sort_order": 2,
+        "status": "published"
+    },
+    {
+        "id": 3,
+        "section_id": 2,
+        "title": "Подключение CSS",
+        "content": "CSS позволяет изменять внешний вид HTML-элементов.",
+        "practical_task": "Подключите внешний CSS-файл к HTML-странице.",
+        "material_url": null,
+        "duration": 20,
+        "sort_order": 1,
+        "status": "published"
+    },
+    {
+        "id": 4,
+        "section_id": 2,
+        "title": "Flexbox и расположение элементов",
+        "content": "Flexbox используется для гибкого расположения элементов внутри контейнера.",
+        "practical_task": "Расположите три блока в одну строку с помощью Flexbox.",
+        "material_url": null,
+        "duration": 30,
+        "sort_order": 2,
+        "status": "published"
+    },
+    {
+        "id": 5,
+        "section_id": 3,
+        "title": "Переменные JavaScript",
+        "content": "Для объявления переменных в JavaScript используются let, const и var.",
+        "practical_task": "Создайте переменные с именем, возрастом и логическим значением.",
+        "material_url": null,
+        "duration": 20,
+        "sort_order": 1,
+        "status": "published"
+    },
+    {
+        "id": 6,
+        "section_id": 3,
+        "title": "Условия и циклы",
+        "content": "Условия позволяют выполнять код в зависимости от результата проверки, а циклы повторяют действия.",
+        "practical_task": "Выведите числа от 1 до 10 с помощью цикла.",
+        "material_url": null,
+        "duration": 30,
+        "sort_order": 2,
+        "status": "published"
+    },
+    {
+        "id": 7,
+        "section_id": 4,
+        "title": "Работа с DOM",
+        "content": "DOM представляет HTML-документ в виде дерева объектов, которыми можно управлять через JavaScript.",
+        "practical_task": "Измените текст заголовка с помощью JavaScript.",
+        "material_url": null,
+        "duration": 25,
+        "sort_order": 1,
+        "status": "published"
+    },
+    {
+        "id": 8,
+        "section_id": 4,
+        "title": "Обработка событий",
+        "content": "События позволяют реагировать на действия пользователя, например нажатие кнопки.",
+        "practical_task": "Создайте кнопку, которая изменяет текст страницы при нажатии.",
+        "material_url": null,
+        "duration": 30,
+        "sort_order": 2,
+        "status": "published"
+    },
+    {
+        "id": 9,
+        "section_id": 5,
+        "title": "Основы SQL",
+        "content": "SQL используется для создания, получения, изменения и удаления данных в реляционных базах данных.",
+        "practical_task": "Напишите SELECT-запрос для получения списка пользователей.",
+        "material_url": null,
+        "duration": 35,
+        "sort_order": 1,
+        "status": "published"
+    },
+    {
+        "id": 10,
+        "section_id": 6,
+        "title": "Цвет и композиция",
+        "content": "Цветовая палитра и композиция помогают создавать понятные и удобные интерфейсы.",
+        "practical_task": "Подберите цветовую палитру для образовательного сайта.",
+        "material_url": null,
+        "duration": 20,
+        "sort_order": 1,
+        "status": "published"
+    },
+    {
+        "id": 11,
+        "section_id": 7,
+        "title": "Принципы REST API",
+        "content": "REST API позволяет клиентскому приложению взаимодействовать с серверными ресурсами через HTTP.",
+        "practical_task": "Опишите назначение методов GET, POST, PUT и DELETE.",
+        "material_url": null,
+        "duration": 40,
+        "sort_order": 1,
+        "status": "draft"
+    },
+    {
+        "id": 12,
+        "section_id": 8,
+        "title": "Основные угрозы безопасности",
+        "content": "К распространённым угрозам веб-приложений относятся SQL-инъекции, XSS и CSRF.",
+        "practical_task": "Опишите способы защиты веб-приложения от основных угроз.",
+        "material_url": null,
+        "duration": 30,
+        "sort_order": 1,
+        "status": "published"
+    }
+]

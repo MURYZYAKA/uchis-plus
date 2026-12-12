@@ -1,0 +1,42 @@
+[
+    {
+        "id": 1,
+        "fullname": "Елизавета Иванова",
+        "email": "student@example.com",
+        "role_id": 1,
+        "role": "student",
+        "status": "active"
+    },
+    {
+        "id": 2,
+        "fullname": "Александр Морозов",
+        "email": "teacher@example.com",
+        "role_id": 2,
+        "role": "teacher",
+        "status": "active"
+    },
+    {
+        "id": 3,
+        "fullname": "Администратор",
+        "email": "admin@example.com",
+        "role_id": 3,
+        "role": "admin",
+        "status": "active"
+    },
+    {
+        "id": 4,
+        "fullname": "Дмитрий Волков",
+        "email": "dmitry@example.com",
+        "role_id": 1,
+        "role": "student",
+        "status": "active"
+    },
+    {
+        "id": 5,
+        "fullname": "Анна Смирнова",
+        "email": "anna@example.com",
+        "role_id": 1,
+        "role": "student",
+        "status": "blocked"
+    }
+]

@@ -1,0 +1,68 @@
+[
+    {
+        "id": 1,
+        "teacher_id": 2,
+        "category_id": 1,
+        "title": "Основы HTML и CSS",
+        "description": "Изучение основ создания и оформления веб-страниц.",
+        "cover_image": null,
+        "level": "beginner",
+        "status": "published",
+        "created_at": "2026-12-01 10:00:00"
+    },
+    {
+        "id": 2,
+        "teacher_id": 2,
+        "category_id": 1,
+        "title": "JavaScript с нуля",
+        "description": "Изучение JavaScript и создание интерактивных веб-приложений.",
+        "cover_image": null,
+        "level": "beginner",
+        "status": "published",
+        "created_at": "2026-12-02 10:00:00"
+    },
+    {
+        "id": 3,
+        "teacher_id": 2,
+        "category_id": 3,
+        "title": "Основы SQL и MySQL",
+        "description": "Создание баз данных и выполнение SQL-запросов.",
+        "cover_image": null,
+        "level": "intermediate",
+        "status": "published",
+        "created_at": "2026-12-03 10:00:00"
+    },
+    {
+        "id": 4,
+        "teacher_id": 2,
+        "category_id": 2,
+        "title": "Основы веб-дизайна",
+        "description": "Принципы проектирования пользовательских интерфейсов.",
+        "cover_image": null,
+        "level": "beginner",
+        "status": "published",
+        "created_at": "2026-12-04 10:00:00"
+    },
+    {
+        "id": 5,
+        "teacher_id": 2,
+        "category_id": 1,
+        "title": "Разработка REST API на PHP",
+        "description": "Создание серверной части веб-приложений.",
+        "cover_image": null,
+        "level": "advanced",
+        "status": "draft",
+        "created_at": "2026-12-05 10:00:00"
+    },
+    {
+        "id": 6,
+        "teacher_id": 2,
+        "category_id": 4,
+        "title": "Основы информационной безопасности",
+        "description": "Изучение основных методов защиты информации.",
+        "cover_image": null,
+        "level": "intermediate",
+        "status": "published",
+        "created_at": "2026-12-06 10:00:00"
+    }
+]

@@ -1,0 +1,122 @@
+[
+    {
+        "id": 1,
+        "test_id": 1,
+        "question_text": "Для чего используется HTML?",
+        "question_type": "single",
+        "points": 1,
+        "sort_order": 1,
+        "explanation": "HTML определяет структуру веб-страницы.",
+        "options": [
+            {"id": 1, "option_text": "Создание структуры страницы", "is_correct": true},
+            {"id": 2, "option_text": "Управление базой данных", "is_correct": false},
+            {"id": 3, "option_text": "Стилизация элементов", "is_correct": false},
+            {"id": 4, "option_text": "Настройка сервера", "is_correct": false}
+        ]
+    },
+    {
+        "id": 2,
+        "test_id": 1,
+        "question_text": "Какие теги используются для заголовков?",
+        "question_type": "multiple",
+        "points": 1,
+        "sort_order": 2,
+        "explanation": "Теги h1–h6 предназначены для заголовков.",
+        "options": [
+            {"id": 5, "option_text": "<h1>", "is_correct": true},
+            {"id": 6, "option_text": "<h2>", "is_correct": true},
+            {"id": 7, "option_text": "<p>", "is_correct": false},
+            {"id": 8, "option_text": "<img>", "is_correct": false}
+        ]
+    },
+    {
+        "id": 3,
+        "test_id": 2,
+        "question_text": "Какое свойство CSS изменяет цвет текста?",
+        "question_type": "single",
+        "points": 1,
+        "sort_order": 1,
+        "explanation": "Свойство color задаёт цвет текста.",
+        "options": [
+            {"id": 9, "option_text": "color", "is_correct": true},
+            {"id": 10, "option_text": "background", "is_correct": false},
+            {"id": 11, "option_text": "display", "is_correct": false},
+            {"id": 12, "option_text": "margin", "is_correct": false}
+        ]
+    },
+    {
+        "id": 4,
+        "test_id": 2,
+        "question_text": "Какие свойства используются во Flexbox?",
+        "question_type": "multiple",
+        "points": 1,
+        "sort_order": 2,
+        "explanation": "Justify-content и align-items управляют расположением элементов.",
+        "options": [
+            {"id": 13, "option_text": "justify-content", "is_correct": true},
+            {"id": 14, "option_text": "align-items", "is_correct": true},
+            {"id": 15, "option_text": "font-size", "is_correct": false},
+            {"id": 16, "option_text": "color", "is_correct": false}
+        ]
+    },
+    {
+        "id": 5,
+        "test_id": 3,
+        "question_text": "Какое ключевое слово запрещает повторное присваивание переменной?",
+        "question_type": "single",
+        "points": 1,
+        "sort_order": 1,
+        "explanation": "Переменной, объявленной через const, нельзя присвоить новое значение.",
+        "options": [
+            {"id": 17, "option_text": "const", "is_correct": true},
+            {"id": 18, "option_text": "let", "is_correct": false},
+            {"id": 19, "option_text": "var", "is_correct": false},
+            {"id": 20, "option_text": "return", "is_correct": false}
+        ]
+    },
+    {
+        "id": 6,
+        "test_id": 3,
+        "question_text": "Какие конструкции JavaScript являются циклами?",
+        "question_type": "multiple",
+        "points": 1,
+        "sort_order": 2,
+        "explanation": "For и while используются для повторения действий.",
+        "options": [
+            {"id": 21, "option_text": "for", "is_correct": true},
+            {"id": 22, "option_text": "while", "is_correct": true},
+            {"id": 23, "option_text": "if", "is_correct": false},
+            {"id": 24, "option_text": "switch", "is_correct": false}
+        ]
+    },
+    {
+        "id": 7,
+        "test_id": 4,
+        "question_text": "Какая команда SQL получает данные из таблицы?",
+        "question_type": "single",
+        "points": 1,
+        "sort_order": 1,
+        "explanation": "SELECT используется для выборки данных.",
+        "options": [
+            {"id": 25, "option_text": "SELECT", "is_correct": true},
+            {"id": 26, "option_text": "INSERT", "is_correct": false},
+            {"id": 27, "option_text": "UPDATE", "is_correct": false},
+            {"id": 28, "option_text": "DELETE", "is_correct": false}
+        ]
+    },
+    {
+        "id": 8,
+        "test_id": 4,
+        "question_text": "Какие команды позволяют изменять содержимое таблицы?",
+        "question_type": "multiple",
+        "points": 1,
+        "sort_order": 2,
+        "explanation": "INSERT добавляет записи, а UPDATE изменяет существующие.",
+        "options": [
+            {"id": 29, "option_text": "INSERT", "is_correct": true},
+            {"id": 30, "option_text": "UPDATE", "is_correct": true},
+            {"id": 31, "option_text": "SELECT", "is_correct": false},
+            {"id": 32, "option_text": "SHOW", "is_correct": false}
+        ]
+    }
+]

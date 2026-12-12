@@ -1,0 +1,14 @@
+/* Дополнение к существующему оформлению каталога Учись+. */
+#courses .catalog-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin: 0 0 18px; }
+#courses .catalog-field { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--text-secondary); flex: 1 1 180px; }
+#courses .catalog-select { width: 100%; padding: 10px 12px; min-height: 42px; border: 1px solid var(--border); border-radius: 8px; background: var(--white); color: var(--text); font: inherit; }
+#courses .catalog-select:focus-visible, #courses button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+#courses .catalog-reset { min-height: 42px; }
+#courses .catalog-status { color: var(--text-secondary); font-size: 14px; margin-bottom: 16px; }
+#courses .catalog-empty { grid-column: 1 / -1; padding: 32px 20px; text-align: center; border: 1px solid var(--border); border-radius: 12px; color: var(--text-secondary); background: var(--white); }
+#courses .catalog-other { background: #E1EDF8; color: #355A86; }
+#courses .course-image { padding: 12px; font-size: clamp(20px, 2.7vw, 32px); text-align: center; overflow-wrap: anywhere; }
+#courses .catalog-teacher { color: var(--text-secondary); font-size: 13px; margin-bottom: 8px; }
+#courses .catalog-level { font-size: 13px; color: var(--primary); margin-bottom: 12px; font-weight: 600; }
+#courses .catalog-info { flex-wrap: wrap; gap: 8px; }
+@media (max-width: 480px) { #courses .catalog-reset { width: 100%; } }

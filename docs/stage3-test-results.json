@@ -1,0 +1,430 @@
+{
+  "date": "2026-12-12T18:21:34.666Z",
+  "node": "v26.15.0",
+  "scope": "Local source files and isolated demo JSON; no browser or PHP testing",
+  "total": 105,
+  "passed": 105,
+  "failed": 0,
+  "results": [
+    {
+      "name": "JS syntax: js\\app.js",
+      "passed": true
+    },
+    {
+      "name": "JS syntax: js\\core\\config.js",
+      "passed": true
+    },
+    {
+      "name": "JS syntax: js\\core\\notifications.js",
+      "passed": true
+    },
+    {
+      "name": "JS syntax: js\\core\\storage.js",
+      "passed": true
+    },
+    {
+      "name": "JS syntax: js\\core\\utils.js",
+      "passed": true
+    },
+    {
+      "name": "JS syntax: js\\core\\validation.js",
+      "passed": true
+    },
+    {
+      "name": "JS syntax: js\\pages\\admin.js",
+      "passed": true
+    },
+    {
+      "name": "JS syntax: js\\pages\\auth.js",
+      "passed": true
+    },
+    {
+      "name": "JS syntax: js\\pages\\catalog.js",
+      "passed": true
+    },
+    {
+      "name": "JS syntax: js\\pages\\learning.js",
+      "passed": true
+    },
+    {
+      "name": "JS syntax: js\\pages\\student.js",
+      "passed": true
+    },
+    {
+      "name": "JS syntax: js\\pages\\teacher.js",
+      "passed": true
+    },
+    {
+      "name": "JS syntax: js\\services\\admin-service.js",
+      "passed": true
+    },
+    {
+      "name": "JS syntax: js\\services\\auth-service.js",
+      "passed": true
+    },
+    {
+      "name": "JS syntax: js\\services\\course-service.js",
+      "passed": true
+    },
+    {
+      "name": "JS syntax: js\\services\\mock-api.js",
+      "passed": true
+    },
+    {
+      "name": "JS syntax: js\\services\\progress-service.js",
+      "passed": true
+    },
+    {
+      "name": "JS syntax: js\\services\\student-service.js",
+      "passed": true
+    },
+    {
+      "name": "JS syntax: js\\services\\teacher-service.js",
+      "passed": true
+    },
+    {
+      "name": "JS syntax: js\\services\\test-service.js",
+      "passed": true
+    },
+    {
+      "name": "JSON: users",
+      "passed": true
+    },
+    {
+      "name": "JSON: roles",
+      "passed": true
+    },
+    {
+      "name": "JSON: categories",
+      "passed": true
+    },
+    {
+      "name": "JSON: courses",
+      "passed": true
+    },
+    {
+      "name": "JSON: sections",
+      "passed": true
+    },
+    {
+      "name": "JSON: lessons",
+      "passed": true
+    },
+    {
+      "name": "JSON: enrollments",
+      "passed": true
+    },
+    {
+      "name": "JSON: progress",
+      "passed": true
+    },
+    {
+      "name": "JSON: tests",
+      "passed": true
+    },
+    {
+      "name": "JSON: questions",
+      "passed": true
+    },
+    {
+      "name": "JSON: attempts",
+      "passed": true
+    },
+    {
+      "name": "JSON: logs",
+      "passed": true
+    },
+    {
+      "name": "HTML connection: index.html",
+      "passed": true
+    },
+    {
+      "name": "HTML connection: pages/admin-courses.html",
+      "passed": true
+    },
+    {
+      "name": "HTML connection: pages/admin.html",
+      "passed": true
+    },
+    {
+      "name": "HTML connection: pages/course-editor.html",
+      "passed": true
+    },
+    {
+      "name": "HTML connection: pages/course.html",
+      "passed": true
+    },
+    {
+      "name": "HTML connection: pages/lesson.html",
+      "passed": true
+    },
+    {
+      "name": "HTML connection: pages/login.html",
+      "passed": true
+    },
+    {
+      "name": "HTML connection: pages/logs.html",
+      "passed": true
+    },
+    {
+      "name": "HTML connection: pages/register.html",
+      "passed": true
+    },
+    {
+      "name": "HTML connection: pages/reports.html",
+      "passed": true
+    },
+    {
+      "name": "HTML connection: pages/results.html",
+      "passed": true
+    },
+    {
+      "name": "HTML connection: pages/roles.html",
+      "passed": true
+    },
+    {
+      "name": "HTML connection: pages/student.html",
+      "passed": true
+    },
+    {
+      "name": "HTML connection: pages/teacher.html",
+      "passed": true
+    },
+    {
+      "name": "HTML connection: pages/test-editor.html",
+      "passed": true
+    },
+    {
+      "name": "HTML connection: pages/test.html",
+      "passed": true
+    },
+    {
+      "name": "Load 12 collections",
+      "passed": true
+    },
+    {
+      "name": "Email validation",
+      "passed": true
+    },
+    {
+      "name": "Password confirmation",
+      "passed": true
+    },
+    {
+      "name": "HTML escaping",
+      "passed": true
+    },
+    {
+      "name": "Catalog contains published courses only",
+      "passed": true
+    },
+    {
+      "name": "Catalog search SQL",
+      "passed": true
+    },
+    {
+      "name": "Category filter",
+      "passed": true
+    },
+    {
+      "name": "Level filter",
+      "passed": true
+    },
+    {
+      "name": "Empty search",
+      "passed": true
+    },
+    {
+      "name": "Sort duration",
+      "passed": true
+    },
+    {
+      "name": "Reject wrong password",
+      "passed": true
+    },
+    {
+      "name": "Blocked account",
+      "passed": true
+    },
+    {
+      "name": "Student login and session",
+      "passed": true
+    },
+    {
+      "name": "Student cannot access admin",
+      "passed": true
+    },
+    {
+      "name": "Student cannot access editor",
+      "passed": true
+    },
+    {
+      "name": "Student statistics",
+      "passed": true
+    },
+    {
+      "name": "Locked lesson",
+      "passed": true
+    },
+    {
+      "name": "Logout",
+      "passed": true
+    },
+    {
+      "name": "Register student",
+      "passed": true
+    },
+    {
+      "name": "Duplicate registration",
+      "passed": true
+    },
+    {
+      "name": "Registered user login",
+      "passed": true
+    },
+    {
+      "name": "Teacher login",
+      "passed": true
+    },
+    {
+      "name": "Create draft course",
+      "passed": true
+    },
+    {
+      "name": "Draft not public",
+      "passed": true
+    },
+    {
+      "name": "Reject empty course publication",
+      "passed": true
+    },
+    {
+      "name": "Create section",
+      "passed": true
+    },
+    {
+      "name": "Create lesson",
+      "passed": true
+    },
+    {
+      "name": "Create test",
+      "passed": true
+    },
+    {
+      "name": "Reject test without questions",
+      "passed": true
+    },
+    {
+      "name": "Save single and multiple questions",
+      "passed": true
+    },
+    {
+      "name": "Publish test and course",
+      "passed": true
+    },
+    {
+      "name": "Teacher report",
+      "passed": true
+    },
+    {
+      "name": "Enroll student",
+      "passed": true
+    },
+    {
+      "name": "Duplicate enrollment rejected",
+      "passed": true
+    },
+    {
+      "name": "Test locked before lesson",
+      "passed": true
+    },
+    {
+      "name": "Complete lesson",
+      "passed": true
+    },
+    {
+      "name": "Start and resume attempt",
+      "passed": true
+    },
+    {
+      "name": "Reject invalid option",
+      "passed": true
+    },
+    {
+      "name": "Save and restore answer",
+      "passed": true
+    },
+    {
+      "name": "Score 50 percent and fail",
+      "passed": true
+    },
+    {
+      "name": "Reject editing finished attempt",
+      "passed": true
+    },
+    {
+      "name": "Expired attempt cannot pass",
+      "passed": true
+    },
+    {
+      "name": "Retake and score 100 percent",
+      "passed": true
+    },
+    {
+      "name": "Course completed",
+      "passed": true
+    },
+    {
+      "name": "Attempt history",
+      "passed": true
+    },
+    {
+      "name": "Other student cannot see attempt",
+      "passed": true
+    },
+    {
+      "name": "Protect enrolled course structure",
+      "passed": true
+    },
+    {
+      "name": "Admin login",
+      "passed": true
+    },
+    {
+      "name": "Dashboard",
+      "passed": true
+    },
+    {
+      "name": "Search user",
+      "passed": true
+    },
+    {
+      "name": "Change role",
+      "passed": true
+    },
+    {
+      "name": "Unblock and block",
+      "passed": true
+    },
+    {
+      "name": "Protect last administrator",
+      "passed": true
+    },
+    {
+      "name": "Student report 100 percent",
+      "passed": true
+    },
+    {
+      "name": "Audit log",
+      "passed": true
+    },
+    {
+      "name": "Hide course from catalog",
+      "passed": true
+    },
+    {
+      "name": "Archive course",
+      "passed": true
+    }
+  ]
+}

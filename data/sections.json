@@ -1,0 +1,58 @@
+[
+    {
+        "id": 1,
+        "course_id": 1,
+        "title": "Основы HTML",
+        "description": "Структура и элементы веб-страницы",
+        "sort_order": 1
+    },
+    {
+        "id": 2,
+        "course_id": 1,
+        "title": "Основы CSS",
+        "description": "Стилизация веб-страниц",
+        "sort_order": 2
+    },
+    {
+        "id": 3,
+        "course_id": 2,
+        "title": "Введение в JavaScript",
+        "description": "Переменные, типы данных и операторы",
+        "sort_order": 1
+    },
+    {
+        "id": 4,
+        "course_id": 2,
+        "title": "Работа с DOM",
+        "description": "Управление элементами страницы",
+        "sort_order": 2
+    },
+    {
+        "id": 5,
+        "course_id": 3,
+        "title": "Введение в базы данных",
+        "description": "Основные понятия реляционных баз данных",
+        "sort_order": 1
+    },
+    {
+        "id": 6,
+        "course_id": 4,
+        "title": "Принципы дизайна",
+        "description": "Цвет, композиция и типографика",
+        "sort_order": 1
+    },
+    {
+        "id": 7,
+        "course_id": 5,
+        "title": "Основы REST API",
+        "description": "Архитектура серверного приложения",
+        "sort_order": 1
+    },
+    {
+        "id": 8,
+        "course_id": 6,
+        "title": "Защита информации",
+        "description": "Основные угрозы и способы защиты",
+        "sort_order": 1
+    }
+]

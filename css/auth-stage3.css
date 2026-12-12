@@ -1,0 +1,21 @@
+.stage3-auth-main { display: grid; place-items: center; padding: 48px 16px; min-height: 65vh; }
+.stage3-auth-panel { width: min(100%, 460px); margin: 20px auto; padding: 32px; border: 1px solid var(--border, #e4e1ed); border-radius: 18px; background: var(--white, #fff); color: var(--text, #222033); box-sizing: border-box; }
+.stage3-auth-panel h1 { font-size: 28px; margin: 0 0 12px; }
+.stage3-auth-note { font-size: 13px; color: var(--text-secondary, #777286); margin-bottom: 22px; }
+.stage3-auth-form, .stage3-auth-field { display: flex; flex-direction: column; gap: 7px; }
+.stage3-auth-form { gap: 16px; }
+.stage3-auth-field label { font-size: 14px; font-weight: 600; }
+.stage3-auth-field input { width: 100%; padding: 12px; border: 1px solid var(--border, #ddd); border-radius: 9px; font: inherit; background: var(--white, #fff); color: var(--text, #222); box-sizing: border-box; }
+.stage3-auth-field input:focus { outline: 2px solid var(--primary, #7355db); outline-offset: 1px; }
+.stage3-auth-field input[aria-invalid=true] { border-color: #b91c1c; }
+.stage3-field-error, .stage3-auth-status { color: #b91c1c; font-size: 13px; }
+.stage3-field-error:empty, .stage3-auth-status:empty { display: none; }
+.stage3-auth-form button:disabled { opacity: .6; cursor: wait; }
+.stage3-auth-alternative { margin-top: 20px; font-size: 14px; }
+.stage3-auth-alternative a { color: var(--primary, #7355db); text-decoration: underline; }
+.stage3-demo { margin-top: 24px; border-top: 1px solid var(--border, #ddd); padding-top: 14px; font-size: 13px; }
+.stage3-demo summary { cursor: pointer; margin-bottom: 10px; }
+.stage3-demo-button { margin: 3px; font-size: 12px; }
+.stage3-identity { font-size: 12px; overflow-wrap: anywhere; max-width: 180px; }
+main[hidden] { display: none !important; }
+@media (max-width: 600px) { .stage3-auth-panel { padding: 22px; } .stage3-auth-main { padding: 20px 10px; } }

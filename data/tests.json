@@ -1,0 +1,50 @@
+[
+    {
+        "id": 1,
+        "section_id": 1,
+        "title": "Проверка знаний HTML",
+        "description": "Тест по основным понятиям HTML.",
+        "time_limit": 10,
+        "passing_score": 80,
+        "shuffle_questions": true,
+        "shuffle_answers": true,
+        "show_correct_answers": true,
+        "status": "published"
+    },
+    {
+        "id": 2,
+        "section_id": 2,
+        "title": "Проверка знаний CSS",
+        "description": "Тест по стилям и расположению элементов.",
+        "time_limit": 15,
+        "passing_score": 80,
+        "shuffle_questions": true,
+        "shuffle_answers": true,
+        "show_correct_answers": true,
+        "status": "published"
+    },
+    {
+        "id": 3,
+        "section_id": 3,
+        "title": "Основы JavaScript",
+        "description": "Проверка знаний переменных, условий и циклов.",
+        "time_limit": 15,
+        "passing_score": 80,
+        "shuffle_questions": true,
+        "shuffle_answers": true,
+        "show_correct_answers": true,
+        "status": "published"
+    },
+    {
+        "id": 4,
+        "section_id": 5,
+        "title": "Основы SQL",
+        "description": "Проверка знаний основных SQL-команд.",
+        "time_limit": 20,
+        "passing_score": 80,
+        "shuffle_questions": false,
+        "shuffle_answers": true,
+        "show_correct_answers": true,
+        "status": "published"
+    }
+]

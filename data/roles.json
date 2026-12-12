@@ -1,0 +1,17 @@
+[
+    {
+        "id": 1,
+        "name": "student",
+        "description": "Студент"
+    },
+    {
+        "id": 2,
+        "name": "teacher",
+        "description": "Преподаватель"
+    },
+    {
+        "id": 3,
+        "name": "admin",
+        "description": "Администратор"
+    }
+]
