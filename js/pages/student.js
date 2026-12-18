@@ -22,17 +22,20 @@ function mount(dashboard=false) {
 }
 function syncIdentity(user) {
     const initials=user.fullname.trim().split(/\s+/).slice(0,2).map(s=>s[0]).join('').toUpperCase();
-    for (const root of document.querySelectorAll('aside,.sidebar')) {
-        const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-        while(walker.nextNode()) {
-            const node=walker.currentNode;
-            if(node.nodeValue.trim()==='Иван Иванов') node.nodeValue=user.fullname;
-            if(node.nodeValue.trim()==='ИИ') node.nodeValue=initials;
+    const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    while(walker.nextNode()){
+        const n=walker.currentNode, parent=n.parentElement, value=n.nodeValue.trim();
+        if(!value || parent.closest('script,style,textarea,.stage3-learning,.stage3-identity')) continue;
+        if(parent.matches('.user-name,[data-user-name],.profile-name') || /^(Иван Иванов|Елизавета Бараева)$/.test(value)){
+            n.nodeValue=user.fullname;
+        } else if(/^(ЕБ|ИИ)$/.test(value) || (parent.matches('[class*="avatar"],[data-user-initials]') && /^[А-ЯЁA-Z]{1,2}$/.test(value))){
+            n.nodeValue=initials;
         }
+    }
+    for (const root of document.querySelectorAll('aside,.sidebar')) {
         for(const a of root.querySelectorAll('a,button')) {
             const text=a.textContent.trim();
-            if(/выйти|выход/i.test(text)) a.addEventListener('click',async event=>{event.preventDefault();event.stopImmediatePropagation();try{await AuthService.logout();location.assign(url('index.html'));}catch(e){Notifications.error(e.message);}},true);
-            else if(/мои курсы/i.test(text) && a.tagName==='A') a.href=url('pages/student.html#my-courses');
+            if(/мои курсы/i.test(text) && a.tagName==='A') a.href=url('pages/student.html#my-courses');
             else if(/результаты/i.test(text) && a.tagName==='A') a.href=url('pages/results.html');
         }
     }

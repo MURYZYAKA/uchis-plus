@@ -1,3 +1,4 @@
+import { CONFIG } from '../core/config.js';
 import { AuthService } from '../services/auth-service.js';
 import { Utils } from '../core/utils.js';
 import { Notifications } from '../core/notifications.js';
@@ -36,20 +37,48 @@ function renderHeader(user) {
     }
     const identity = el('span', 'stage3-identity', `${user.fullname} · ${Utils.getRoleName(user.role)}`);
     const logout = el('button', 'btn btn-outline', 'Выйти'); logout.type = 'button';
-    logout.addEventListener('click', async () => {
-        try { await AuthService.logout(); location.assign(url('index.html')); }
-        catch (error) { Notifications.error(error.message); }
-    });
     target.replaceChildren(identity, link('Личный кабинет', cabinet(user.role), 'btn btn-primary'), logout);
-    // Existing static logout links elsewhere in the dashboard.
-    for (const anchor of document.querySelectorAll('a, button')) {
-        if (anchor === logout || !/^(выйти|выход|выйти из аккаунта)$/i.test(anchor.textContent.trim())) continue;
-        anchor.addEventListener('click', async event => {
-            event.preventDefault();
-            try { await AuthService.logout(); location.assign(url('index.html')); }
-            catch (error) { Notifications.error(error.message); }
-        });
+}
+
+// Делегирование работает и в редакторах без тега header.
+let leaving = false;
+document.addEventListener('click', async event => {
+    const link = event.target.closest('a,button,[data-logout],[role="button"]');
+    if (!link) return;
+    const label = (link.getAttribute('aria-label') || link.textContent.trim() || link.title).replace(/^[^а-яёa-z]+/i,'').trim();
+    if (!link.matches('[data-logout]') && !/^(выйти|выход)( из (аккаунта|системы|профиля))?[^а-яёa-z]*$/i.test(label)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if (leaving) return;
+    leaving = true;
+    try {
+        await AuthService.logout();
+        location.replace(url('pages/login.html'));
+    } catch (error) {
+        leaving = false;
+        Notifications.error(error.message);
     }
+}, true);
+
+function watchSession(user, roles) {
+    // Скрываем сохранённую страницу до проверки при возврате через «Назад».
+    window.addEventListener('pagehide', e => {
+        if (e.persisted) document.documentElement.style.visibility = 'hidden';
+    });
+    async function check() {
+        try {
+            const current = await AuthService.getCurrentUser();
+            if (!current) return location.replace(url('pages/login.html'));
+            if (current.id !== user.id || !roles.includes(current.role)) return location.replace(cabinet(current.role));
+            document.documentElement.style.visibility = '';
+        } catch {
+            location.replace(url('pages/login.html'));
+        }
+    }
+    window.addEventListener('pageshow', e => { if (e.persisted) check(); });
+    window.addEventListener('storage', e => {
+        if (e.key === null || e.key === CONFIG.SESSION_KEY || e.newValue === null) check();
+    });
 }
 function field(name, label, type, autocomplete) {
     const wrapper = el('div', 'stage3-auth-field');
@@ -128,6 +157,7 @@ export async function initAuth() {
         if (roles && !roles.includes(user.role)) { location.replace(cabinet(user.role)); return false; }
         if (isAuth && user) { location.replace(cabinet(user.role)); return false; }
         if (privateMain) privateMain.hidden = false;
+        if (roles) watchSession(user, roles);
         renderHeader(user);
         if (isAuth) renderForm(page === 'register.html');
         return true;
