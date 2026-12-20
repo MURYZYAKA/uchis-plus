@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+globalThis.location={pathname:'/pages/student.html',replace(u){this.dest=u}};
+globalThis.window={addEventListener(){}};
+globalThis.document={addEventListener(){},getElementById(){return true},querySelector(){return null}};
+let user=null, courses=[];
+globalThis.fetch=async (u,o)=>{
+ if(u.pathname.endsWith('me.php')&&!user)return Response.json({success:false},{status:401});
+ const data=u.pathname.endsWith('me.php')?user:u.pathname.endsWith('categories.php')?[{id:'4',name:'SQL'}]:courses;
+ return Response.json({success:true,data});
+};
+const {initAuth}=await import('./js/pages/auth-live.js');
+assert.equal(await initAuth(),false);
+assert.ok(location.dest.endsWith('/pages/login.html'));
+user={role:'student',id:10,fullname:'Мария Соколова'};
+assert.deepEqual((await initAuth()).user,user);
+location.pathname='/pages/teacher.html';
+assert.equal(await initAuth(),false);
+assert.ok(location.dest.endsWith('/pages/student.html'));
+const {CourseService:c}=await import('./js/services/catalog-api.js');
+assert.deepEqual(await c.getPublished(),[]);
+courses=[{id:1,title:'SQL',category_id:'4',level:'beginner',status:'published'},{id:2,title:'SQL',category_id:'4',level:'beginner',status:'draft'}];
+const {CourseService:d}=await import('./js/services/catalog-api.js?test');
+const items=await d.getPublished({category_id:'4',level:'beginner',search:'sql'});
+assert.equal(items.length,1);assert.equal(items[0].category_name,'SQL');
+assert.equal((await d.getPublished({level:'advanced'})).length,0);
+console.log('PASS');

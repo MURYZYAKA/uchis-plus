@@ -1,0 +1,1501 @@
+{
+  "created": "2026-12-20T14:31:56.768Z",
+  "node": "v26.15.0",
+  "checks": [
+    {
+      "group": "HTML",
+      "name": "index.html",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "HTML",
+      "name": "pages/login.html",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "HTML",
+      "name": "pages/register.html",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "HTML",
+      "name": "pages/student.html",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "HTML",
+      "name": "pages/teacher.html",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "HTML",
+      "name": "pages/admin.html",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "HTML",
+      "name": "pages/admin-courses.html",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "HTML",
+      "name": "pages/course-editor.html",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "HTML",
+      "name": "pages/course.html",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "HTML",
+      "name": "pages/lesson.html",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "HTML",
+      "name": "pages/roles.html",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "HTML",
+      "name": "pages/logs.html",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "HTML",
+      "name": "pages/reports.html",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "HTML",
+      "name": "pages/results.html",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "HTML",
+      "name": "pages/test.html",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "HTML",
+      "name": "pages/test-editor.html",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы",
+      "name": "js/app.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы",
+      "name": "tools/stage4-security.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы",
+      "name": "stage4-security.html",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы",
+      "name": "css/auth-stage3.css",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы",
+      "name": "css/student-stage3.css",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы",
+      "name": "css/teacher-stage3.css",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы",
+      "name": "css/management-live.css",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы",
+      "name": "css/catalog.css",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/index.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/auth/csrf.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/auth/login.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/auth/logout.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/auth/register.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/auth/me.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/courses/categories.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/courses/index.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/courses/create.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/courses/detail.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/courses/my.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/courses/program.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/courses/status.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/courses/update.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/enrollments/index.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/enrollments/my.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/sections/index.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/lessons/index.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/progress/index.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/tests/available.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/tests/index.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/tests/publish.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/tests/questions.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/attempts/history.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/attempts/index.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/attempts/start.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/users/index.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/users/role.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/users/roles.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/users/status.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/admin/courses.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/admin/dashboard.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/admin/logs.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/reports/index.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/reports/results.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Файлы API",
+      "name": "api/reports/students.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/app-stage3.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/app-stage3.js → ./pages/catalog.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/app-stage3.js → ./pages/auth.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/app-stage3.js → ./pages/student.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/app-stage3.js → ./pages/learning.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/app-stage3.js → ./pages/teacher.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/app-stage3.js → ./pages/admin.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/app-stage3.js → ./core/notifications.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/app.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/app.js → ./pages/attempt-live.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/app.js → ./pages/lessons-live.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/app.js → ./pages/auth-live.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/app.js → ./pages/catalog-live.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/app.js → ./services/api-client.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/app.js → ./core/utils.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/app.js → ./core/notifications.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/app.js → ./pages/management-live.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/app.js → ./pages/course-live.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/core/config.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/core/notifications.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/core/storage.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/core/utils.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/core/validation.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/pages/admin.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/admin.js → ../services/admin-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/admin.js → ../services/teacher-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/admin.js → ../services/auth-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/admin.js → ../core/utils.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/admin.js → ../core/notifications.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/pages/attempt-live.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/attempt-live.js → ../services/api-client.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/pages/auth-live.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/auth-live.js → ../services/session-api.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/auth-live.js → ../core/utils.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/auth-live.js → ../core/notifications.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/pages/auth.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/auth.js → ../core/config.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/auth.js → ../services/auth-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/auth.js → ../core/utils.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/auth.js → ../core/notifications.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/pages/catalog-live.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/catalog-live.js → ../services/catalog-api.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/catalog-live.js → ../core/utils.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/catalog-live.js → ../core/notifications.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/pages/catalog.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/catalog.js → ../services/course-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/catalog.js → ../core/utils.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/catalog.js → ../core/notifications.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/pages/course-live.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/course-live.js → ./test-builder.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/course-live.js → ./lessons-live.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/course-live.js → ../services/api-client.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/course-live.js → ../core/validation.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/pages/learning.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/learning.js → ../services/progress-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/learning.js → ../services/mock-api.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/learning.js → ../services/test-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/learning.js → ../core/utils.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/learning.js → ../core/notifications.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/pages/lessons-live.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/lessons-live.js → ../services/api-client.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/pages/management-live.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/management-live.js → ../services/api-client.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/management-live.js → ../core/utils.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/pages/session-check.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/session-check.js → ../services/session-api.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/session-check.js → ../core/utils.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/pages/student.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/student.js → ../services/progress-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/student.js → ../services/auth-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/student.js → ../services/student-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/student.js → ../services/course-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/student.js → ../core/notifications.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/student.js → ../core/utils.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/pages/teacher.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/teacher.js → ../services/teacher-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/teacher.js → ../services/auth-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/teacher.js → ../core/utils.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/teacher.js → ../core/notifications.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/pages/test-builder.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/test-builder.js → ../services/api-client.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/pages/test-builder.js → ../core/notifications.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/services/admin-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/admin-service.js → ./mock-api.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/admin-service.js → ./auth-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/admin-service.js → ../core/utils.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/admin-service.js → ../core/validation.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/services/api-client.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/services/auth-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/auth-service.js → ../core/config.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/auth-service.js → ../core/storage.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/auth-service.js → ../core/utils.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/auth-service.js → ../core/validation.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/auth-service.js → ./mock-api.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/services/catalog-api.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/catalog-api.js → ./api-client.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/catalog-api.js → ../core/utils.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/services/course-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/course-service.js → ./mock-api.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/course-service.js → ../core/utils.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/services/mock-api.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/mock-api.js → ../core/config.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/mock-api.js → ../core/storage.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/services/progress-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/progress-service.js → ./mock-api.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/progress-service.js → ./auth-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/progress-service.js → ../core/utils.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/services/session-api.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/session-api.js → ./api-client.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/session-api.js → ../core/validation.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/services/student-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/student-service.js → ./mock-api.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/student-service.js → ./auth-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/student-service.js → ../core/utils.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/services/teacher-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/teacher-service.js → ./mock-api.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/teacher-service.js → ./auth-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/teacher-service.js → ../core/utils.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/teacher-service.js → ../core/validation.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "js/services/test-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/test-service.js → ./mock-api.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/test-service.js → ./auth-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/test-service.js → ../core/utils.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Импорт",
+      "name": "js/services/test-service.js → ./progress-service.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "JS",
+      "name": "tools/stage4-security.js",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/admin/courses.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/admin/dashboard.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/admin/logs.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/attempts/history.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/attempts/index.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/attempts/start.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/auth/csrf.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/auth/login.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/auth/logout.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/auth/me.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/auth/register.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/config/database.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/config/storage.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/courses/categories.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/courses/create.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/courses/delete.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/courses/detail.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/courses/index.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/courses/my.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/courses/program.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/courses/status.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/courses/update.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/enrollments/index.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/enrollments/my.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/files/upload.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/files/view.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/helpers/admin_users.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/helpers/audit.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/helpers/progress.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/helpers/response.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/helpers/security.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/helpers/testing.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/helpers/test_editor.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/index.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/lessons/index.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/middleware/auth.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/progress/index.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/reports/index.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/reports/results.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/reports/students.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/sections/index.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/tests/available.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/tests/index.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/tests/publish.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/tests/questions.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/users/index.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/users/role.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/users/roles.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/users/status.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "PHP",
+      "name": "api/users/update.php",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Имитация API",
+      "name": "Сессия и каталог",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Имитация API",
+      "name": "Уроки и прогресс",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Имитация API",
+      "name": "Вопросы и попытки",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Имитация API",
+      "name": "Панель, роли и отчёты",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "Доступ · guest",
+      "name": "Нет отчёта",
+      "status": "SKIP",
+      "detail": "Не подтверждено проверок — 11"
+    },
+    {
+      "group": "Доступ · student",
+      "name": "Нет отчёта",
+      "status": "SKIP",
+      "detail": "Не подтверждено проверок — 10"
+    },
+    {
+      "group": "Доступ · teacher",
+      "name": "Нет отчёта",
+      "status": "SKIP",
+      "detail": "Не подтверждено проверок — 8"
+    },
+    {
+      "group": "Доступ · admin",
+      "name": "Нет отчёта",
+      "status": "SKIP",
+      "detail": "Не подтверждено проверок — 8"
+    },
+    {
+      "group": "XAMPP · GET",
+      "name": "index.php",
+      "status": "PASS",
+      "detail": "HTTP 200 / ожидается 200"
+    },
+    {
+      "group": "XAMPP · GET",
+      "name": "auth/csrf.php",
+      "status": "PASS",
+      "detail": "HTTP 200 / ожидается 200"
+    },
+    {
+      "group": "XAMPP · GET",
+      "name": "auth/me.php",
+      "status": "PASS",
+      "detail": "HTTP 401 / ожидается 401"
+    },
+    {
+      "group": "XAMPP · GET",
+      "name": "courses/categories.php",
+      "status": "PASS",
+      "detail": "HTTP 200 / ожидается 200"
+    },
+    {
+      "group": "XAMPP · GET",
+      "name": "courses/index.php",
+      "status": "PASS",
+      "detail": "HTTP 200 / ожидается 200"
+    }
+  ],
+  "accessTimes": {},
+  "base": "http://localhost/education-platform/api/",
+  "totals": {
+    "pass": 244,
+    "fail": 0,
+    "skip": 4
+  }
+}

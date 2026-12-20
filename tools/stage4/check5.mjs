@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {saveLesson,mark,publish,outline,lessonPage} from './js/pages/lessons-live.js';
+const calls=[];
+global.fetch=async (url,opt)=>{
+ if(url.pathname.endsWith('csrf.php'))return Response.json({success:true,data:{csrf_token:'abc'}});
+ if(opt.method==='GET')return Response.json({success:true,data:{progress_percent:0,lessons:[{id:7,title:'HTML',is_locked:false},{id:8,title:'CSS',is_locked:true}]}});
+ assert.equal(opt.headers['X-CSRF-Token'],'abc');
+ calls.push([url.pathname.split('/api/')[1]+url.search,opt.method,JSON.parse(opt.body)]);
+ return Response.json({success:true,data:{id:7}});
+};
+const d={title:'HTML',content:'<p>',practical_task:'Example',duration:15,sort_order:1,status:'published'};
+await saveLesson(4,d);await saveLesson(4,d,7);await publish(3);await mark(3,7,'start');await mark(3,7,'complete');
+assert.deepEqual(calls,[['lessons/index.php?section_id=4','POST',d],['lessons/index.php?section_id=4','PUT',{...d,id:7}],['courses/status.php','PUT',{id:3,status:'published'}],...['start','complete'].map(action=>['progress/index.php?course_id=3','POST',{lesson_id:7,action}])]);
+assert.throws(()=>saveLesson(4,{...d,duration:0}));
+global.document={createElement(tag){return {tag,children:[],append(...items){this.children.push(...items)}}}};
+const root=document.createElement('main');
+await outline(root,3,true);
+assert.match(JSON.stringify(root),/lesson_id=7/);
+assert.doesNotMatch(JSON.stringify(root),/lesson_id=8/);
+global.location={search:'?course_id=3&lesson_id=8'};
+await assert.rejects(lessonPage(root),/недоступен/);
+console.log('PASS');

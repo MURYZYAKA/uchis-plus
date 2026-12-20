@@ -1,0 +1,29 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Учись+ · Проверка API</title>
+<style>
+body{background:#f5f6fc;color:#202440;font:16px/1.5 system-ui;margin:8vh auto;padding:16px;max-width:640px}main{background:white;padding:clamp(16px,5vw,36px);border-radius:20px}b{color:#6347c8}h1{font-size:26px;margin:12px 0}article{padding:16px 0;border-bottom:1px solid #e6e8f4;overflow-wrap:anywhere}small{display:block;color:#656980}button{background:#6143c5;color:white;border:0;border-radius:10px;padding:12px 20px;font:inherit;cursor:pointer}button:disabled{opacity:.55}.ok{color:#08724b}.bad{color:#a52527}
+</style><main><b>Учись+</b><h1>Проверка подключения к API</h1>
+<section></section><p role="status">Запуск проверки… Если ничего не меняется, откройте страницу через localhost и проверьте наличие js/services/api-client.js.</p>
+<button disabled>Проверить ещё раз</button></main>
+<script type="module">
+import {request} from './js/services/api-client.js';
+const tests=[
+ ['PHP API','index.php',()=> 'Сервер ответил'],
+ ['CSRF','auth/csrf.php',d=>{if(!/^[a-f0-9]{64}$/i.test(d?.csrf_token))throw Error('Неверный формат токена');return 'Токен получен'}],
+ ['Категории','courses/categories.php',d=>{if(!Array.isArray(d)||!d.length)throw Error('Проверьте начальные данные категорий');return 'Категорий — '+d.length}],
+ ['Каталог','courses/index.php',d=>{if(!Array.isArray(d)||!d.every(c=>c.status==='published'))throw Error('Проверьте формат и статусы курсов');return 'Опубликованных курсов — '+d.length}]
+];
+const list=document.querySelector('section'),status=document.querySelector('p'),btn=document.querySelector('button');
+async function run(){
+ btn.disabled=true;list.replaceChildren();let total=0;
+ for(const [name,path,check] of tests){
+  status.textContent='Проверяем '+name+'…';
+  const row=document.createElement('article'),detail=document.createElement('small');
+  try{row.textContent='✓ '+name+' · '+check(await request(path));row.className='ok';total++}
+  catch(e){row.textContent='Ошибка · '+name+' · '+e.message;row.className='bad'}
+  detail.textContent='GET api/'+path;row.append(detail);list.append(row);
+ }
+ status.textContent='Пройдено '+total+' из '+tests.length;btn.disabled=false;
+}
+btn.onclick=run;run();
+</script></html>
